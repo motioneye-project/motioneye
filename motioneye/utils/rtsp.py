@@ -20,11 +20,12 @@ import functools
 import logging
 import re
 import socket
+import ssl
 from contextlib import suppress
 
 from tornado.concurrent import Future
 from tornado.ioloop import IOLoop
-from tornado.iostream import IOStream
+from tornado.iostream import IOStream, SSLIOStream
 
 from motioneye import settings
 from motioneye.utils import (
@@ -32,15 +33,29 @@ from motioneye.utils import (
     build_basic_header,
     cast_future,
     pretty_error_message,
+    verify_setting,
 )
-from motioneye.utils.http import RtspUrl
+from motioneye.utils.http import RtspsUrl, RtspUrl
 
 __all__ = ('test_rtsp_url',)
 
 
+def _tls_context(verify: bool) -> ssl.SSLContext:
+    context = ssl.create_default_context()
+    if not verify:
+        context.check_hostname = False
+        context.verify_mode = ssl.CERT_NONE
+    return context
+
+
 def test_rtsp_url(data: dict) -> Future[GetCamerasResponse]:
-    url_obj = RtspUrl.from_dict(data)
+    tls = data.get('scheme') == 'rtsps'
+    url_obj = (RtspsUrl if tls else RtspUrl).from_dict(data)
     url = str(url_obj)
+    # the dialog can turn the certificate check off, for this test only: afterwards
+    # the stream is fetched by motion, which does not check certificates
+    verify = verify_setting(data.get('verify'))
+    check_off = '' if verify or not tls else ' (certificate check off)'
 
     called = [False]
     send_auth = [False]
@@ -53,10 +68,12 @@ def test_rtsp_url(data: dict) -> Future[GetCamerasResponse]:
     def connect() -> None:
         nonlocal stream
         if send_auth[0]:
-            logging.debug(f'testing rtsp netcam at {url} (this time with credentials)')
+            logging.debug(
+                f'testing rtsp netcam at {url}{check_off} (this time with credentials)'
+            )
 
         else:
-            logging.debug(f'testing rtsp netcam at {url}')
+            logging.debug(f'testing rtsp netcam at {url}{check_off}')
 
         if stream is not None:
             # already closed or closing failed, nothing we can do
@@ -66,9 +83,13 @@ def test_rtsp_url(data: dict) -> Future[GetCamerasResponse]:
 
         s = socket.socket(socket.AF_INET, socket.SOCK_STREAM, 0)
         s.settimeout(settings.MJPG_CLIENT_TIMEOUT)
-        stream = IOStream(s)
+        stream = (
+            SSLIOStream(s, ssl_options=_tls_context(verify)) if tls else IOStream(s)
+        )
         stream.set_close_callback(on_close)
-        f = stream.connect((url_obj.host, int(url_obj.port)))
+        f = stream.connect(
+            (url_obj.host, int(url_obj.port)), server_hostname=url_obj.host
+        )
         f.add_done_callback(on_connect)
 
         timeout[0] = io_loop.call_later(
@@ -228,8 +249,13 @@ def test_rtsp_url(data: dict) -> Future[GetCamerasResponse]:
         # e.g. "Cam RTSP/TCP Camera", after the camera's Server header
         prefix = f'{identifier} ' if identifier else ''
 
-        cameras.append({'id': 'tcp', 'name': f'{prefix}RTSP/TCP Camera'})
-        cameras.append({'id': 'udp', 'name': f'{prefix}RTSP/UDP Camera'})
+        if tls:
+            # FFmpeg, which motion uses, takes RTSPS over TCP only
+            cameras.append({'id': 'tcp', 'name': f'{prefix}RTSPS Camera'})
+
+        else:
+            cameras.append({'id': 'tcp', 'name': f'{prefix}RTSP/TCP Camera'})
+            cameras.append({'id': 'udp', 'name': f'{prefix}RTSP/UDP Camera'})
 
         future.set_result(GetCamerasResponse(cameras, None))
 

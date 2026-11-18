@@ -3995,8 +3995,8 @@ function runAddCameraDialog() {
                 i18n.gettext("Lokaj V4L2-kameraoj estas kameraaj aparatoj konektitaj rekte al via motionEye-sistemo, kutime per USB."));
         }
 
-        /* the certificate of a network camera only matters with HTTPS */
-        if (!/^https:\/\//i.test(urlEntry.val().trim())) {
+        /* the certificate of a network camera only matters with HTTPS or RTSPS */
+        if (!/^(https|rtsps):\/\//i.test(urlEntry.val().trim())) {
             content.find('tr.test-verify').css('display', 'none');
         }
 
@@ -4097,7 +4097,7 @@ function runAddCameraDialog() {
         } else {
             data.username = usernameEntry.val();
             data.password = passwordEntry.val();
-            if (/^https$/i.test((data.scheme || '').trim())) {
+            if (/^(https|rtsps)$/i.test((data.scheme || '').trim())) {
                 /* for this test only: nothing of it is saved with the camera */
                 data.verify = testVerifyDialogSwitch[0].checked;
             }
