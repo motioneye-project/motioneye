@@ -280,6 +280,61 @@ class ConfigTest(_ConfigCase):
         with self.assertRaises(ValueError):
             config.motion_camera_ui_to_dict(dict(ui), self.camera)
 
+    def test_a_webhook_method_not_offered_by_the_ui_is_refused(self):
+        for kind in ('notifications', 'end_notifications', 'storage'):
+            for method in ('PUT', 'get', '', 'GET\n', "GET' 'http://evil.example"):
+                with self.subTest(kind=kind, method=method):
+                    ui = config.motion_camera_dict_to_ui(self.camera)
+                    ui.update(_UI, **{f'web_hook_{kind}_http_method': method})
+
+                    with self.assertRaises(ValueError):
+                        config.motion_camera_ui_to_dict(dict(ui), self.camera)
+
+    def test_every_webhook_method_offered_by_the_ui_is_accepted(self):
+        options = {
+            'notifications': ('on_event_start',),
+            'end_notifications': ('on_event_end',),
+            'storage': ('on_movie_end', 'on_picture_save'),
+        }
+        for kind, names in options.items():
+            for method in ('GET', 'POST', 'POSTf', 'POSTj'):
+                with self.subTest(kind=kind, method=method):
+                    ui = config.motion_camera_dict_to_ui(self.camera)
+                    ui.update(_UI, **{f'web_hook_{kind}_http_method': method})
+                    data = config.motion_camera_ui_to_dict(dict(ui), self.camera)
+
+                    for name in names:
+                        self.assertIn(f" '{method}' ", data[name])
+
+    def test_a_trailing_or_embedded_newline_is_refused(self):
+        # Python's $ also matches before a trailing newline, \Z does not
+        values = {
+            'name': 'Camera1',
+            'movie_file_name': '%Y-%m-%d/%H-%M-%S',
+            'root_directory': '/var/lib/motioneye/Camera1',
+            'web_hook_notifications_url': _MOTION_URL,
+            'web_hook_end_notifications_url': _END_URL,
+            'web_hook_storage_url': _STORAGE_URL,
+            'email_notifications_addresses': 'a@example',
+            'email_notifications_from': 'c@example',
+            'telegram_notifications_thread_id': '42',
+        }
+        for key, value in values.items():
+            # the Telegram topic ID is stripped before its check
+            trailing = () if key == 'telegram_notifications_thread_id' else ('\n', '\r')
+            for bad in [value + end for end in trailing] + [value + '\nx']:
+                with self.subTest(key=key, value=bad):
+                    ui = config.motion_camera_dict_to_ui(self.camera)
+                    ui.update(_UI, **{key: bad})
+
+                    with self.assertRaises(ValueError):
+                        config.motion_camera_ui_to_dict(dict(ui), self.camera)
+
+            with self.subTest(key=key, value=value):
+                ui = config.motion_camera_dict_to_ui(self.camera)
+                ui.update(_UI, **{key: value})
+                config.motion_camera_ui_to_dict(dict(ui), self.camera)
+
     def test_percent_encoding_in_a_webhook_url_reaches_the_service(self):
         # motion reads the digits after % as a width and drops them, %20 becomes %
         # (#2818); %% gives motion a plain %, its own conversion specifiers stay
