@@ -959,7 +959,11 @@ class TestZip(AsyncTestCase):
         if not pipe.send_bytes.called:
             return None
 
-        with ZipFile(BytesIO(pipe.send_bytes.call_args.args[0])) as f:
+        data = pipe.send_bytes.call_args.args[0]
+        if not data:  # refused for its size
+            return data
+
+        with ZipFile(BytesIO(data)) as f:
             return {name: f.read(name) for name in f.namelist()}
 
     def test_zips_made_at_the_same_time_do_not_share_a_file(self):
@@ -987,7 +991,21 @@ class TestZip(AsyncTestCase):
 
         self.assertEqual({'g/12345.jpg': b'12345.jpg'}, self._zip(target_dir, 18))
         with self.assertLogs(level='ERROR'):
-            self.assertIsNone(self._zip(target_dir, 17))
+            # an empty answer and not just a closed pipe: so that the user is told why
+            self.assertEqual(b'', self._zip(target_dir, 17))
+
+    @staticmethod
+    def _files(files):
+        def read(path, *args):
+            if files.get(path) is None:
+                raise FileNotFoundError(path)
+
+            if isinstance(files[path], Exception):
+                raise files[path]
+
+            return StringIO(files[path])
+
+        return patch.object(mediafiles, 'open', read, create=True)
 
     def test_the_free_memory_counts_swap_on_disk_but_not_zram(self):
         meminfo = 'MemTotal:  400 kB\nMemAvailable:  100 kB\nSwapFree:  90 kB\n'
@@ -998,13 +1016,7 @@ class TestZip(AsyncTestCase):
         )
         files = {'/proc/meminfo': meminfo, '/proc/swaps': swaps}
 
-        def read(path, *args):
-            if files[path] is None:
-                raise FileNotFoundError(path)
-
-            return StringIO(files[path])
-
-        with patch.object(mediafiles, 'open', read, create=True):
+        with self._files(files):
             self.assertEqual(150 * 1024, mediafiles._memory_available())
 
             files['/proc/swaps'] = None
@@ -1013,6 +1025,104 @@ class TestZip(AsyncTestCase):
             for unknown in ('MemTotal:  400 kB\n', None):  # then nothing is refused
                 files['/proc/meminfo'] = unknown
                 self.assertIsNone(mediafiles._memory_available())
+
+    def test_the_free_memory_is_at_most_what_a_memory_limit_leaves(self):
+        machine = 1000 * 1024 + 100 * 1024  # available, and free swap on disk
+
+        def available(cgroup, groups):
+            files = {
+                '/proc/meminfo': 'MemAvailable:  1000 kB\n',
+                '/proc/swaps': 'Filename Type Size Used Priority\n/swap file 100 0 -2\n',
+                '/proc/self/cgroup': cgroup,
+            }
+            for path, group in groups.items():
+                for name, text in group.items():
+                    files[f'/sys/fs/cgroup{path}/memory.{name}'] = text
+
+            with self._files(files):
+                return mediafiles._memory_available()
+
+        service = '0::/system.slice/motioneye.service\n'
+        limited = {
+            'max': '500000\n',
+            'current': '300000\n',
+            'stat': 'anon 200000\nactive_file 50000\ninactive_file 30000\n'
+            'slab_reclaimable 20000\n',
+        }
+        # the caches do not count as used, and the swap on disk is room as well
+        self.assertEqual(
+            300000 + 102400,
+            available(service, {'/system.slice/motioneye.service': limited}),
+        )
+
+        for swap, room in (
+            ('0', 0),
+            ('50000', 30000),
+            ('500000', 102400),  # more than the machine has
+            ('max', 102400),
+        ):
+            with self.subTest(swap_limit=swap):
+                group = dict(limited, **{'swap.max': swap, 'swap.current': '20000'})
+                self.assertEqual(
+                    300000 + room,
+                    available(service, {'/system.slice/motioneye.service': group}),
+                )
+
+        with self.subTest('the limit of a group above counts as well'):
+            above = dict(limited, max='250000', current='200000')
+            groups = {
+                '/system.slice/motioneye.service': limited,
+                '/system.slice': above,
+            }
+            self.assertEqual(150000 + 102400, available(service, groups))
+
+        with self.subTest('the swap limit of a group above counts as well'):
+            groups = {
+                '/system.slice/motioneye.service': limited,
+                '/system.slice': {'swap.max': '0', 'swap.current': '0'},
+            }
+            self.assertEqual(300000, available(service, groups))
+
+        with self.subTest('a container sees its limit at the top'):
+            top = dict(limited, max='300000', current='100000')
+            self.assertEqual(300000 + 102400, available('0::/\n', {'': top}))
+
+        with self.subTest('more in use than the limit allows'):
+            group = dict(limited, max='100000')
+            self.assertEqual(
+                102400, available(service, {'/system.slice/motioneye.service': group})
+            )
+
+        # no limit, or one that can't be read: the machine's figure, as without all this
+        for name, cgroup, group in (
+            ('no limit', service, dict(limited, max='max\n')),
+            ('no figures', service, {'max': '500000'}),
+            ('garbage', service, dict(limited, current='?')),
+            ('no cache figures', service, dict(limited, stat='anon 200000\n')),
+            ('cgroup v1', '5:memory:/system.slice/motioneye.service\n', limited),
+            ('unknown', None, limited),
+            ('not UTF-8', UnicodeDecodeError('utf-8', b'\xe9', 0, 1, 'bad'), limited),
+        ):
+            with self.subTest(name):
+                groups = {'/system.slice/motioneye.service': group}
+                self.assertEqual(machine, available(cgroup, groups))
+
+        with self.subTest('a group outside of what this process sees'):
+            outside = '/../system.slice/motioneye.service'
+            self.assertEqual(machine, available(f'0::{outside}\n', {outside: limited}))
+
+    @gen_test(timeout=30)
+    async def test_a_refused_zip_comes_back_as_nothing(self):
+        camera_config = {'target_dir': self._camera_dir('a.jpg')}
+
+        fork = multiprocessing.get_context('fork')  # the zip process needs the patch
+        with (
+            patch.object(mediafiles, 'multiprocessing', fork),
+            patch.object(mediafiles, '_memory_available', return_value=1),
+        ):
+            data = await mediafiles.get_zipped_content(camera_config, 'picture', 'g')
+
+        self.assertEqual(b'', data)  # and not None, which is a zip that failed
 
     @gen_test(timeout=30)
     async def test_the_zip_comes_back_from_its_process(self):

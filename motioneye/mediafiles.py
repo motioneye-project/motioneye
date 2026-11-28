@@ -117,6 +117,9 @@ _timelapse_data = None
 # the camera of the timelapse: only it gets to follow the run and fetch the movie
 _timelapse_camera_id = None
 
+# where the control groups (v2) are mounted
+_CGROUP_PATH = '/sys/fs/cgroup'
+
 _ffmpeg_binary_cache = None
 
 
@@ -353,6 +356,56 @@ def _do_list_media(
     pipe.close()
 
 
+def _memory_left_by_cgroups(swap: int) -> list[int]:
+    # what the memory limits of this process's control group and of those above it
+    # leave, in bytes: a container, or a service with MemoryMax=, has less than the
+    # machine; cgroup v2 only, and a group that can't be read counts as unlimited
+    try:
+        with open('/proc/self/cgroup') as f:
+            path = next(line for line in f if line.startswith('0::'))[3:].strip()
+
+    except (OSError, ValueError, StopIteration):  # ValueError: a name that isn't UTF-8
+        return []
+
+    if '..' in path.split('/'):  # outside of what this process can see
+        return []
+
+    groups = []
+    group = os.path.join(_CGROUP_PATH, path.strip('/')).rstrip('/')
+    while group.startswith(_CGROUP_PATH):
+        groups.append(group)
+        group = os.path.dirname(group)
+
+    left = []
+    for group in reversed(groups):  # from the top: a swap limit counts below it as well
+        with suppress(OSError, ValueError):
+            with open(os.path.join(group, 'memory.swap.max')) as f:
+                swap_limit = int(f.read())
+
+            with open(os.path.join(group, 'memory.swap.current')) as f:
+                swap = min(swap, max(swap_limit - int(f.read()), 0))
+
+        with suppress(OSError, ValueError, KeyError):
+            with open(os.path.join(group, 'memory.max')) as f:
+                limit = int(f.read())  # "max": no limit in this group
+
+            with open(os.path.join(group, 'memory.current')) as f:
+                used = int(f.read())
+
+            with open(os.path.join(group, 'memory.stat')) as f:
+                stat = dict(line.split() for line in f)
+
+            # the file cache and the cache of file names and inodes count as used,
+            # but are given up when memory is needed
+            used -= sum(
+                int(stat[key])
+                for key in ('active_file', 'inactive_file', 'slab_reclaimable')
+            )
+            left.append(max(limit - used, 0) + swap)
+
+    return left
+
+
 def _memory_available() -> int | None:
     # free memory and swap on disk, in bytes; pictures don't shrink in a zram swap
     try:
@@ -364,12 +417,13 @@ def _memory_available() -> int | None:
     except (OSError, ValueError, IndexError, KeyError):
         return None
 
+    swap = 0
     with suppress(OSError, ValueError, IndexError), open('/proc/swaps') as f:
-        for swap in [line.split() for line in f][1:]:
-            if not swap[0].startswith('/dev/zram'):
-                available += int(swap[2]) - int(swap[3])
+        for entry in [line.split() for line in f][1:]:
+            if not entry[0].startswith('/dev/zram'):
+                swap += int(entry[2]) - int(entry[3])
 
-    return available * 1024
+    return min([(available + swap) * 1024, *_memory_left_by_cgroups(swap * 1024)])
 
 
 def _do_zip(pipe, target_dir, exts, sub_path, working):
@@ -388,6 +442,10 @@ def _do_zip(pipe, target_dir, exts, sub_path, working):
             f' and {available >> 20} MB is free'
         )
         working.value = False
+        # no zip is empty: this tells motionEye that it was refused for its size
+        with suppress(Exception):
+            pipe.send_bytes(b'')
+
         pipe.close()
         return
 
@@ -836,6 +894,7 @@ def get_media_content(camera_config: dict, path: str):
 
 
 def get_zipped_content(camera_config: dict, media_type: str, group: str) -> Awaitable:
+    # gives the zip, nothing (b'') if it was refused for its size, or None if it failed
     target_dir: str = camera_config['target_dir']
     utils.validate_paths(group, target_dir=target_dir)
 
