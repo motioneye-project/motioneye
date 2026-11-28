@@ -1165,31 +1165,36 @@ def motion_camera_ui_to_dict(ui: dict, prev_config: dict | None = None) -> dict:
     main_config = get_main()  # needed for surveillance password
 
     # regex definitions for input sanity checks in backend
-    # they must match the ones in motioneye/static/js/main.js
-    deviceNameValidRegExp = '^[A-Za-z0-9-_+ ]+$'
+    # they must match the ones in motioneye/static/js/main.js, where $ means what \Z
+    # means here, while Python's $ would also match before a trailing newline
+    deviceNameValidRegExp = r'^[A-Za-z0-9-_+ ]+\Z'
     deviceNameFailMessage = _(
         'Device names are only allowed to contain alphanumerical characters, hyphen -, underscore _, plus +, and space'
     )
-    filenameValidRegExp = '^([A-Za-z0-9 ()/._-]|%[CYmdHMSIplqv$])+$'
+    filenameValidRegExp = r'^([A-Za-z0-9 ()/._-]|%[CYmdHMSIplqv$])+\Z'
     filenameFailMessage = _(
         'File names are only allowed to contain alphanumerical characters, parenthesis (), forward slash /, dot ., '
         'underscore _, hyphen -, space, and a subset of motion conversion specifiers: %C %Y %m %d %H %M %S %I %p %l %q %v %$'
     )
-    dirnameValidRegExp = '^[A-Za-z0-9 ()/._-]+$'
+    dirnameValidRegExp = r'^[A-Za-z0-9 ()/._-]+\Z'
     dirnameFailMessage = _(
         'Directory names are only allowed to contain alphanumerical characters, space, parenthesis (), forward slash /, '
         'dot ., underscore _, and hyphen -'
     )
-    emailValidRegExp = '^[A-Za-z0-9 _+.@^~<>,-]+$'
+    emailValidRegExp = r'^[A-Za-z0-9 _+.@^~<>,-]+\Z'
     emailFailMessage = _(
         'Email addresses are only allowed to contain alphanumerical characters, underscore _, plus +, dot ., at @, '
         'caret ^, tilde ~, angle brackets <>, hyphen -, and may be separated by comma, and space'
     )
-    webHookUrlValidRegExp = '^[^;\']+$'
+    webHookUrlValidRegExp = r'^[^;\'\r\n]+\Z'
     webHookUrlFailMessage = _(
         'URLs are not allowed to contain caret ^, semicolon ;, or apostrophe \''
     )
-    telegramThreadIdValidRegExp = '^[1-9][0-9]*$'
+    webHookHttpMethodValidRegExp = r'^(GET|POST|POSTf|POSTj)\Z'
+    webHookHttpMethodFailMessage = _(
+        'The webhook HTTP method must be one of GET, POST, POSTf, or POSTj'
+    )
+    telegramThreadIdValidRegExp = r'^[1-9][0-9]*\Z'
     telegramThreadIdFailMessage = _('Telegram topic IDs must be positive integers')
 
     data = {
@@ -1686,7 +1691,12 @@ def motion_camera_ui_to_dict(ui: dict, prev_config: dict | None = None) -> dict:
             "{script}{flag} '{method}' '{url}'".format(
                 script=meyectl.find_command('webhook'),
                 flag='' if verify else ' --no-verify',
-                method=ui['web_hook_notifications_http_method'],
+                method=input_sanity_check(
+                    webHookHttpMethodValidRegExp,
+                    ui['web_hook_notifications_http_method'],
+                    'web_hook_notifications_http_method',
+                    webHookHttpMethodFailMessage,
+                ),
                 url=_webhook_url_to_motion(url),
             )
         )
@@ -1722,7 +1732,12 @@ def motion_camera_ui_to_dict(ui: dict, prev_config: dict | None = None) -> dict:
             "{script}{flag} '{method}' '{url}'".format(
                 script=meyectl.find_command('webhook'),
                 flag='' if verify else ' --no-verify',
-                method=ui['web_hook_end_notifications_http_method'],
+                method=input_sanity_check(
+                    webHookHttpMethodValidRegExp,
+                    ui['web_hook_end_notifications_http_method'],
+                    'web_hook_end_notifications_http_method',
+                    webHookHttpMethodFailMessage,
+                ),
                 url=_webhook_url_to_motion(url),
             )
         )
@@ -1756,7 +1771,12 @@ def motion_camera_ui_to_dict(ui: dict, prev_config: dict | None = None) -> dict:
             "{script}{flag} '{method}' '{url}'".format(
                 script=meyectl.find_command('webhook'),
                 flag='' if verify else ' --no-verify',
-                method=ui['web_hook_storage_http_method'],
+                method=input_sanity_check(
+                    webHookHttpMethodValidRegExp,
+                    ui['web_hook_storage_http_method'],
+                    'web_hook_storage_http_method',
+                    webHookHttpMethodFailMessage,
+                ),
                 url=_webhook_url_to_motion(url),
             )
         )
@@ -1790,7 +1810,12 @@ def motion_camera_ui_to_dict(ui: dict, prev_config: dict | None = None) -> dict:
             "{script}{flag} '{method}' '{url}'".format(
                 script=meyectl.find_command('webhook'),
                 flag='' if verify else ' --no-verify',
-                method=ui['web_hook_storage_http_method'],
+                method=input_sanity_check(
+                    webHookHttpMethodValidRegExp,
+                    ui['web_hook_storage_http_method'],
+                    'web_hook_storage_http_method',
+                    webHookHttpMethodFailMessage,
+                ),
                 url=_webhook_url_to_motion(url),
             )
         )
