@@ -18,6 +18,8 @@ var filenameValidRegExp = new RegExp('^([A-Za-z0-9 \(\)/._-]|%[CYmdHMSIplqv$])+$
 var dirnameValidRegExp = new RegExp('^[A-Za-z0-9 \(\)/._-]+$');
 var emailValidRegExp = new RegExp('^[A-Za-z0-9 _+.@^~<>,-]+$');
 var webHookUrlValidRegExp = new RegExp('^[^;\'\r\n]+$');
+// in motioneye/uploadservices.py: an SSE-C key is 32 bytes in base64
+var sseCKeyValidRegExp = /^[A-Za-z0-9+\/]{43}=$/;
 var initialConfigFetched = false; /* used to workaround browser extensions that trigger stupid change events */
 var pageContainer = null;
 var overlayVisible = false;
@@ -595,6 +597,13 @@ function initUI() {
     makeCustomValidator($('#imageFileNameEntry, #movieFileNameEntry'), function (value) {
         if (!value.match(filenameValidRegExp)) {
             return i18n.gettext("specialaj signoj ne rajtas en dosiernomo");
+        }
+
+        return true;
+    });
+    makeCustomValidator($('#uploadSseCKeyEntry'), function (value) {
+        if (value && !sseCKeyValidRegExp.test(value)) {
+            return i18n.gettext('The encryption key must be 32 bytes in base64, as made by "openssl rand 32 | base64"');
         }
 
         return true;
@@ -2939,7 +2948,7 @@ function doRestore() {
 }
 
 function doTestUpload() {
-    var q = $('#uploadPortEntry, #uploadLocationEntry, #uploadServerEntry');
+    var q = $('#uploadPortEntry, #uploadLocationEntry, #uploadServerEntry, #uploadSseCKeyEntry');
     var valid = true;
     q.each(function() {
         this.validate();
