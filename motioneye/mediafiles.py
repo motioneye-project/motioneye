@@ -22,6 +22,7 @@ import multiprocessing
 import os.path
 import re
 import subprocess
+import sys
 from collections import deque
 from collections.abc import Awaitable, Callable
 from contextlib import suppress
@@ -426,7 +427,7 @@ def _memory_available() -> int | None:
     return min([(available + swap) * 1024, *_memory_left_by_cgroups(swap * 1024)])
 
 
-def _do_zip(pipe, target_dir, exts, sub_path, working):
+def _do_zip(pipe, target_dir, exts, sub_path):
     mf = _list_media_files(target_dir, exts, sub_path, with_stat=True)
     paths = []
     size = 0
@@ -441,11 +442,7 @@ def _do_zip(pipe, target_dir, exts, sub_path, working):
             f'not zipping {size >> 20} MB of files: that takes twice as much memory'
             f' and {available >> 20} MB is free'
         )
-        working.value = False
-        # no zip is empty: this tells motionEye that it was refused for its size
-        with suppress(Exception):
-            pipe.send_bytes(b'')
-
+        # ending well without a zip tells motionEye that it was refused for its size
         pipe.close()
         return
 
@@ -462,17 +459,21 @@ def _do_zip(pipe, target_dir, exts, sub_path, working):
     except Exception as e:
         logging.error(f'failed to create zip file: {e}')
 
-        working.value = False
         pipe.close()
-        return
+        sys.exit(1)  # ending badly tells motionEye that there is no zip
 
     try:
-        working.value = False
-        pipe.send_bytes(data.getvalue())  # as is: pickling would copy it once more
+        # as is: motionEye takes all that comes through the pipe for the zip
+        with open(pipe.fileno(), 'wb', closefd=False) as f:
+            f.write(data.getvalue())
+
+        # before the pipe closes: motionEye waits for the end of this process then
+        data.close()
         logging.debug('zip data ready')
 
     except Exception as e:
         logging.error(f'failed to send the zip data: {e}')
+        sys.exit(1)  # not all of it went out
 
     finally:
         pipe.close()
@@ -904,63 +905,73 @@ def get_zipped_content(camera_config: dict, media_type: str, group: str) -> Awai
     elif media_type == 'movie':
         exts = _MOVIE_EXTS
 
-    working = multiprocessing.Value('b')
-    working.value = True
-
     logging.debug('starting zip subprocess...')
 
     parent_pipe, child_pipe = multiprocessing.Pipe(duplex=False)
     process = multiprocessing.Process(
-        target=_do_zip, args=(child_pipe, target_dir, exts, group, working)
+        target=_do_zip, args=(child_pipe, target_dir, exts, group)
     )
     process.start()
     child_pipe.close()
 
-    # poll the subprocess to see when it has finished
-    started = datetime.now()
-
-    # gets itself as poll: naming itself would keep the zip until a garbage collection
-    def poll_process(poll):
-        # ended without saying it's done: killed or crashed
-        if not process.is_alive() and working.value:
-            logging.error('the zip process ended without a zip file')
-            fut.set_result(None)
-
-        elif working.value:
-            now = datetime.now()
-            delta = now - started
-            if delta.seconds < settings.ZIP_TIMEOUT:
-                IOLoop.current().call_later(0.5, poll, poll)
-
-            else:  # process did not finish in time
-                logging.error('timeout waiting for the zip process to finish')
-                # not SIGTERM: it has the server's handler for that and would go on
-                with suppress(Exception):  # nevermind
-                    process.kill()
-
-                fut.set_result(None)
-
-        else:  # finished
-            try:
-                data = parent_pipe.recv_bytes()
-                logging.debug(f'zip process has returned {len(data)} bytes')
-
-            except EOFError:  # nothing was sent: the zip process has said why
-                data = None
-
-            except Exception as e:
-                logging.error(f'failed to receive the zip data: {e!r}')
-                # nobody reads from it any more, and it would wait for that; not
-                # os.kill(): is_alive() may have reaped it, and its pid be someone else's
-                with suppress(Exception):
-                    process.kill()
-
-                data = None
-
-            fut.set_result(data)
-
+    # read the pipe as the zip process fills it, without waiting for it and holding
+    # up the server meanwhile; the process's exit closes the pipe
     fut: Future = Future()
-    poll_process(poll_process)
+    loop = IOLoop.current()
+    fd = parent_pipe.fileno()
+    os.set_blocking(fd, False)
+    data = BytesIO()
+
+    def done(result) -> None:
+        loop.remove_handler(fd)
+        loop.remove_timeout(timeout_handle)
+        parent_pipe.close()
+        fut.set_result(result)
+
+    def on_readable(fd, events) -> None:
+        try:
+            # up to 1 MB at a turn of the loop: with one read at a turn, a big zip
+            # comes in slowly while the server is busy with other requests
+            for _ in range(16):
+                chunk = os.read(fd, 1 << 16)
+                data.write(chunk)
+                if not chunk:
+                    break
+
+        except BlockingIOError:
+            return
+
+        except Exception as e:
+            logging.error(f'failed to receive the zip data: {e!r}')
+            # nobody reads from it any more, and it would wait for that
+            with suppress(Exception):
+                process.kill()
+
+            done(None)
+            return
+
+        if chunk:
+            return
+
+        process.join()
+        if process.exitcode != 0:  # killed or crashed, or it has said why it failed
+            logging.error(f'zip process ended with code {process.exitcode}')
+            done(None)
+            return
+
+        logging.debug(f'zip process has returned {data.tell()} bytes')
+        done(data.getvalue())  # nothing (b'') if it was refused for its size
+
+    def on_timeout() -> None:
+        logging.error('timeout waiting for the zip process to finish')
+        # not SIGTERM: it has the server's handler for that and would go on
+        with suppress(Exception):  # nevermind
+            process.kill()
+
+        done(None)
+
+    timeout_handle = loop.call_later(settings.ZIP_TIMEOUT, on_timeout)
+    loop.add_handler(fd, on_readable, IOLoop.READ)
     return fut
 
 
