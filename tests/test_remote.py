@@ -281,6 +281,13 @@ class TestRemoteErrorAnswers(unittest.IsolatedAsyncioTestCase):
 
         self.assertEqual(error, resp.error)
 
+    async def test_a_zip_that_was_not_made_is_an_error_with_its_reason(self):
+        error = 'not enough free memory to zip these files'
+        with _http_answer(json.dumps({'error': error}).encode()):
+            resp = await remote.make_zipped_content(self._LOCAL_CONFIG, 'picture', 'g')
+
+        self.assertEqual(error, resp.error)
+
     async def test_failed_list_is_an_error(self):
         with _http_answer(json.dumps({'error': 'motion is not running'}).encode()):
             resp = await remote.list_cameras(self._LOCAL_CONFIG)

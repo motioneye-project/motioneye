@@ -540,6 +540,11 @@ class PictureHandler(BaseHandler):
             if data is None:
                 return self.finish_json({'error': 'failed to create zip file'})
 
+            if not data:  # refused for its size, the log has the figures
+                return self.finish_json(
+                    {'error': 'not enough free memory to zip these files'}
+                )
+
             key = mediafiles.set_prepared_cache(camera_id, data)
             logging.debug(
                 f'prepared zip file for group "{group or "ungrouped"}" of camera {camera_id} with key {key}'

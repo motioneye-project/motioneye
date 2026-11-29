@@ -32,7 +32,6 @@ from multiprocessing.reduction import ForkingPickler
 from secrets import token_hex
 from select import PIPE_BUF
 from signal import SIGKILL, SIGTERM
-from tempfile import TemporaryFile
 from typing import Any
 from zipfile import ZipFile
 
@@ -117,6 +116,9 @@ _timelapse_process: Any = None
 _timelapse_data = None
 # the camera of the timelapse: only it gets to follow the run and fetch the movie
 _timelapse_camera_id = None
+
+# where the control groups (v2) are mounted
+_CGROUP_PATH = '/sys/fs/cgroup'
 
 _ffmpeg_binary_cache = None
 
@@ -354,25 +356,108 @@ def _do_list_media(
     pipe.close()
 
 
+def _memory_left_by_cgroups(swap: int) -> list[int]:
+    # what the memory limits of this process's control group and of those above it
+    # leave, in bytes: a container, or a service with MemoryMax=, has less than the
+    # machine; cgroup v2 only, and a group that can't be read counts as unlimited
+    try:
+        with open('/proc/self/cgroup') as f:
+            path = next(line for line in f if line.startswith('0::'))[3:].strip()
+
+    except (OSError, ValueError, StopIteration):  # ValueError: a name that isn't UTF-8
+        return []
+
+    if '..' in path.split('/'):  # outside of what this process can see
+        return []
+
+    groups = []
+    group = os.path.join(_CGROUP_PATH, path.strip('/')).rstrip('/')
+    while group.startswith(_CGROUP_PATH):
+        groups.append(group)
+        group = os.path.dirname(group)
+
+    left = []
+    for group in reversed(groups):  # from the top: a swap limit counts below it as well
+        with suppress(OSError, ValueError):
+            with open(os.path.join(group, 'memory.swap.max')) as f:
+                swap_limit = int(f.read())
+
+            with open(os.path.join(group, 'memory.swap.current')) as f:
+                swap = min(swap, max(swap_limit - int(f.read()), 0))
+
+        with suppress(OSError, ValueError, KeyError):
+            with open(os.path.join(group, 'memory.max')) as f:
+                limit = int(f.read())  # "max": no limit in this group
+
+            with open(os.path.join(group, 'memory.current')) as f:
+                used = int(f.read())
+
+            with open(os.path.join(group, 'memory.stat')) as f:
+                stat = dict(line.split() for line in f)
+
+            # the file cache and the cache of file names and inodes count as used,
+            # but are given up when memory is needed
+            used -= sum(
+                int(stat[key])
+                for key in ('active_file', 'inactive_file', 'slab_reclaimable')
+            )
+            left.append(max(limit - used, 0) + swap)
+
+    return left
+
+
+def _memory_available() -> int | None:
+    # free memory and swap on disk, in bytes; pictures don't shrink in a zram swap
+    try:
+        with open('/proc/meminfo') as f:
+            available = int(
+                dict(line.split(':', 1) for line in f)['MemAvailable'].split()[0]
+            )
+
+    except (OSError, ValueError, IndexError, KeyError):
+        return None
+
+    swap = 0
+    with suppress(OSError, ValueError, IndexError), open('/proc/swaps') as f:
+        for entry in [line.split() for line in f][1:]:
+            if not entry[0].startswith('/dev/zram'):
+                swap += int(entry[2]) - int(entry[3])
+
+    return min([(available + swap) * 1024, *_memory_left_by_cgroups(swap * 1024)])
+
+
 def _do_zip(pipe, target_dir, exts, sub_path, working):
-    mf = _list_media_files(target_dir, exts, sub_path, with_stat=False)
+    mf = _list_media_files(target_dir, exts, sub_path, with_stat=True)
     paths = []
-    for p, st in mf:  # st will be None when with_stat=False
+    size = 0
+    for p, st in mf:
         paths.append(p[len(target_dir) :].removeprefix('/'))
+        size += st.st_size
+
+    # the zip is held here and again by motionEye, so refuse one that can't fit
+    available = _memory_available()
+    if available is not None and size * 2 > available:
+        logging.error(
+            f'not zipping {size >> 20} MB of files: that takes twice as much memory'
+            f' and {available >> 20} MB is free'
+        )
+        working.value = False
+        # no zip is empty: this tells motionEye that it was refused for its size
+        with suppress(Exception):
+            pipe.send_bytes(b'')
+
+        pipe.close()
+        return
 
     logging.debug(f'adding {len(paths)} files to the zip file')
 
+    # in memory: it ends up there anyway, and so no zip file is written to the disk
+    data = BytesIO()
     try:
-        # without a name, so that zips made at the same time cannot share the file
-        with TemporaryFile(dir=settings.MEDIA_PATH) as zip_file:
-            with ZipFile(zip_file, mode='w') as f:
-                for path in paths:
-                    full_path = os.path.join(target_dir, path)
-                    f.write(full_path, path)
-
-            logging.debug('reading zip file into memory')
-            zip_file.seek(0)
-            data = zip_file.read()
+        with ZipFile(data, mode='w') as f:
+            for path in paths:
+                full_path = os.path.join(target_dir, path)
+                f.write(full_path, path)
 
     except Exception as e:
         logging.error(f'failed to create zip file: {e}')
@@ -383,11 +468,11 @@ def _do_zip(pipe, target_dir, exts, sub_path, working):
 
     try:
         working.value = False
-        pipe.send(data)
+        pipe.send_bytes(data.getvalue())  # as is: pickling would copy it once more
         logging.debug('zip data ready')
 
     except Exception as e:
-        logging.error(f'failed to send zip file: {e}')
+        logging.error(f'failed to send the zip data: {e}')
 
     finally:
         pipe.close()
@@ -809,6 +894,7 @@ def get_media_content(camera_config: dict, path: str):
 
 
 def get_zipped_content(camera_config: dict, media_type: str, group: str) -> Awaitable:
+    # gives the zip, nothing (b'') if it was refused for its size, or None if it failed
     target_dir: str = camera_config['target_dir']
     utils.validate_paths(group, target_dir=target_dir)
 
@@ -833,32 +919,48 @@ def get_zipped_content(camera_config: dict, media_type: str, group: str) -> Awai
     # poll the subprocess to see when it has finished
     started = datetime.now()
 
-    def poll_process():
-        if working.value:
+    # gets itself as poll: naming itself would keep the zip until a garbage collection
+    def poll_process(poll):
+        # ended without saying it's done: killed or crashed
+        if not process.is_alive() and working.value:
+            logging.error('the zip process ended without a zip file')
+            fut.set_result(None)
+
+        elif working.value:
             now = datetime.now()
             delta = now - started
             if delta.seconds < settings.ZIP_TIMEOUT:
-                IOLoop.current().call_later(0.5, poll_process)
+                IOLoop.current().call_later(0.5, poll, poll)
 
             else:  # process did not finish in time
                 logging.error('timeout waiting for the zip process to finish')
+                # not SIGTERM: it has the server's handler for that and would go on
                 with suppress(Exception):  # nevermind
-                    os.kill(process.pid, SIGTERM)
+                    process.kill()
 
                 fut.set_result(None)
 
         else:  # finished
             try:
-                data = parent_pipe.recv()
+                data = parent_pipe.recv_bytes()
                 logging.debug(f'zip process has returned {len(data)} bytes')
 
-            except Exception:
+            except EOFError:  # nothing was sent: the zip process has said why
+                data = None
+
+            except Exception as e:
+                logging.error(f'failed to receive the zip data: {e!r}')
+                # nobody reads from it any more, and it would wait for that; not
+                # os.kill(): is_alive() may have reaped it, and its pid be someone else's
+                with suppress(Exception):
+                    process.kill()
+
                 data = None
 
             fut.set_result(data)
 
     fut: Future = Future()
-    poll_process()
+    poll_process(poll_process)
     return fut
 
 

@@ -132,6 +132,23 @@ class PreparedFilesPerCameraTest(HandlerTestCase):
         self.assertEqual(200, response.code)
         self.assertEqual(b'private zip', response.body)
 
+    def test_a_zip_that_was_not_made_says_why(self):
+        for data, error in (
+            (None, 'failed to create zip file'),
+            (b'', 'not enough free memory to zip these files'),
+        ):
+            with (
+                self.subTest(error=error),
+                patch.object(
+                    mediafiles, 'get_zipped_content', AsyncMock(return_value=data)
+                ),
+            ):
+                response = self._get('2/zipped/g/', 'admin')
+
+                self.assertEqual({'error': error}, loads(response.body))
+
+        self.assertEqual({}, mediafiles._prepared_files)  # and nothing is kept for it
+
     def test_start_while_another_camera_runs_is_an_error(self):
         mediafiles._timelapse_camera_id = 2
         mediafiles._timelapse_process = _running(0.5)
