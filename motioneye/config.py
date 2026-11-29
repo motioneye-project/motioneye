@@ -1199,11 +1199,11 @@ def motion_camera_ui_to_dict(ui: dict, prev_config: dict | None = None) -> dict:
 
     # not with input_sanity_check, whose message would show the key; a stored key
     # from before this check must not keep the other settings from being saved
-    sse_c_key = str(ui['upload_sse_c_key']).strip()
+    sse_c_key = ui['upload_sse_c_key']
     if (
         ui['upload_enabled']
         and ui['upload_service'] == 's3'
-        and sse_c_key != str(prev_config.get('@upload_sse_c_key', '')).strip()
+        and sse_c_key != prev_config.get('@upload_sse_c_key', '')
         and not uploadservices.sse_c_key_is_valid(sse_c_key)
     ):
         raise ValueError(

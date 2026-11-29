@@ -36,9 +36,16 @@ class SseCKeyTest(_ConfigCase):
         ui.update(upload_enabled=enabled, upload_service=service, upload_sse_c_key=key)
         return config.motion_camera_ui_to_dict(ui, self.camera)
 
-    def test_a_valid_key_is_saved_without_surrounding_space(self):
-        data = self._save_upload(f' {_KEY}\n')
-        self.assertEqual(_KEY, data['@upload_sse_c_key'])
+    def test_a_valid_key_is_saved(self):
+        self.assertEqual(_KEY, self._save_upload(_KEY)['@upload_sse_c_key'])
+
+    def test_a_key_with_space_or_a_line_feed_around_it_is_refused(self):
+        for key in (f' {_KEY}', f'{_KEY} ', f'{_KEY}\n'):
+            with (
+                self.subTest(key=key),
+                self.assertRaisesRegex(ValueError, '32 bytes in base64'),
+            ):
+                self._save_upload(key)
 
     def test_no_key_means_no_encryption(self):
         self.assertEqual('', self._save_upload('')['@upload_sse_c_key'])
@@ -62,8 +69,8 @@ class SseCKeyTest(_ConfigCase):
         for stored in ('my secret password', ' my secret password '):
             with self.subTest(stored=stored):
                 self.camera['@upload_sse_c_key'] = stored
-                data = self._save_upload('my secret password')
-                self.assertEqual('my secret password', data['@upload_sse_c_key'])
+                data = self._save_upload(stored)
+                self.assertEqual(stored, data['@upload_sse_c_key'])
 
                 with self.assertRaisesRegex(ValueError, '32 bytes in base64'):
                     self._save_upload('another password')

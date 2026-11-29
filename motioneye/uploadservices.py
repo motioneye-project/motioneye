@@ -1263,8 +1263,9 @@ class SFTP(UploadService):
         return self._conn
 
 
-# SSE-C takes an AES-256 key, 32 bytes, in base64; the same as in main.js
-SSE_C_KEY_REGEXP = r'^[A-Za-z0-9+/]{43}=$'
+# SSE-C takes an AES-256 key, 32 bytes, in base64; the same as in main.js, without
+# its anchors as it is used with re.fullmatch
+SSE_C_KEY_REGEXP = r'[A-Za-z0-9+/]{43}='
 SSE_C_KEY_ERROR = (
     'The encryption key must be 32 bytes in base64, '
     'as made by "openssl rand 32 | base64"'
@@ -1309,7 +1310,7 @@ class S3(UploadService):
         if data.get('bucket') is not None:
             self._bucket = data['bucket']
         if data.get('sse_c_key') is not None:
-            self._sse_c_key = str(data['sse_c_key']).strip()
+            self._sse_c_key = data['sse_c_key']
         if data.get('verify') is not None:
             self._verify = utils.verify_setting(data['verify'])
 

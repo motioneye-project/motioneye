@@ -602,7 +602,6 @@ function initUI() {
         return true;
     });
     makeCustomValidator($('#uploadSseCKeyEntry'), function (value) {
-        value = value.trim();
         if (value && !sseCKeyValidRegExp.test(value)) {
             return i18n.gettext('The encryption key must be 32 bytes in base64, as made by "openssl rand 32 | base64"');
         }
@@ -2021,7 +2020,7 @@ function cameraUi2Dict() {
         'upload_access_key': $('#uploadAccessKeyEntry').val(),
         'upload_secret_key': $('#uploadSecretKeyEntry').val(),
         'upload_bucket': $('#uploadBucketEntry').val(),
-        'upload_sse_c_key': $('#uploadSseCKeyEntry').val().trim(),
+        'upload_sse_c_key': $('#uploadSseCKeyEntry').val(),
         'clean_cloud_enabled': $('#cleanCloudEnabledSwitch')[0].checked,
         'clean_uploaded': $('#cleanUploadedSwitch')[0].checked,
         'web_hook_storage_enabled': $('#webHookStorageEnabledSwitch')[0].checked,
@@ -2981,7 +2980,7 @@ function doTestUpload() {
         access_key: $('#uploadAccessKeyEntry').val(),
         secret_key: $('#uploadSecretKeyEntry').val(),
         bucket: $('#uploadBucketEntry').val(),
-        sse_c_key: $('#uploadSseCKeyEntry').val().trim()
+        sse_c_key: $('#uploadSseCKeyEntry').val()
     };
 
     var cameraId = $('#cameraSelect').val();

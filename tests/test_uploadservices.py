@@ -462,6 +462,8 @@ class TestS3SseCKey(unittest.TestCase):
             (b64encode(bytes(16)).decode(), False),
             (bytes(32).hex(), False),
             (self._KEY + '\n', False),
+            (f' {self._KEY}', False),
+            (f'{self._KEY} ', False),
         ):
             with self.subTest(key=key):
                 self.assertIs(valid, uploadservices.sse_c_key_is_valid(key))
@@ -477,7 +479,7 @@ class TestS3SseCKey(unittest.TestCase):
     def test_the_test_still_lists_the_buckets_with_a_good_key(self):
         with patch.object(uploadservices.S3, '_client') as client:
             client.return_value.list_buckets.return_value = {'Buckets': []}
-            self.assertIs(True, self._service(f' {self._KEY} ').test_access())
+            self.assertIs(True, self._service(self._KEY).test_access())
 
     def test_an_upload_with_a_bad_key_says_why(self):
         with (
