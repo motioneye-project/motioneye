@@ -912,24 +912,44 @@ class TestPreparedFilesPerCamera(AsyncTestCase):
         )
 
 
-def _ends_without_a_zip(pipe, target_dir, exts, sub_path, working):
-    os._exit(1)  # as when killed: never says it's done
+def _ends_without_a_zip(pipe, target_dir, exts, sub_path):
+    os._exit(1)  # as when killed
 
 
-def _never_ends(pipe, target_dir, exts, sub_path, working):
+def _never_ends(pipe, target_dir, exts, sub_path):
     signal(SIGTERM, SIG_IGN)  # the server's processes catch it and go on
     sleep(60)
 
 
-def _says_done_without_a_zip(pipe, target_dir, exts, sub_path, working):
-    working.value = False
+def _ends_well_without_a_zip(pipe, target_dir, exts, sub_path):
+    pipe.close()  # as when the zip was refused for its size
+
+
+def _sends_half_a_zip(pipe, target_dir, exts, sub_path):
+    os.write(pipe.fileno(), b'half')
+    os.kill(os.getpid(), SIGKILL)  # killed while the zip goes out
+
+
+# what the two zip processes below wait for; not an event: setting one waits
+# for a zip process that was killed while it waited
+_zip_goes_on = None
+
+
+def _sends_a_zip_when_told(pipe, target_dir, exts, sub_path):
+    if not _zip_goes_on.acquire(timeout=10):
+        os._exit(1)
+
+    os.write(pipe.fileno(), b'zip')
     pipe.close()
 
 
-def _sends_half_a_zip(pipe, target_dir, exts, sub_path, working):
-    working.value = False
-    os.write(pipe.fileno(), struct.pack('!i', 100) + b'half')  # 4 of 100 bytes
-    os._exit(0)
+def _sends_a_zip_in_two_parts(pipe, target_dir, exts, sub_path):
+    os.write(pipe.fileno(), b'first')
+    if not _zip_goes_on.acquire(timeout=10):
+        os._exit(1)
+
+    os.write(pipe.fileno(), b', second')
+    pipe.close()
 
 
 class TestZip(AsyncTestCase):
@@ -949,20 +969,29 @@ class TestZip(AsyncTestCase):
         return target_dir
 
     def _zip(self, target_dir, memory=None):
-        pipe = MagicMock()
-        working = MagicMock(value=True)
-        with patch.object(mediafiles, '_memory_available', return_value=memory):
-            mediafiles._do_zip(pipe, target_dir, mediafiles._PICTURE_EXTS, 'g', working)
+        # the files of the zip, nothing (b'') if it was refused, or None if it failed
+        parent_pipe, child_pipe = multiprocessing.Pipe(duplex=False)
+        self.addCleanup(parent_pipe.close)
+        try:
+            with patch.object(mediafiles, '_memory_available', return_value=memory):
+                mediafiles._do_zip(
+                    child_pipe, target_dir, mediafiles._PICTURE_EXTS, 'g'
+                )
 
-        self.assertFalse(working.value)
-        pipe.close.assert_called_once()
-        if not pipe.send_bytes.called:
+        except SystemExit as e:
+            self.assertEqual(1, e.code)
             return None
 
-        data = pipe.send_bytes.call_args.args[0]
+        finally:
+            self.assertTrue(child_pipe.closed)
+
+        with open(parent_pipe.fileno(), 'rb', closefd=False) as f:
+            data = f.read()
+
         if not data:  # refused for its size
             return data
 
+        self.assertEqual(b'PK', data[:2])  # the zip as it is, with nothing around it
         with ZipFile(BytesIO(data)) as f:
             return {name: f.read(name) for name in f.namelist()}
 
@@ -991,8 +1020,60 @@ class TestZip(AsyncTestCase):
 
         self.assertEqual({'g/12345.jpg': b'12345.jpg'}, self._zip(target_dir, 18))
         with self.assertLogs(level='ERROR'):
-            # an empty answer and not just a closed pipe: so that the user is told why
+            # it ends well with no zip, and not badly: so that the user is told why
             self.assertEqual(b'', self._zip(target_dir, 17))
+
+    def test_a_zip_that_cannot_be_made_ends_badly(self):
+        with (
+            patch.object(ZipFile, 'write', side_effect=OSError('no memory')),
+            self.assertLogs(level='ERROR'),
+        ):
+            # and not well, as a refused one: the user is told that it failed
+            self.assertIsNone(self._zip(self._camera_dir('a.jpg')))
+
+    def test_a_zip_that_cannot_go_out_ends_badly(self):
+        parent_pipe, child_pipe = multiprocessing.Pipe(duplex=False)
+        parent_pipe.close()  # nobody takes the zip
+
+        with (
+            patch.object(mediafiles, '_memory_available', return_value=None),
+            self.assertLogs(level='ERROR'),
+            self.assertRaises(SystemExit) as ended,
+        ):
+            mediafiles._do_zip(
+                child_pipe, self._camera_dir('a.jpg'), mediafiles._PICTURE_EXTS, 'g'
+            )
+
+        self.assertEqual(1, ended.exception.code)
+        self.assertTrue(child_pipe.closed)
+
+    def test_a_signal_while_the_zip_goes_out_does_not_cut_it_short(self):
+        target_dir = self._camera_dir('a.jpg')
+        # more than a pipe holds, so the zip process waits to be read
+        big = os.urandom(300_000)
+        Path(target_dir, 'g', 'big.jpg').write_bytes(big)
+        # the server's processes catch SIGTERM and go on: their write ends early
+        self.addCleanup(signal, SIGTERM, signal(SIGTERM, lambda *args: None))
+        fork = multiprocessing.get_context('fork')  # the zip process needs the handler
+        parent_pipe, child_pipe = fork.Pipe(duplex=False)
+        self.addCleanup(parent_pipe.close)
+        process = fork.Process(
+            target=mediafiles._do_zip,
+            args=(child_pipe, target_dir, mediafiles._PICTURE_EXTS, 'g'),
+        )
+        process.start()
+        self.addCleanup(process.kill)
+        child_pipe.close()
+
+        data = b''
+        while chunk := os.read(parent_pipe.fileno(), 4096):
+            data += chunk
+            os.kill(process.pid, SIGTERM)
+
+        process.join(10)
+        self.assertEqual(0, process.exitcode)  # ended well: it is all of the zip
+        with ZipFile(BytesIO(data)) as f:
+            self.assertEqual(big, f.read('g/big.jpg'))
 
     @staticmethod
     def _files(files):
@@ -1126,21 +1207,82 @@ class TestZip(AsyncTestCase):
 
     @gen_test(timeout=30)
     async def test_the_zip_comes_back_from_its_process(self):
-        camera_config = {'target_dir': self._camera_dir('a.jpg')}
+        target_dir = self._camera_dir('a.jpg')
+        # more than a pipe holds: it comes in several parts
+        big = os.urandom(300_000)
+        Path(target_dir, 'g', 'big.jpg').write_bytes(big)
 
         # forked, as the server does
         fork = multiprocessing.get_context('fork')
         with patch.object(mediafiles, 'multiprocessing', fork):
-            zipped = mediafiles.get_zipped_content(camera_config, 'picture', 'g')
+            zipped = mediafiles.get_zipped_content(
+                {'target_dir': target_dir}, 'picture', 'g'
+            )
 
-        with ZipFile(BytesIO(await zipped)) as f:
-            self.assertEqual(['g/a.jpg'], f.namelist())
+        data = await zipped
+        self.assertEqual(b'PK', data[:2])  # the zip as it is, with nothing around it
+        with ZipFile(BytesIO(data)) as f:
+            self.assertEqual(['g/a.jpg', 'g/big.jpg'], sorted(f.namelist()))
+            self.assertEqual(big, f.read('g/big.jpg'))
 
         # and goes with its request, not with some later garbage collection
         gone = weakref.ref(zipped)
         del zipped
         await asyncio.sleep(0)  # lets the step that woke this test finish
         self.assertIsNone(gone())
+
+    @gen_test(timeout=30)
+    async def test_a_look_at_the_pipe_before_the_zip_comes_does_not_wait(self):
+        global _zip_goes_on
+        fork = multiprocessing.get_context('fork')  # the zip process needs it
+        _zip_goes_on = fork.Semaphore(0)
+        add_handler = self.io_loop.add_handler
+        handlers = []
+
+        def recorded(fd, handler, events):
+            handlers.append((fd, handler))
+            add_handler(fd, handler, events)
+
+        with (
+            patch.object(mediafiles, 'multiprocessing', fork),
+            patch.object(mediafiles, '_do_zip', _sends_a_zip_when_told),
+            patch.object(self.io_loop, 'add_handler', recorded),
+        ):
+            zipped = mediafiles.get_zipped_content(
+                {'target_dir': self._camera_dir('a.jpg')}, 'picture', 'g'
+            )
+
+        fd, handler = handlers[0]
+        # waiting here would be for the zip process, which waits for what comes next
+        handler(fd, self.io_loop.READ)
+        _zip_goes_on.release()
+        self.assertEqual(b'zip', await zipped)
+
+    @gen_test(timeout=30)
+    async def test_the_server_goes_on_while_a_zip_comes_in(self):
+        global _zip_goes_on
+        fork = multiprocessing.get_context('fork')  # the zip process needs it
+        _zip_goes_on = fork.Semaphore(0)
+        read = os.read
+
+        def read_and_tell_when_the_server_goes_on(fd, size):
+            chunk = read(fd, size)
+            if chunk == b'first':
+                # runs only if the server isn't held up until the rest has come
+                self.io_loop.add_callback(_zip_goes_on.release)
+
+            return chunk
+
+        with (
+            patch.object(mediafiles, 'multiprocessing', fork),
+            patch.object(mediafiles, '_do_zip', _sends_a_zip_in_two_parts),
+            patch.object(mediafiles.os, 'read', read_and_tell_when_the_server_goes_on),
+        ):
+            data = await mediafiles.get_zipped_content(
+                {'target_dir': self._camera_dir('a.jpg')}, 'picture', 'g'
+            )
+
+        self.assertEqual(b'first, second', data)
 
     @gen_test(timeout=10)  # not the ZIP_TIMEOUT of 500 s
     async def test_a_zip_process_that_dies_is_noticed_at_once(self):
@@ -1179,7 +1321,7 @@ class TestZip(AsyncTestCase):
         self.assertEqual(-SIGKILL, processes[0].exitcode)  # SIGTERM didn't end it
 
     @gen_test(timeout=10)
-    async def test_a_zip_that_arrives_in_part_is_logged(self):
+    async def test_a_zip_that_arrives_in_part_is_no_zip(self):
         camera_config = {'target_dir': self._camera_dir('a.jpg')}
 
         with (
@@ -1189,20 +1331,34 @@ class TestZip(AsyncTestCase):
             data = await mediafiles.get_zipped_content(camera_config, 'picture', 'g')
 
         self.assertIsNone(data)
-        self.assertIn('failed to receive the zip data', logs.output[0])
+        self.assertIn('zip process ended with code -9', logs.output[0])
+
+    @gen_test(timeout=30)
+    async def test_a_zip_that_cannot_be_made_is_not_taken_for_a_refused_one(self):
+        fork = multiprocessing.get_context('fork')  # the zip process needs the patch
+        with (
+            patch.object(mediafiles, 'multiprocessing', fork),
+            patch.object(ZipFile, 'write', side_effect=OSError('no memory')),
+            self.assertLogs(level='ERROR'),
+        ):
+            data = await mediafiles.get_zipped_content(
+                {'target_dir': self._camera_dir('a.jpg')}, 'picture', 'g'
+            )
+
+        self.assertIsNone(data)  # and not b'', which is a zip refused for its size
 
     @gen_test(timeout=10)
-    async def test_a_zip_process_that_sends_nothing_has_said_why(self):
+    async def test_a_zip_process_that_ends_well_with_nothing_has_said_why(self):
         camera_config = {'target_dir': self._camera_dir('a.jpg')}
 
         with (
-            patch.object(mediafiles, '_do_zip', _says_done_without_a_zip),
+            patch.object(mediafiles, '_do_zip', _ends_well_without_a_zip),
             patch.object(mediafiles.logging, 'error') as error,
         ):
             data = await mediafiles.get_zipped_content(camera_config, 'picture', 'g')
 
-        self.assertIsNone(data)
-        error.assert_not_called()  # e.g. the refusal: no second line for it
+        self.assertEqual(b'', data)
+        error.assert_not_called()  # the refusal: no second line for it
 
     @gen_test(timeout=30)
     async def test_a_zip_that_cannot_be_taken_in_ends_its_process(self):
@@ -1222,7 +1378,7 @@ class TestZip(AsyncTestCase):
         with (
             patch.object(mediafiles, 'multiprocessing', fork),
             patch.object(fork, 'Process', recorded),
-            patch.object(Connection, 'recv_bytes', side_effect=MemoryError),
+            patch.object(mediafiles.os, 'read', side_effect=MemoryError),
             self.assertLogs(level='ERROR') as logs,
         ):
             data = await mediafiles.get_zipped_content(
@@ -1230,6 +1386,8 @@ class TestZip(AsyncTestCase):
             )
 
         self.assertIsNone(data)
+        # once, and not at every look at the pipe from then on
+        self.assertEqual(1, len(logs.output))
         self.assertIn('failed to receive the zip data', logs.output[0])
         processes[0].join(10)
         self.assertEqual(-SIGKILL, processes[0].exitcode)
