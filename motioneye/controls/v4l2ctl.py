@@ -14,11 +14,14 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+import fcntl
 import logging
 import os.path
 import re
 import stat
+import struct
 import subprocess
+import sys
 
 from motioneye import utils
 
@@ -28,6 +31,12 @@ _resolutions_before_motion: dict = {}
 _ctrls_cache: dict = {}
 
 _DEV_V4L_BY_ID = '/dev/v4l/by-id/'
+
+# struct v4l2_capability (104 bytes): driver[16], card[32], bus_info[32], version,
+# capabilities, device_caps, reserved[3]; VIDIOC_QUERYCAP = _IOR('V', 0, it)
+_VIDIOC_QUERYCAP = 0x80685600
+_V4L2_CAP_VIDEO_CAPTURE = 0x00000001
+_V4L2_CAP_DEVICE_CAPS = 0x80000000
 
 
 def find_v4l2_ctl():
@@ -59,11 +68,16 @@ def list_devices():
         logging.debug(f'v4l2-ctl error: {e}')
 
     name = None
+    bus = ''
     devices = []
     output = utils.make_str(output)
     for line in output.split('\n'):
         if line.startswith('\t'):
             device = line.strip()
+            if not _is_capture_device(device, bus):
+                logging.debug(f'skipping {name}: {device}, which captures no video')
+                continue
+
             persistent_device = find_persistent_device(device)
             devices.append((device, persistent_device, name))
 
@@ -71,12 +85,51 @@ def list_devices():
 
         else:
             name = line.split('(')[0].strip()
+            bus = line.rsplit('(', 1)[-1].split(')')[0] if '(' in line else ''
 
     # clear the cache
     _resolutions_cache = {}
     _ctrls_cache = {}
 
     return devices
+
+
+def _is_capture_device(device, bus):
+    # e.g. a webcam's metadata node, a codec or an ISP node, or a media
+    # controller, none of which motion can capture from (#2969)
+    if not device.startswith('/dev/video'):
+        return False
+
+    # libcamera's V4L2 layer offers its camera as a capture device on each of the
+    # camera's nodes, so these are not asked
+    if bus.startswith('libcamera:'):
+        return True
+
+    if not sys.platform.startswith('linux'):
+        return True  # the ioctl below is numbered as on Linux
+
+    try:
+        caps = _device_caps(device)
+
+    except OSError as e:
+        logging.debug(f'could not tell what {device} can do: {e}')
+        return True  # offered as before
+
+    return bool(caps & _V4L2_CAP_VIDEO_CAPTURE)
+
+
+def _device_caps(device):
+    # the capabilities of the node itself ("Device Caps" of v4l2-ctl --info), asked
+    # here: a v4l2-ctl for each node took about a second with libcamera's layer
+    fd = os.open(device, os.O_RDWR | os.O_NONBLOCK)
+    try:
+        answer = fcntl.ioctl(fd, _VIDIOC_QUERYCAP, bytes(104))
+
+    finally:
+        os.close(fd)
+
+    caps, device_caps = struct.unpack_from('=II', answer, 84)
+    return device_caps if caps & _V4L2_CAP_DEVICE_CAPS else caps
 
 
 def list_resolutions(device):
