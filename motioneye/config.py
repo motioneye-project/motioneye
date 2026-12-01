@@ -2471,6 +2471,15 @@ def backup() -> bytes | None:
         for f in glob(os.path.join(settings.CONF_PATH, p))
     ]
 
+    # A keys file that can't be read, for example after motionEye ran as root
+    # once, would fail the whole backup.
+    keys_path = os.path.join(settings.CONF_PATH, 'api_keys.json')
+    if keys_path in files and not os.access(keys_path, os.R_OK):
+        logging.warning(
+            f'leaving the API keys out of the backup: cannot read "{keys_path}"'
+        )
+        files.remove(keys_path)
+
     try:
         buf = BytesIO()
         with tarfile.open(fileobj=buf, mode='w:gz') as tf:

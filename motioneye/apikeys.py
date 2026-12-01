@@ -103,6 +103,26 @@ def _load() -> list[dict[str, Any]]:
     return _keys
 
 
+def _keep_owner(fd: int, file_path: str) -> None:
+    """Give the new file the owner of the one it replaces. Otherwise motionEye
+    run as root once, for example to get debug logs, would leave a file the
+    service user can't read, and every key would be refused."""
+
+    try:
+        old = os.stat(file_path)
+    except FileNotFoundError:
+        return
+
+    new = os.fstat(fd)
+    if (new.st_uid, new.st_gid) == (old.st_uid, old.st_gid):
+        return
+
+    try:
+        os.fchown(fd, old.st_uid, old.st_gid)
+    except OSError as e:  # only root can give a file to another user
+        logging.warning(f'could not keep the owner of "{file_path}": {e}')
+
+
 def _save(keys: list[dict[str, Any]]) -> None:
     """Write the keys to the file, replacing it only once they are all written."""
 
@@ -117,6 +137,7 @@ def _save(keys: list[dict[str, Any]]) -> None:
         fd = os.open(tmp_path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
         with os.fdopen(fd, 'w', encoding='utf-8') as f:
             json.dump(keys, f, indent=4)
+            _keep_owner(f.fileno(), file_path)
 
         os.replace(tmp_path, file_path)
         _saved_at = int(time())

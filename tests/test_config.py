@@ -84,6 +84,17 @@ class TestBackup(unittest.TestCase):
 
         self._assert_tarball_members(data, ['api_keys.json'])
 
+    def test_backup_leaves_out_api_keys_it_cannot_read(self):
+        self._create_files('motion.conf', 'api_keys.json')
+
+        with (
+            patch('motioneye.config.os.access', return_value=False),
+            self.assertLogs(level='WARNING'),
+        ):
+            data = config.backup()
+
+        self._assert_tarball_members(data, ['motion.conf'])
+
     def test_backup_excludes_other_files(self):
         self._create_files(
             'motion.conf',
