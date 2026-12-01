@@ -3,8 +3,9 @@ import os
 import stat
 from shutil import rmtree
 from tempfile import mkdtemp
+from types import SimpleNamespace
 from unittest import TestCase
-from unittest.mock import patch
+from unittest.mock import ANY, patch
 
 from motioneye import apikeys
 
@@ -40,6 +41,27 @@ class ApiKeysTest(TestCase):
         apikeys.add('script', 'normal')
         mode = os.stat(os.path.join(self.conf_path, 'api_keys.json')).st_mode
         self.assertEqual(0o600, stat.S_IMODE(mode))
+
+    def test_a_save_keeps_the_owner_of_the_file(self):
+        # as when motionEye runs as root once, while the file is the service user's
+        apikeys.add('script', 'normal')
+        old = os.stat(os.path.join(self.conf_path, 'api_keys.json'))
+        root = SimpleNamespace(st_uid=old.st_uid + 1, st_gid=old.st_gid + 1)
+
+        with patch('motioneye.apikeys.os.fstat', return_value=root):
+            with patch('motioneye.apikeys.os.fchown') as fchown:
+                apikeys.add('another script', 'normal')
+            fchown.assert_called_once_with(ANY, old.st_uid, old.st_gid)
+
+            # only root can do that; the key is saved all the same
+            with (
+                patch('motioneye.apikeys.os.fchown', side_effect=PermissionError),
+                self.assertLogs(level='WARNING'),
+            ):
+                apikeys.add('third script', 'normal')
+
+        apikeys.reset()
+        self.assertEqual(3, len(apikeys.list_keys()))
 
     def test_verify_returns_the_role(self):
         _, admin_token = apikeys.add('admin script', 'admin')
