@@ -18,6 +18,7 @@ from __future__ import annotations
 import json
 import logging
 import os.path
+import re
 import ssl
 import sys
 import warnings
@@ -792,27 +793,46 @@ class Dropbox(UploadService):
                     )
                     self.save()
 
-                    # retry the request with refreshed credentials
-                    return self._request(url, body, headers, retry_auth=False)
-
                 except Exception:
                     self.error('refreshing credentials failed')
                     raise
 
-            elif str(e).count('not_found'):
+                # retry the request with refreshed credentials; how it fails is its own
+                # error, not the refresh's (#3128)
+                return self._request(url, body, headers, retry_auth=False)
+
+            # Dropbox tells the reason in the body, e.g. "path/not_found/.."
+            summary = self._error_summary(e)
+            if 'not_found' in summary:
                 msg = f'folder "{self._location}" not found'
                 self.error(msg)
-                raise FileNotFoundError(msg)
+                raise FileNotFoundError(msg) from e
 
-            else:
-                self.error(f'request failed: {e}')
-                raise
+            self.error(f'request failed: {e}' + (f' ({summary})' if summary else ''))
+            raise
 
         except Exception as e:
             self.error(f'request failed: {e}')
             raise
 
         return response.read()
+
+    @staticmethod
+    def _error_summary(e: HTTPError) -> str:
+        try:
+            error = json.loads(e.read())
+
+        except Exception:  # no body, or not JSON
+            return ''
+
+        if not isinstance(error, dict):
+            return ''
+
+        summary = error.get('error_summary')
+        if isinstance(summary, str):
+            return summary
+
+        return json.dumps(error['error']) if 'error' in error else ''
 
     def _request_credentials(self, authorization_key):
         headers = {'Content-Type': 'application/x-www-form-urlencoded'}
@@ -1243,6 +1263,20 @@ class SFTP(UploadService):
         return self._conn
 
 
+# SSE-C takes an AES-256 key, 32 bytes, in base64; the same as in main.js, without
+# its anchors as it is used with re.fullmatch
+SSE_C_KEY_REGEXP = r'[A-Za-z0-9+/]{43}='
+SSE_C_KEY_ERROR = (
+    'The encryption key must be 32 bytes in base64, '
+    'as made by "openssl rand 32 | base64"'
+)
+
+
+def sse_c_key_is_valid(key: str) -> bool:
+    """Whether the key is empty or a key that S3 takes for SSE-C."""
+    return not key or re.fullmatch(SSE_C_KEY_REGEXP, key) is not None
+
+
 class S3(UploadService):
     NAME = 's3'
 
@@ -1315,6 +1349,10 @@ class S3(UploadService):
             rel_filename = os.path.basename(filename)
 
         if self._sse_c_key:
+            # else S3 refuses every upload, with a less helpful message
+            if not sse_c_key_is_valid(self._sse_c_key):
+                raise ValueError(SSE_C_KEY_ERROR)
+
             sse_key_md5 = b64encode(
                 md5(b64decode(self._sse_c_key), usedforsecurity=False).digest()
             ).decode()
@@ -1334,6 +1372,10 @@ class S3(UploadService):
         s3.upload_file(filename, self._bucket, rel_filename, ExtraArgs=extra_args)
 
     def test_access(self):
+        # listing the buckets does not use the key, which uploads need
+        if not sse_c_key_is_valid(self._sse_c_key or ''):
+            return SSE_C_KEY_ERROR
+
         try:
             s3 = self._client()
             response = s3.list_buckets()

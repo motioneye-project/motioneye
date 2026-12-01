@@ -532,6 +532,12 @@ def set_main(main_config: dict) -> None:
             raise
 
 
+def _camera_config_file_id(name: str) -> float:
+    # the camera id in a "camera" line of motion.conf, other names go last
+    _match = match(r'^camera-(\d+)\.conf$', name)
+    return int(_match.group(1)) if _match else float('inf')
+
+
 def get_camera_ids() -> list:
     global _camera_ids_cache
     if _camera_ids_cache is not None:
@@ -745,7 +751,10 @@ def set_camera(camera_id: int, camera_config: dict) -> None:
         cameras: list = main_config.setdefault('camera', [])
         config_file_name = _CAMERA_CONFIG_FILE_NAME % {'id': camera_id}
         if camera_config['@enabled'] and config_file_name not in cameras:
+            # keep the order of the camera ids: Motion numbers the cameras by it,
+            # so a camera enabled again would otherwise change their numbers (#1887)
             cameras.append(config_file_name)
+            cameras.sort(key=_camera_config_file_id)
 
         elif not camera_config['@enabled']:
             cameras = [c for c in cameras if c != config_file_name]
@@ -816,12 +825,19 @@ SENDMAIL_KEYS = {
 SENDTELEGRAM_KEYS = {
     'api': '@telegram_notifications_api',
     'chatid': '@telegram_notifications_chat_id',
+    'thread_id': '@telegram_notifications_thread_id',
     'timespan': '@telegram_notifications_picture_time_span',
     'text_first': '@telegram_notifications_text_first',
+    'movies': '@telegram_notifications_movies',
 }
 _NOTIFICATION_KEYS = [*SENDMAIL_KEYS.values(), *SENDTELEGRAM_KEYS.values()]
 # absent in older camera files
-_OPTIONAL_NOTIFICATION_KEYS = {SENDMAIL_KEYS['verify'], SENDTELEGRAM_KEYS['text_first']}
+_OPTIONAL_NOTIFICATION_KEYS = {
+    SENDMAIL_KEYS['verify'],
+    SENDTELEGRAM_KEYS['thread_id'],
+    SENDTELEGRAM_KEYS['text_first'],
+    SENDTELEGRAM_KEYS['movies'],
+}
 MOMENT = '%Y-%m-%dT%H:%M:%S'  # the event time, expanded by motion
 _SHORT = f" %t '{MOMENT}'"
 
@@ -858,7 +874,7 @@ def _settings_to_ui(data: dict, keys: dict) -> dict:
         elif name.endswith('_verify'):
             ui[name] = utils.verify_setting(value)
 
-        elif name.endswith('_text_first'):
+        elif name.endswith(('_text_first', '_movies')):
             ui[name] = value.lower() == 'true'
 
         elif name.endswith('_time_span'):
@@ -1157,30 +1173,52 @@ def motion_camera_ui_to_dict(ui: dict, prev_config: dict | None = None) -> dict:
     main_config = get_main()  # needed for surveillance password
 
     # regex definitions for input sanity checks in backend
-    # they must match the ones in motioneye/static/js/main.js
-    deviceNameValidRegExp = '^[A-Za-z0-9-_+ ]+$'
+    # they must match the ones in motioneye/static/js/main.js, where $ means what \Z
+    # means here, while Python's $ would also match before a trailing newline
+    deviceNameValidRegExp = r'^[A-Za-z0-9-_+ ]+\Z'
     deviceNameFailMessage = _(
         'Device names are only allowed to contain alphanumerical characters, hyphen -, underscore _, plus +, and space'
     )
-    filenameValidRegExp = '^([A-Za-z0-9 ()/._-]|%[CYmdHMSIplqv$])+$'
+    filenameValidRegExp = r'^([A-Za-z0-9 ()/._-]|%[CYmdHMSIplqv$])+\Z'
     filenameFailMessage = _(
         'File names are only allowed to contain alphanumerical characters, parenthesis (), forward slash /, dot ., '
         'underscore _, hyphen -, space, and a subset of motion conversion specifiers: %C %Y %m %d %H %M %S %I %p %l %q %v %$'
     )
-    dirnameValidRegExp = '^[A-Za-z0-9 ()/._-]+$'
+    dirnameValidRegExp = r'^[A-Za-z0-9 ()/._-]+\Z'
     dirnameFailMessage = _(
         'Directory names are only allowed to contain alphanumerical characters, space, parenthesis (), forward slash /, '
         'dot ., underscore _, and hyphen -'
     )
-    emailValidRegExp = '^[A-Za-z0-9 _+.@^~<>,-]+$'
+    emailValidRegExp = r'^[A-Za-z0-9 _+.@^~<>,-]+\Z'
     emailFailMessage = _(
         'Email addresses are only allowed to contain alphanumerical characters, underscore _, plus +, dot ., at @, '
         'caret ^, tilde ~, angle brackets <>, hyphen -, and may be separated by comma, and space'
     )
-    webHookUrlValidRegExp = '^[^;\']+$'
+    webHookUrlValidRegExp = r'^[^;\'\r\n]+\Z'
     webHookUrlFailMessage = _(
         'URLs are not allowed to contain caret ^, semicolon ;, or apostrophe \''
     )
+    webHookHttpMethodValidRegExp = r'^(GET|POST|POSTf|POSTj)\Z'
+    webHookHttpMethodFailMessage = _(
+        'The webhook HTTP method must be one of GET, POST, POSTf, or POSTj'
+    )
+    telegramThreadIdValidRegExp = r'^[1-9][0-9]*\Z'
+    telegramThreadIdFailMessage = _('Telegram topic IDs must be positive integers')
+
+    # not with input_sanity_check, whose message would show the key; a stored key
+    # from before this check must not keep the other settings from being saved
+    sse_c_key = ui['upload_sse_c_key']
+    if (
+        ui['upload_enabled']
+        and ui['upload_service'] == 's3'
+        and sse_c_key != prev_config.get('@upload_sse_c_key', '')
+        and not uploadservices.sse_c_key_is_valid(sse_c_key)
+    ):
+        raise ValueError(
+            _(
+                'The encryption key must be 32 bytes in base64, as made by "openssl rand 32 | base64"'
+            )
+        )
 
     data = {
         # device
@@ -1217,7 +1255,7 @@ def motion_camera_ui_to_dict(ui: dict, prev_config: dict | None = None) -> dict:
         '@upload_access_key': ui['upload_access_key'],
         '@upload_secret_key': ui['upload_secret_key'],
         '@upload_bucket': ui['upload_bucket'],
-        '@upload_sse_c_key': ui['upload_sse_c_key'],
+        '@upload_sse_c_key': sse_c_key,
         '@clean_cloud_enabled': ui['clean_cloud_enabled'],
         '@clean_uploaded': input_or_stored(ui, 'clean_uploaded', prev_config, False),
         # text overlay
@@ -1256,6 +1294,9 @@ def motion_camera_ui_to_dict(ui: dict, prev_config: dict | None = None) -> dict:
         ),
         'movie_max_time': ui['max_movie_length'],
         '@preserve_movies': int(ui['preserve_movies']),
+        # emulate_motion is off while movies are off, so keep the chosen recording
+        # mode for when they are turned on again (#2135)
+        '@recording_mode': ui['recording_mode'],
         # motion detection
         '@motion_detection': ui['motion_detection'],
         '@motion_event_button': input_or_stored(
@@ -1346,11 +1387,15 @@ def motion_camera_ui_to_dict(ui: dict, prev_config: dict | None = None) -> dict:
                 )
                 data['vid_control_params'] = ','.join(vid_control_params)
 
-            else:
+            elif ui['video_controls']:
                 logging.warning(
                     f'camera {prev_config["@id"]} control listing failed, '
                     'controls not updated'
                 )
+
+            else:
+                # e.g. through libcamera's V4L2 layer: there were no controls to change
+                logging.debug(f'camera {prev_config["@id"]} has no controls')
 
     else:  # assuming netcam
         if ui.get('resolution') and motion_resolution_support(
@@ -1468,6 +1513,7 @@ def motion_camera_ui_to_dict(ui: dict, prev_config: dict | None = None) -> dict:
         else:
             data['text_right'] = ui['custom_right_text']
 
+    all_frames = False
     if ui['still_images']:
         data['picture_filename'] = input_sanity_check(
             filenameValidRegExp,
@@ -1490,20 +1536,19 @@ def motion_camera_ui_to_dict(ui: dict, prev_config: dict | None = None) -> dict:
 
         elif capture_mode == 'all-frames':
             data['picture_output'] = True
-            data['emulate_motion'] = True
+            all_frames = True
 
         elif capture_mode == 'manual':
             data['picture_output'] = False
-            data['emulate_motion'] = False
 
     if ui['movies']:
         data['movie_output'] = True
-        recording_mode = ui['recording_mode']
-        if recording_mode == 'motion-triggered':
-            data['emulate_motion'] = False
 
-        elif recording_mode == 'continuous':
-            data['emulate_motion'] = True
+    # all frames and continuous recording both make motion emulate motion, and
+    # continuous recording keeps it on with the other still image modes (#2541)
+    data['emulate_motion'] = all_frames or (
+        ui['movies'] and ui['recording_mode'] == 'continuous'
+    )
 
     data['movie_codec'] = ui['movie_format']
     q = int(ui['movie_quality'])
@@ -1579,6 +1624,8 @@ def motion_camera_ui_to_dict(ui: dict, prev_config: dict | None = None) -> dict:
     # kept for a client that does not send the key
     stored_mail_verify = prev_config.get(SENDMAIL_KEYS['verify'])
     stored_text_first = prev_config.get(SENDTELEGRAM_KEYS['text_first'])
+    thread_id = input_or_stored(ui, 'telegram_notifications_thread_id', prev_config, '')
+    stored_movies = prev_config.get(SENDTELEGRAM_KEYS['movies'])
     for key in _NOTIFICATION_KEYS:  # stored only while enabled
         prev_config.pop(key, None)
 
@@ -1620,11 +1667,27 @@ def motion_camera_ui_to_dict(ui: dict, prev_config: dict | None = None) -> dict:
         values = {
             key: ui[key[1:]]
             for key in SENDTELEGRAM_KEYS.values()
-            if key != SENDTELEGRAM_KEYS['text_first']
+            if key not in _OPTIONAL_NOTIFICATION_KEYS
         }
+        topic = '' if thread_id is None else str(thread_id).strip()
+        if topic:
+            if topic == '1' and 'telegram_notifications_thread_id' in ui:
+                raise ValueError(
+                    _('Leave the Telegram topic ID blank to send to General')
+                )
+            values[SENDTELEGRAM_KEYS['thread_id']] = input_sanity_check(
+                telegramThreadIdValidRegExp,
+                topic,
+                'telegram_notifications_thread_id',
+                telegramThreadIdFailMessage,
+            )
         # absent from what an older hub posts: keep the stored choice
         values[SENDTELEGRAM_KEYS['text_first']] = (
             str(ui.get('telegram_notifications_text_first', stored_text_first)).lower()
+            == 'true'
+        )
+        values[SENDTELEGRAM_KEYS['movies']] = (
+            str(ui.get('telegram_notifications_movies', stored_movies)).lower()
             == 'true'
         )
         senders.append(notification_command(data, 'sendtelegram', values))
@@ -1651,7 +1714,12 @@ def motion_camera_ui_to_dict(ui: dict, prev_config: dict | None = None) -> dict:
             "{script}{flag} '{method}' '{url}'".format(
                 script=meyectl.find_command('webhook'),
                 flag='' if verify else ' --no-verify',
-                method=ui['web_hook_notifications_http_method'],
+                method=input_sanity_check(
+                    webHookHttpMethodValidRegExp,
+                    ui['web_hook_notifications_http_method'],
+                    'web_hook_notifications_http_method',
+                    webHookHttpMethodFailMessage,
+                ),
                 url=_webhook_url_to_motion(url),
             )
         )
@@ -1687,7 +1755,12 @@ def motion_camera_ui_to_dict(ui: dict, prev_config: dict | None = None) -> dict:
             "{script}{flag} '{method}' '{url}'".format(
                 script=meyectl.find_command('webhook'),
                 flag='' if verify else ' --no-verify',
-                method=ui['web_hook_end_notifications_http_method'],
+                method=input_sanity_check(
+                    webHookHttpMethodValidRegExp,
+                    ui['web_hook_end_notifications_http_method'],
+                    'web_hook_end_notifications_http_method',
+                    webHookHttpMethodFailMessage,
+                ),
                 url=_webhook_url_to_motion(url),
             )
         )
@@ -1721,7 +1794,12 @@ def motion_camera_ui_to_dict(ui: dict, prev_config: dict | None = None) -> dict:
             "{script}{flag} '{method}' '{url}'".format(
                 script=meyectl.find_command('webhook'),
                 flag='' if verify else ' --no-verify',
-                method=ui['web_hook_storage_http_method'],
+                method=input_sanity_check(
+                    webHookHttpMethodValidRegExp,
+                    ui['web_hook_storage_http_method'],
+                    'web_hook_storage_http_method',
+                    webHookHttpMethodFailMessage,
+                ),
                 url=_webhook_url_to_motion(url),
             )
         )
@@ -1755,7 +1833,12 @@ def motion_camera_ui_to_dict(ui: dict, prev_config: dict | None = None) -> dict:
             "{script}{flag} '{method}' '{url}'".format(
                 script=meyectl.find_command('webhook'),
                 flag='' if verify else ' --no-verify',
-                method=ui['web_hook_storage_http_method'],
+                method=input_sanity_check(
+                    webHookHttpMethodValidRegExp,
+                    ui['web_hook_storage_http_method'],
+                    'web_hook_storage_http_method',
+                    webHookHttpMethodFailMessage,
+                ),
                 url=_webhook_url_to_motion(url),
             )
         )
@@ -2090,7 +2173,7 @@ def motion_camera_dict_to_ui(data: dict) -> dict:
 
     ui['still_images'] = bool(snapshot_filename) or bool(picture_filename)
 
-    if emulate_motion:
+    if emulate_motion and picture_output:
         ui['capture_mode'] = 'all-frames'
         if picture_filename:
             ui['image_file_name'] = picture_filename
@@ -2119,7 +2202,9 @@ def motion_camera_dict_to_ui(data: dict) -> dict:
     if data['movie_output']:
         ui['movies'] = True
 
-    if emulate_motion:
+    if emulate_motion or (
+        not data['movie_output'] and data.get('@recording_mode') == 'continuous'
+    ):
         ui['recording_mode'] = 'continuous'
 
     else:
@@ -2745,13 +2830,15 @@ def _set_default_motion_camera(camera_id: int, data: dict) -> None:
     data.setdefault('noise_level', 32)
     data.setdefault('lightswitch_percent', 0)
     data.setdefault('despeckle_filter', '')
-    data.setdefault('minimum_motion_frames', 20)
+    # motion's own defaults: it writes all buffered pictures to the movie at
+    # once when an event starts, so a large buffer freezes the movie (#2887)
+    data.setdefault('minimum_motion_frames', 1)
     data.setdefault('smart_mask_speed', 0)
     data.setdefault('mask_file', '')
     data.setdefault('movie_output_motion', False)
     data.setdefault('picture_output_motion', False)
 
-    data.setdefault('pre_capture', 1)
+    data.setdefault('pre_capture', 0)
     data.setdefault('post_capture', 1)
 
     data.setdefault('picture_output', False)

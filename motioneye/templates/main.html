@@ -1086,6 +1086,11 @@
                             <td class="settings-item-value"><input type="text" autocomplete="new-password" class="styled notifications camera-config" id="telegramCIDEntry" placeholder="{{ _("Ekzemplo: 938272312") }}"></td>
                             <td><span class="help-mark" title="{{ _("Kreu novan babilejon al id_chatbot (@id_chatbot) kaj elektu starti. La babilejo redonos la necesan numeron por ĉi tiu kampo.") }}">?</span></td>
                         </tr>
+                        <tr class="settings-item" depends="telegramNotificationsEnabled motionDetectionEnabled" strip="true">
+                            <td class="settings-item-label"><span class="settings-item-label">{{ _("Topic ID (optional)") }}</span></td>
+                            <td class="settings-item-value"><input type="text" inputmode="numeric" class="styled notifications camera-config" id="telegramThreadIdEntry"></td>
+                            <td><span class="help-mark" title="{{ _("Leave blank for General or for chats without topics. For another topic, copy its link from the topic list and enter the last number (for example, 42 in t.me/c/123456789/42).") }}">?</span></td>
+                        </tr>
                         <tr class="settings-item" min="0" max="60" required="true" depends="telegramNotificationsEnabled motionDetectionEnabled">
                             <td class="settings-item-label"><span class="settings-item-label">{{ _("Alkroĉitaj Bildoj Tempo") }}</span></td>
                             <td class="settings-item-value"><input type="text" class="number styled notifications camera-config" id="telegramPictureTimeSpanEntry"><span class="settings-item-unit">seconds</span></td>
@@ -1095,6 +1100,11 @@
                             <td class="settings-item-label"><span class="settings-item-label">{{ _("Send the text first") }}</span></td>
                             <td class="settings-item-value"><input type="checkbox" class="styled notifications camera-config" id="telegramTextFirstSwitch"></td>
                             <td><span class="help-mark" title="{{ _("send the message as soon as motion is detected, and the pictures afterwards as replies to it; otherwise the whole notification waits for the pictures") }}">?</span></td>
+                        </tr>
+                        <tr class="settings-item" depends="telegramNotificationsEnabled motionDetectionEnabled">
+                            <td class="settings-item-label"><span class="settings-item-label">{{ _("Send Movies") }}</span></td>
+                            <td class="settings-item-value"><input type="checkbox" class="styled notifications camera-config" id="telegramMoviesSwitch"></td>
+                            <td><span class="help-mark" title="{{ _("send each movie when its recording ends, as a video of at most 50 MB, the most a bot can send; larger movies are not sent") }}">?</span></td>
                         </tr>
                         <tr class="settings-item" required="true" depends="telegramNotificationsEnabled motionDetectionEnabled" strip="true">
                             <td class="settings-item-label"><a href="https://core.telegram.org/bots#6-botfather" target="_blank"><div class="button normal-button test-button" id="apiInstructionButton">{{ _("API-Informoj") }}</div></a></td>

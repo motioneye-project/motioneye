@@ -57,6 +57,23 @@ class BaseHandlerTest(HandlerTestCase):
         self.assertEqual(400, response.code)
         self.assertEqual({'error': 'invalid json body'}, json.loads(response.body))
 
+    def test_finish_once_finished_answers_a_done_future(self):
+        handler = self.get_handler(MagicMock(body='""'))
+        handler._finished = True
+
+        future = handler.finish()
+
+        self.assertTrue(future.done())
+        self.assertIsNone(future.result())
+
+    def test_a_refused_method_that_is_awaited_raises_nothing(self):
+        # get() awaits list(), which @auth refuses without a login
+        with patch.object(BaseHandler, '_handle_request_exception') as handled:
+            response = self.fetch('/picture/1/list')
+
+        self.assertEqual(403, response.code)
+        handled.assert_not_called()
+
     def test_pages_send_csp(self):
         with patch('motioneye.template.render', return_value=''):
             response = self.fetch('/picture/1/frame/')

@@ -22,23 +22,24 @@ import multiprocessing
 import os.path
 import re
 import subprocess
+import sys
 from collections import deque
 from collections.abc import Awaitable, Callable
 from contextlib import suppress
 from datetime import datetime, timedelta
 from errno import EAGAIN, ENOENT
-from hashlib import sha1
 from io import BytesIO
 from multiprocessing.reduction import ForkingPickler
+from secrets import token_hex
 from select import PIPE_BUF
 from signal import SIGKILL, SIGTERM
-from time import time
 from typing import Any
 from zipfile import ZipFile
 
 from PIL import Image
 from tornado.concurrent import Future
 from tornado.ioloop import IOLoop
+from tornado.web import HTTPError
 
 from motioneye import config, settings, uploadservices, utils
 from motioneye.utils.dtconv import pretty_date_time
@@ -109,11 +110,16 @@ MOVIE_EXT_TYPE_MAPPING = {
     'mpg': 'video/mpeg',
 }
 
-# a cache of prepared files (whose preparing time is significant)
+# a cache of prepared files (whose preparing time is significant), by camera and key
 _prepared_files: dict = {}
 
 _timelapse_process: Any = None
 _timelapse_data = None
+# the camera of the timelapse: only it gets to follow the run and fetch the movie
+_timelapse_camera_id = None
+
+# where the control groups (v2) are mounted
+_CGROUP_PATH = '/sys/fs/cgroup'
 
 _ffmpeg_binary_cache = None
 
@@ -351,44 +357,125 @@ def _do_list_media(
     pipe.close()
 
 
-def _do_zip(pipe, target_dir, exts, sub_path, working):
-    mf = _list_media_files(target_dir, exts, sub_path, with_stat=False)
-    paths = []
-    for p, st in mf:  # st will be None when with_stat=False
-        paths.append(p[len(target_dir) :].removeprefix('/'))
-
-    zip_filename = os.path.join(settings.MEDIA_PATH, f'.zip-{int(time())}')
-    logging.debug(f'adding {len(paths)} files to zip file "{zip_filename}"')
-
+def _memory_left_by_cgroups(swap: int) -> list[int]:
+    # what the memory limits of this process's control group and of those above it
+    # leave, in bytes: a container, or a service with MemoryMax=, has less than the
+    # machine; cgroup v2 only, and a group that can't be read counts as unlimited
     try:
-        with ZipFile(zip_filename, mode='w') as f:
+        with open('/proc/self/cgroup') as f:
+            path = next(line for line in f if line.startswith('0::'))[3:].strip()
+
+    except (OSError, ValueError, StopIteration):  # ValueError: a name that isn't UTF-8
+        return []
+
+    if '..' in path.split('/'):  # outside of what this process can see
+        return []
+
+    groups = []
+    group = os.path.join(_CGROUP_PATH, path.strip('/')).rstrip('/')
+    while group.startswith(_CGROUP_PATH):
+        groups.append(group)
+        group = os.path.dirname(group)
+
+    left = []
+    for group in reversed(groups):  # from the top: a swap limit counts below it as well
+        with suppress(OSError, ValueError):
+            with open(os.path.join(group, 'memory.swap.max')) as f:
+                swap_limit = int(f.read())
+
+            with open(os.path.join(group, 'memory.swap.current')) as f:
+                swap = min(swap, max(swap_limit - int(f.read()), 0))
+
+        with suppress(OSError, ValueError, KeyError):
+            with open(os.path.join(group, 'memory.max')) as f:
+                limit = int(f.read())  # "max": no limit in this group
+
+            with open(os.path.join(group, 'memory.current')) as f:
+                used = int(f.read())
+
+            with open(os.path.join(group, 'memory.stat')) as f:
+                stat = dict(line.split() for line in f)
+
+            # the file cache and the cache of file names and inodes count as used,
+            # but are given up when memory is needed
+            used -= sum(
+                int(stat[key])
+                for key in ('active_file', 'inactive_file', 'slab_reclaimable')
+            )
+            left.append(max(limit - used, 0) + swap)
+
+    return left
+
+
+def _memory_available() -> int | None:
+    # free memory and swap on disk, in bytes; pictures don't shrink in a zram swap
+    try:
+        with open('/proc/meminfo') as f:
+            available = int(
+                dict(line.split(':', 1) for line in f)['MemAvailable'].split()[0]
+            )
+
+    except (OSError, ValueError, IndexError, KeyError):
+        return None
+
+    swap = 0
+    with suppress(OSError, ValueError, IndexError), open('/proc/swaps') as f:
+        for entry in [line.split() for line in f][1:]:
+            if not entry[0].startswith('/dev/zram'):
+                swap += int(entry[2]) - int(entry[3])
+
+    return min([(available + swap) * 1024, *_memory_left_by_cgroups(swap * 1024)])
+
+
+def _do_zip(pipe, target_dir, exts, sub_path):
+    mf = _list_media_files(target_dir, exts, sub_path, with_stat=True)
+    paths = []
+    size = 0
+    for p, st in mf:
+        paths.append(p[len(target_dir) :].removeprefix('/'))
+        size += st.st_size
+
+    # the zip is held here and again by motionEye, so refuse one that can't fit
+    available = _memory_available()
+    if available is not None and size * 2 > available:
+        logging.error(
+            f'not zipping {size >> 20} MB of files: that takes twice as much memory'
+            f' and {available >> 20} MB is free'
+        )
+        # ending well without a zip tells motionEye that it was refused for its size
+        pipe.close()
+        return
+
+    logging.debug(f'adding {len(paths)} files to the zip file')
+
+    # in memory: it ends up there anyway, and so no zip file is written to the disk
+    data = BytesIO()
+    try:
+        with ZipFile(data, mode='w') as f:
             for path in paths:
                 full_path = os.path.join(target_dir, path)
                 f.write(full_path, path)
 
     except Exception as e:
-        logging.error(f'failed to create zip file "{zip_filename}": {e}')
+        logging.error(f'failed to create zip file: {e}')
 
-        working.value = False
         pipe.close()
-        return
-
-    logging.debug(f'reading zip file "{zip_filename}" into memory')
+        sys.exit(1)  # ending badly tells motionEye that there is no zip
 
     try:
-        with open(zip_filename, mode='rb') as f:
-            data = f.read()
+        # as is: motionEye takes all that comes through the pipe for the zip
+        with open(pipe.fileno(), 'wb', closefd=False) as f:
+            f.write(data.getvalue())
 
-        working.value = False
-        pipe.send(data)
+        # before the pipe closes: motionEye waits for the end of this process then
+        data.close()
         logging.debug('zip data ready')
 
     except Exception as e:
-        logging.error(f'failed to read zip file "{zip_filename}": {e}')
-        working.value = False
+        logging.error(f'failed to send the zip data: {e}')
+        sys.exit(1)  # not all of it went out
 
     finally:
-        os.remove(zip_filename)
         pipe.close()
 
 
@@ -774,9 +861,20 @@ def _start_next_listing() -> None:
         _listings_waiting.popleft()()
 
 
+def validate_media_ext(path: str, media_type: str = 'media') -> None:
+    exts = {'picture': _PICTURE_EXTS, 'movie': _MOVIE_EXTS}.get(
+        media_type, _PICTURE_EXTS + _MOVIE_EXTS
+    )
+    if not path.lower().endswith(tuple(exts)):
+        raise HTTPError(
+            403, f'"{path}" is not a {media_type} file', reason='Unsupported file type'
+        )
+
+
 def get_media_path(camera_config: dict, path: str):
     target_dir: str = camera_config['target_dir']
     utils.validate_paths(path, target_dir=target_dir)
+    validate_media_ext(path, 'movie')
     full_path: str = os.path.join(target_dir, path)
     return full_path
 
@@ -784,6 +882,7 @@ def get_media_path(camera_config: dict, path: str):
 def get_media_content(camera_config: dict, path: str):
     target_dir: str = camera_config['target_dir']
     utils.validate_paths(path, target_dir=target_dir)
+    validate_media_ext(path, 'picture')
     full_path: str = os.path.join(target_dir, path)
 
     try:
@@ -796,6 +895,7 @@ def get_media_content(camera_config: dict, path: str):
 
 
 def get_zipped_content(camera_config: dict, media_type: str, group: str) -> Awaitable:
+    # gives the zip, nothing (b'') if it was refused for its size, or None if it failed
     target_dir: str = camera_config['target_dir']
     utils.validate_paths(group, target_dir=target_dir)
 
@@ -805,53 +905,80 @@ def get_zipped_content(camera_config: dict, media_type: str, group: str) -> Awai
     elif media_type == 'movie':
         exts = _MOVIE_EXTS
 
-    working = multiprocessing.Value('b')
-    working.value = True
-
     logging.debug('starting zip subprocess...')
 
     parent_pipe, child_pipe = multiprocessing.Pipe(duplex=False)
     process = multiprocessing.Process(
-        target=_do_zip, args=(child_pipe, target_dir, exts, group, working)
+        target=_do_zip, args=(child_pipe, target_dir, exts, group)
     )
     process.start()
     child_pipe.close()
 
-    # poll the subprocess to see when it has finished
-    started = datetime.now()
-
-    def poll_process():
-        if working.value:
-            now = datetime.now()
-            delta = now - started
-            if delta.seconds < settings.ZIP_TIMEOUT:
-                IOLoop.current().call_later(0.5, poll_process)
-
-            else:  # process did not finish in time
-                logging.error('timeout waiting for the zip process to finish')
-                with suppress(Exception):  # nevermind
-                    os.kill(process.pid, SIGTERM)
-
-                fut.set_result(None)
-
-        else:  # finished
-            try:
-                data = parent_pipe.recv()
-                logging.debug(f'zip process has returned {len(data)} bytes')
-
-            except Exception:
-                data = None
-
-            fut.set_result(data)
-
+    # read the pipe as the zip process fills it, without waiting for it and holding
+    # up the server meanwhile; the process's exit closes the pipe
     fut: Future = Future()
-    poll_process()
+    loop = IOLoop.current()
+    fd = parent_pipe.fileno()
+    os.set_blocking(fd, False)
+    data = BytesIO()
+
+    def done(result) -> None:
+        loop.remove_handler(fd)
+        loop.remove_timeout(timeout_handle)
+        parent_pipe.close()
+        fut.set_result(result)
+
+    def on_readable(fd, events) -> None:
+        try:
+            # up to 1 MB at a turn of the loop: with one read at a turn, a big zip
+            # comes in slowly while the server is busy with other requests
+            for _ in range(16):
+                chunk = os.read(fd, 1 << 16)
+                data.write(chunk)
+                if not chunk:
+                    break
+
+        except BlockingIOError:
+            return
+
+        except Exception as e:
+            logging.error(f'failed to receive the zip data: {e!r}')
+            # nobody reads from it any more, and it would wait for that
+            with suppress(Exception):
+                process.kill()
+
+            done(None)
+            return
+
+        if chunk:
+            return
+
+        process.join()
+        if process.exitcode != 0:  # killed or crashed, or it has said why it failed
+            logging.error(f'zip process ended with code {process.exitcode}')
+            done(None)
+            return
+
+        logging.debug(f'zip process has returned {data.tell()} bytes')
+        done(data.getvalue())  # nothing (b'') if it was refused for its size
+
+    def on_timeout() -> None:
+        logging.error('timeout waiting for the zip process to finish')
+        # not SIGTERM: it has the server's handler for that and would go on
+        with suppress(Exception):  # nevermind
+            process.kill()
+
+        done(None)
+
+    timeout_handle = loop.call_later(settings.ZIP_TIMEOUT, on_timeout)
+    loop.add_handler(fd, on_readable, IOLoop.READ)
     return fut
 
 
 def make_timelapse_movie(camera_config, framerate, interval, group: str):
     global _timelapse_process
     global _timelapse_data
+    global _timelapse_camera_id
 
     target_dir: str = camera_config['target_dir']
     utils.validate_paths(group, target_dir=target_dir)
@@ -864,22 +991,24 @@ def make_timelapse_movie(camera_config, framerate, interval, group: str):
 
     logging.debug('starting picture listing subprocess...')
 
+    # the previous movie goes before the slot changes camera, never after
+    _timelapse_data = None
+    _timelapse_camera_id = camera_config['@id']
     parent_pipe, child_pipe = multiprocessing.Pipe(duplex=False)
     _timelapse_process = multiprocessing.Process(
         target=_do_list_pictures, args=(child_pipe, target_dir, group)
     )
     _timelapse_process.progress = 0
     _timelapse_process.start()
-    _timelapse_data = None
 
     child_pipe.close()
 
     started = [datetime.now()]
     media_list = []
 
-    # use correct extension for the movie_codec
+    # use correct extension for the movie_codec; a name that cannot be guessed
     tmp_filename: str = os.path.join(
-        settings.MEDIA_PATH, f'.{int(time())}.{file_format}'
+        settings.MEDIA_PATH, f'.{token_hex(16)}.{file_format}'
     )
 
     def read_media_list():
@@ -1097,7 +1226,11 @@ def make_timelapse_movie(camera_config, framerate, interval, group: str):
     poll_media_list_process()
 
 
-def check_timelapse_movie():
+def check_timelapse_movie(camera_id=None):
+    # a camera sees only its own timelapse; without one, whether any is running
+    if camera_id is not None and camera_id != _timelapse_camera_id:
+        return {'progress': -1, 'data': None}
+
     if _timelapse_process:
         if (
             hasattr(_timelapse_process, 'poll') and _timelapse_process.poll() is None
@@ -1120,6 +1253,7 @@ def get_media_preview(
 ) -> bytes | None:
     target_dir: str = camera_config['target_dir']
     utils.validate_paths(path, target_dir=target_dir)
+    validate_media_ext(path, media_type)
     full_path: str = os.path.join(target_dir, path)
 
     if media_type == 'movie':
@@ -1166,9 +1300,10 @@ def get_media_preview(
     return bio.getvalue()
 
 
-def del_media_content(camera_config: dict, path: str):
+def del_media_content(camera_config: dict, path: str, media_type: str = 'media'):
     target_dir: str = camera_config['target_dir']
     utils.validate_paths(path, target_dir=target_dir)
+    validate_media_ext(path, media_type)
     full_path: str = os.path.join(target_dir, path)
 
     try:
@@ -1276,20 +1411,17 @@ def get_current_picture(camera_config, width, height):
     return bio.getvalue()
 
 
-def get_prepared_cache(key):
-    return _prepared_files.pop(key, None)
+def get_prepared_cache(camera_id, key):
+    # a key is only good for the camera it was prepared for
+    return _prepared_files.pop((camera_id, key), None)
 
 
-def set_prepared_cache(data):
-    key = sha1(str(time()).encode(), usedforsecurity=False).hexdigest()
-
-    if key in _prepared_files:
-        logging.warning(f'key "{key}" already present in prepared cache')
-
-    _prepared_files[key] = data
+def set_prepared_cache(camera_id, data):
+    key = token_hex(32)  # random: the key is all it takes to download the file
+    _prepared_files[(camera_id, key)] = data
 
     def clear():
-        if _prepared_files.pop(key, None) is not None:
+        if _prepared_files.pop((camera_id, key), None) is not None:
             logging.warning(
                 f'key "{key}" was still present in the prepared cache, removed'
             )
@@ -1299,3 +1431,13 @@ def set_prepared_cache(data):
     IOLoop.current().call_later(timeout, clear)
 
     return key
+
+
+def forget_cameras():
+    # camera ids are reused: a new camera must not get another one's movie or files
+    global _timelapse_data
+    global _timelapse_camera_id
+
+    _timelapse_data = None
+    _timelapse_camera_id = None
+    _prepared_files.clear()

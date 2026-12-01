@@ -17,7 +17,9 @@ var deviceNameValidRegExp = new RegExp('^[A-Za-z0-9\-\_\+\ ]+$');
 var filenameValidRegExp = new RegExp('^([A-Za-z0-9 \(\)/._-]|%[CYmdHMSIplqv$])+$');
 var dirnameValidRegExp = new RegExp('^[A-Za-z0-9 \(\)/._-]+$');
 var emailValidRegExp = new RegExp('^[A-Za-z0-9 _+.@^~<>,-]+$');
-var webHookUrlValidRegExp = new RegExp('^[^;\']+$');
+var webHookUrlValidRegExp = new RegExp('^[^;\'\r\n]+$');
+// in motioneye/uploadservices.py: an SSE-C key is 32 bytes in base64
+var sseCKeyValidRegExp = /^[A-Za-z0-9+\/]{43}=$/;
 var initialConfigFetched = false; /* used to workaround browser extensions that trigger stupid change events */
 var pageContainer = null;
 var overlayVisible = false;
@@ -582,9 +584,26 @@ function initUI() {
 
         return true;
     });
+    makeCustomValidator($('#telegramThreadIdEntry'), function (value) {
+        value = value.trim();
+        if (value === '1') {
+            return i18n.gettext('Leave the Topic ID blank to send to General.');
+        }
+        if (value && !/^[1-9][0-9]*$/.test(value)) {
+            return i18n.gettext('Enter the numeric ID from the topic link.');
+        }
+        return true;
+    });
     makeCustomValidator($('#imageFileNameEntry, #movieFileNameEntry'), function (value) {
         if (!value.match(filenameValidRegExp)) {
             return i18n.gettext("specialaj signoj ne rajtas en dosiernomo");
+        }
+
+        return true;
+    });
+    makeCustomValidator($('#uploadSseCKeyEntry'), function (value) {
+        if (value && !sseCKeyValidRegExp.test(value)) {
+            return i18n.gettext('The encryption key must be 32 bytes in base64, as made by "openssl rand 32 | base64"');
         }
 
         return true;
@@ -791,12 +810,17 @@ function initUI() {
     });
 
     /* capture mode and recording mode are not completely independent:
-     * all-frames capture mode implies continuous recording (and vice-versa) */
+     * all-frames capture mode implies continuous recording, and continuous
+     * recording takes every frame as motion, so it cannot go with the
+     * motion-triggered capture modes */
+    function isMotionTriggeredCapture() {
+        return $('#captureModeSelect').val().indexOf('motion-triggered') == 0;
+    }
     $('#captureModeSelect').on('change', function (val) {
         if ($('#captureModeSelect').val() == 'all-frames') {
             $('#recordingModeSelect').val('continuous');
         }
-        else {
+        else if (isMotionTriggeredCapture()) {
             if ($('#recordingModeSelect').val() == 'continuous') {
                 $('#recordingModeSelect').val('motion-triggered');
             }
@@ -806,7 +830,9 @@ function initUI() {
     });
     $('#recordingModeSelect').on('change', function (val) {
         if ($('#recordingModeSelect').val() == 'continuous') {
-            $('#captureModeSelect').val('all-frames');
+            if (isMotionTriggeredCapture()) {
+                $('#captureModeSelect').val('manual');
+            }
         }
         else {
             if ($('#captureModeSelect').val() == 'all-frames') {
@@ -2081,8 +2107,10 @@ function cameraUi2Dict() {
         'telegram_notifications_enabled': $('#telegramNotificationsEnabledSwitch')[0].checked,
         'telegram_notifications_api': $('#telegramAPIEntry').val(),
         'telegram_notifications_chat_id': $('#telegramCIDEntry').val(),
+        'telegram_notifications_thread_id': $('#telegramThreadIdEntry').val().trim(),
         'telegram_notifications_picture_time_span': $('#telegramPictureTimeSpanEntry').val(),
         'telegram_notifications_text_first': $('#telegramTextFirstSwitch')[0].checked,
+        'telegram_notifications_movies': $('#telegramMoviesSwitch')[0].checked,
         'web_hook_notifications_enabled': $('#webHookNotificationsEnabledSwitch')[0].checked,
         'web_hook_notifications_url': $('#webHookNotificationsUrlEntry').val(),
         'web_hook_notifications_http_method': $('#webHookNotificationsHttpMethodSelect').val(),
@@ -2449,8 +2477,10 @@ function dict2CameraUi(dict) {
     $('#telegramNotificationsEnabledSwitch')[0].checked = dict['telegram_notifications_enabled']; markHideIfNull('telegram_notifications_enabled', 'telegramNotificationsEnabledSwitch');
     $('#telegramAPIEntry').val(dict['telegram_notifications_api']);
     $('#telegramCIDEntry').val(dict['telegram_notifications_chat_id']);
+    $('#telegramThreadIdEntry').val(dict['telegram_notifications_thread_id'] || '');
     $('#telegramPictureTimeSpanEntry').val(dict['telegram_notifications_picture_time_span']);
     $('#telegramTextFirstSwitch')[0].checked = dict['telegram_notifications_text_first'] === true;
+    $('#telegramMoviesSwitch')[0].checked = dict['telegram_notifications_movies'] === true;
 
     $('#webHookNotificationsEnabledSwitch')[0].checked = dict['web_hook_notifications_enabled']; markHideIfNull('web_hook_notifications_enabled', 'webHookNotificationsEnabledSwitch');
     $('#webHookNotificationsUrlEntry').val(dict['web_hook_notifications_url']);
@@ -3060,7 +3090,7 @@ function doRestore() {
 }
 
 function doTestUpload() {
-    var q = $('#uploadPortEntry, #uploadLocationEntry, #uploadServerEntry');
+    var q = $('#uploadPortEntry, #uploadLocationEntry, #uploadServerEntry, #uploadSseCKeyEntry');
     var valid = true;
     q.each(function() {
         this.validate();
@@ -3159,7 +3189,7 @@ function doTestEmail() {
 }
 
 function doTestTelegram() {
-    var q = $('#telegramAPIEntry, #telegramCIDEntry');
+    var q = $('#telegramAPIEntry, #telegramCIDEntry, #telegramThreadIdEntry');
     var valid = true;
     q.each(function() {
         this.validate();
@@ -3179,6 +3209,10 @@ function doTestTelegram() {
         api: $('#telegramAPIEntry').val(),
         chatid: $('#telegramCIDEntry').val(),
     };
+    var threadId = $('#telegramThreadIdEntry').val().trim();
+    if (threadId) {
+        data.thread_id = threadId;
+    }
 
     var cameraId = $('#cameraSelect').val();
 
@@ -3824,7 +3858,8 @@ function runPictureDialog(entries, pos, mediaType, onDelete) {
             timelapseButton.show();
         }
 
-        img.on('load', function () {
+        /* Remove the previous load handler before attaching the new one. */
+        img.off('load.pictureDialog').on('load.pictureDialog', function () {
             var aspectRatio = this.naturalWidth / this.naturalHeight;
             var sizeWidth = width * width / aspectRatio;
             var sizeHeight = height * aspectRatio * height;

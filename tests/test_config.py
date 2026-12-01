@@ -539,6 +539,32 @@ class TestVideoParamsSave(unittest.TestCase):
         self.assertEqual(['video_params palette=8,ID09963776=10'], self._video_params())
         self.assertEqual([('video_params', 'palette=8')], self._get()['extra_options'])
 
+    def test_failing_to_list_the_shown_controls_is_a_warning(self):
+        ui = self._get()
+        ui['video_controls']['brightness']['value'] = 20
+        with (
+            patch('motioneye.controls.v4l2ctl.list_ctrls', return_value={}),
+            self.assertLogs(level='WARNING') as logs,
+        ):
+            self._save(ui)
+
+        self.assertEqual(
+            ['WARNING:root:camera 1 control listing failed, controls not updated'],
+            logs.output,
+        )
+        # the stored value is kept
+        self.assertEqual(10, self._get()['video_controls']['brightness']['value'])
+
+    def test_a_camera_without_controls_is_no_warning(self):
+        # as seen through libcamera's V4L2 layer, where the page shows no controls
+        with patch('motioneye.controls.v4l2ctl.list_ctrls', return_value={}):
+            ui = self._get()
+            with patch('motioneye.config.logging.warning') as warning:
+                self._save(ui)
+
+        self.assertEqual({}, ui['video_controls'])
+        warning.assert_not_called()
+
 
 class TestVideoParamsSavePre44(TestVideoParamsSave):
     # the same camera, with its file brought to a motion which has no video_params
@@ -594,6 +620,93 @@ class TestVideoParamsSavePre44(TestVideoParamsSave):
         self.assertEqual([('v4l2_palette', 8)], self._get()['extra_options'])
 
 
+class TestRecordingMode(unittest.TestCase):
+    # the recording mode chosen while movies are turned off (#2135)
+    motion_post43 = True
+    setUp = TestVideoParamsSave.setUp
+    _get = TestVideoParamsSave._get
+    _save = TestVideoParamsSave._save
+
+    def _save_movies(self, movies, **kwargs):
+        ui = self._get()
+        ui.update(still_images=False, movies=movies, **kwargs)
+        self._save(ui)
+
+    def test_turning_movies_off_keeps_the_recording_mode(self):
+        self._save_movies(True, recording_mode='continuous')
+        self._save_movies(False)
+
+        self.assertEqual('continuous', self._get()['recording_mode'])
+        self.assertFalse(config.get_camera(1)['emulate_motion'])
+
+    def test_turning_movies_on_again_records_in_that_mode(self):
+        self._save_movies(True, recording_mode='continuous')
+        self._save_movies(False)
+        self._save_movies(True)
+
+        self.assertEqual('continuous', self._get()['recording_mode'])
+        self.assertTrue(config.get_camera(1)['emulate_motion'])
+
+    def test_a_mode_chosen_while_movies_are_off_is_kept(self):
+        self._save_movies(False, recording_mode='continuous')
+
+        self.assertEqual('continuous', self._get()['recording_mode'])
+        self._save_movies(False, recording_mode='motion-triggered')
+
+        self.assertEqual('motion-triggered', self._get()['recording_mode'])
+
+
+class TestContinuousRecordingPictures(unittest.TestCase):
+    # still images next to continuous recording (#2541)
+    motion_post43 = True
+    setUp = TestVideoParamsSave.setUp
+    _get = TestVideoParamsSave._get
+    _save = TestVideoParamsSave._save
+
+    def _save_modes(self, capture_mode, recording_mode='continuous', **kwargs):
+        ui = self._get()
+        ui.update(
+            still_images=True,
+            capture_mode=capture_mode,
+            movies=True,
+            recording_mode=recording_mode,
+            **kwargs,
+        )
+        self._save(ui)
+        return self._get(), config.get_camera(1)
+
+    def test_manual_pictures_with_continuous_recording(self):
+        ui, camera = self._save_modes('manual')
+
+        self.assertEqual('manual', ui['capture_mode'])
+        self.assertEqual('continuous', ui['recording_mode'])
+        self.assertTrue(camera['emulate_motion'])
+        self.assertFalse(camera['picture_output'])
+
+    def test_interval_snapshots_with_continuous_recording(self):
+        ui, camera = self._save_modes('interval-snapshots', snapshot_interval=60)
+
+        self.assertEqual('interval-snapshots', ui['capture_mode'])
+        self.assertEqual(60, ui['snapshot_interval'])
+        self.assertEqual('continuous', ui['recording_mode'])
+        self.assertTrue(camera['emulate_motion'])
+
+    def test_all_frames_with_continuous_recording(self):
+        ui, camera = self._save_modes('all-frames')
+
+        self.assertEqual('all-frames', ui['capture_mode'])
+        self.assertEqual('continuous', ui['recording_mode'])
+        self.assertTrue(camera['emulate_motion'])
+        self.assertTrue(camera['picture_output'])
+
+    def test_manual_pictures_with_motion_triggered_recording(self):
+        ui, camera = self._save_modes('manual', 'motion-triggered')
+
+        self.assertEqual('manual', ui['capture_mode'])
+        self.assertEqual('motion-triggered', ui['recording_mode'])
+        self.assertFalse(camera['emulate_motion'])
+
+
 class TestDefaultMotion(unittest.TestCase):
     def test_control_interface_cannot_change_parameters_by_default(self):
         data = {}
@@ -607,6 +720,21 @@ class TestDefaultMotion(unittest.TestCase):
         config._set_default_motion(data)
 
         self.assertEqual(2, data['webcontrol_parms'])
+
+
+class TestDefaultMotionBuffer(unittest.TestCase):
+    def test_new_cameras_buffer_no_extra_pictures(self):
+        # 20 frames froze every movie one second in on a slow machine (#2887)
+        data = {}
+        config._set_default_motion_camera(1, data)
+
+        self.assertEqual((1, 0), (data['minimum_motion_frames'], data['pre_capture']))
+
+    def test_keeps_stored_values(self):
+        data = {'minimum_motion_frames': 20, 'pre_capture': 1}
+        config._set_default_motion_camera(1, data)
+
+        self.assertEqual((20, 1), (data['minimum_motion_frames'], data['pre_capture']))
 
 
 class TestDefaultMovieCodec(unittest.TestCase):
@@ -629,3 +757,63 @@ class TestDefaultMovieCodec(unittest.TestCase):
         config._set_default_motion_camera(1, data)
 
         self.assertEqual('mp4:h264_v4l2m2m', data['movie_codec'])
+
+
+class TestCameraOrder(unittest.TestCase):
+    """Motion numbers the cameras by the order of their lines in motion.conf (#1887)."""
+
+    def setUp(self):
+        self.conf_dir = mkdtemp()
+        self.addCleanup(rmtree, self.conf_dir)
+        config.invalidate()
+        self.addCleanup(config.invalidate)
+        self.main_config = {
+            'camera': ['camera-1.conf', 'camera-2.conf', 'camera-3.conf']
+        }
+        for target, kwargs in (
+            ('motioneye.config.get_main', {'return_value': self.main_config}),
+            ('motioneye.config.set_main', {}),
+            ('motioneye.settings.CONF_PATH', {'new': self.conf_dir}),
+            ('motioneye.motionctl.is_motion_pre42', {'return_value': False}),
+            ('motioneye.motionctl.is_motion_post43', {'return_value': False}),
+        ):
+            patcher = patch(target, **kwargs)
+            self.addCleanup(patcher.stop)
+            patcher.start()
+
+    def _set_enabled(self, camera_id, enabled):
+        camera = {'@enabled': enabled, 'videodevice': f'/dev/video{camera_id}'}
+        config.set_camera(camera_id, camera)
+
+    def test_a_camera_enabled_again_keeps_its_place(self):
+        self._set_enabled(1, False)
+        self.assertEqual(['camera-2.conf', 'camera-3.conf'], self.main_config['camera'])
+
+        self._set_enabled(1, True)
+
+        self.assertEqual(
+            ['camera-1.conf', 'camera-2.conf', 'camera-3.conf'],
+            self.main_config['camera'],
+        )
+
+    def test_enabling_a_camera_puts_the_list_in_order(self):
+        # a list reordered by an earlier version of motionEye
+        self.main_config['camera'] = ['camera-2.conf', 'camera-3.conf', 'camera-1.conf']
+        self._set_enabled(1, False)
+
+        self._set_enabled(1, True)
+
+        self.assertEqual(
+            ['camera-1.conf', 'camera-2.conf', 'camera-3.conf'],
+            self.main_config['camera'],
+        )
+
+    def test_numbers_are_ordered_as_numbers(self):
+        self.main_config['camera'] = ['camera-2.conf', 'camera-10.conf']
+
+        self._set_enabled(9, True)
+
+        self.assertEqual(
+            ['camera-2.conf', 'camera-9.conf', 'camera-10.conf'],
+            self.main_config['camera'],
+        )

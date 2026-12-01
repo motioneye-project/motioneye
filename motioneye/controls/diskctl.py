@@ -20,6 +20,7 @@ import logging
 import os
 import re
 import sys
+from shutil import which
 
 from motioneye import utils
 
@@ -86,7 +87,12 @@ def _list_disks():
     if sys.platform.startswith('freebsd'):
         return _list_disks_geom()
 
-    # fall back to fdisk -l
+    # fall back to fdisk -l, if installed: e.g. a container has no access to the
+    # disks, so its image does not need fdisk (#2411)
+    if not which('fdisk'):
+        logging.debug('not listing disks: no /dev/disk/by-id/ and no fdisk')
+        return []
+
     return _list_disks_fdisk()
 
 
@@ -290,6 +296,13 @@ def _list_disks_dev_by_id():
         if partition.pop('unmatched', False):
             disks_by_dev[partition['target']] = partition
             partition['partitions'] = [dict(partition)]
+
+    # a disk without partitions, e.g. an MD RAID array or a disk formatted as a
+    # whole, is mounted itself (#3393)
+    for disk in disks_by_dev.values():
+        if not disk['partitions']:
+            partition = {k: v for k, v in disk.items() if k != 'partitions'}
+            disk['partitions'] = [dict(partition, part_no=None)]
 
     # prepare flat list of disks
     disks = list(disks_by_dev.values())

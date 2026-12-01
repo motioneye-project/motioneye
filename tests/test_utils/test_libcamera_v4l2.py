@@ -1,8 +1,12 @@
+import fcntl
 import os
+import struct
 import subprocess
+import sys
 import unittest
 from shutil import rmtree
 from tempfile import mkdtemp
+from typing import ClassVar
 from unittest.mock import patch
 
 from motioneye import settings, utils
@@ -156,7 +160,7 @@ class V4l2CtlErrorTest(unittest.TestCase):
 
     def test_list_resolutions_logs_why_it_failed(self):
         v4l2ctl._resolutions_cache.clear()
-        error = OSError('cannot start the shell')
+        error = OSError('v4l2-ctl not found')
         with (
             patch.object(utils, 'call_subprocess', side_effect=error),
             self.assertLogs(level='ERROR') as logs,
@@ -167,11 +171,256 @@ class V4l2CtlErrorTest(unittest.TestCase):
             [
                 (
                     'ERROR:root:failed to list resolutions of device "/dev/video0": '
-                    'cannot start the shell'
+                    'v4l2-ctl not found'
                 )
             ],
             logs.output,
         )
+
+
+class V4l2CtlResolutionsTest(unittest.TestCase):
+    """The resolutions come from the sizes that v4l2-ctl lists."""
+
+    OUTPUT = (
+        'ioctl: VIDIOC_ENUM_FMT\n'
+        '\tType: Video Capture\n'
+        '\n'
+        "\t[0]: 'YUYV' (YUYV 4:2:2)\n"
+        '\t\tSize: Discrete 640x480\n'
+        '\t\t\tInterval: Discrete 0.033s (30.000 fps)\n'
+        '\t\tSize: Discrete 1280x720\n'
+        '\t\tSize: Discrete 160x120\n'
+        '\t\tSize: Discrete 32x32\n'
+        "\t[1]: 'MJPG' (Motion-JPEG, compressed)\n"
+        '\t\tSize: Discrete 1280x720\n'
+        '\t\tSize: Discrete 1918x1080\n'
+        "\t[2]: 'YU12' (Planar YUV 4:2:0)\n"
+        '\t\tSize: Stepwise 16x16 - 2592x1944 with step 2/2\n'
+    )
+
+    def setUp(self):
+        v4l2ctl._resolutions_cache.clear()
+        self.addCleanup(v4l2ctl._resolutions_cache.clear)
+
+    def _list(self, output, device='/dev/video0'):
+        with patch.object(utils, 'call_subprocess', return_value=output) as call:
+            return v4l2ctl.list_resolutions(device), call
+
+    def test_lists_the_valid_sizes_once_and_in_order(self):
+        # 32x32 is too small and 1918x1080 not a multiple of 8
+        resolutions, _ = self._list(self.OUTPUT)
+
+        self.assertEqual([(160, 120), (640, 480), (1280, 720)], resolutions)
+
+    def test_the_range_of_a_stepwise_size_is_left_out(self):
+        resolutions, _ = self._list(
+            '\t\tSize: Stepwise 16x16 - 2592x1944 with step 2/2\n'
+        )
+        v4l2ctl._resolutions_cache.clear()
+        common, _ = self._list('')
+
+        # nothing found, so the common resolutions are offered
+        self.assertNotIn((2592, 1944), resolutions)
+        self.assertEqual(common, resolutions)
+
+    def test_the_device_is_one_argument_without_a_shell(self):
+        device = '/dev/v4l/by-id/usb-Cam $(x)'
+        _, call = self._list(self.OUTPUT, device=device)
+
+        self.assertEqual(
+            ['v4l2-ctl', '-d', device, '--list-formats-ext'], call.call_args.args[0]
+        )
+        self.assertFalse(call.call_args.kwargs.get('shell', False))
+
+    def test_a_failing_v4l2_ctl_is_logged(self):
+        # v4l2-ctl's own exit status is no longer ignored, as only grep's had to be
+        call_subprocess = utils.call_subprocess
+
+        def fail(cmd, **kwargs):
+            return call_subprocess(['sh', '-c', 'exit 1'], **kwargs)
+
+        with (
+            patch.object(utils, 'call_subprocess', side_effect=fail),
+            self.assertLogs(level='ERROR') as logs,
+        ):
+            resolutions = v4l2ctl.list_resolutions('/dev/video0')
+
+        self.assertIn(
+            'failed to list resolutions of device "/dev/video0"', logs.output[0]
+        )
+        v4l2ctl._resolutions_cache.clear()
+        self.assertEqual(self._list('')[0], resolutions)
+
+
+class V4l2CtlResolutionsBeforeMotionTest(unittest.TestCase):
+    """Through libcamera's V4L2 layer, a camera that motion uses lists no sizes, so
+    the ones read before motion started are offered."""
+
+    BUSY = ''  # what v4l2-ctl prints then
+    FREE = '\t\tSize: Discrete 640x480\n\t\tSize: Discrete 1280x720\n'
+
+    def setUp(self):
+        for cache in (v4l2ctl._resolutions_cache, v4l2ctl._resolutions_before_motion):
+            cache.clear()
+            self.addCleanup(cache.clear)
+
+    def _call(self, function, *args, output):
+        with patch.object(utils, 'call_subprocess', return_value=output):
+            return function(*args)
+
+    def _read_before_motion(self):
+        self._call(
+            v4l2ctl.read_resolutions_before_motion, ['/dev/video0'], output=self.FREE
+        )
+
+    def test_a_camera_in_use_gets_the_resolutions_read_before(self):
+        self._read_before_motion()
+
+        resolutions = self._call(
+            v4l2ctl.list_resolutions, '/dev/video0', output=self.BUSY
+        )
+
+        self.assertEqual([(640, 480), (1280, 720)], resolutions)
+
+    def test_they_are_kept_when_the_devices_are_listed_again(self):
+        self._read_before_motion()
+        self._call(v4l2ctl.list_devices, output=self.BUSY)
+
+        resolutions = self._call(
+            v4l2ctl.list_resolutions, '/dev/video0', output=self.BUSY
+        )
+
+        self.assertEqual([(640, 480), (1280, 720)], resolutions)
+
+    def test_reading_them_replaces_a_cached_common_list(self):
+        common = self._call(v4l2ctl.list_resolutions, '/dev/video0', output=self.BUSY)
+
+        self._read_before_motion()
+        resolutions = self._call(
+            v4l2ctl.list_resolutions, '/dev/video0', output=self.BUSY
+        )
+
+        self.assertNotEqual(common, resolutions)
+        self.assertEqual([(640, 480), (1280, 720)], resolutions)
+
+    def test_sizes_listed_now_come_first(self):
+        self._read_before_motion()
+
+        resolutions = self._call(
+            v4l2ctl.list_resolutions,
+            '/dev/video0',
+            output='\t\tSize: Discrete 320x240\n',
+        )
+
+        self.assertEqual([(320, 240)], resolutions)
+
+    def test_a_camera_without_sizes_keeps_the_common_list(self):
+        self._call(
+            v4l2ctl.read_resolutions_before_motion, ['/dev/video0'], output=self.BUSY
+        )
+        common = self._call(v4l2ctl.list_resolutions, '/dev/video1', output=self.BUSY)
+
+        resolutions = self._call(
+            v4l2ctl.list_resolutions, '/dev/video0', output=self.BUSY
+        )
+
+        self.assertEqual(common, resolutions)
+
+
+_CAPTURE = 0x00000001  # V4L2_CAP_VIDEO_CAPTURE
+_CAPTURE_MPLANE = 0x00001000
+_OUTPUT_MPLANE = 0x00002000
+_META_CAPTURE = 0x00800000
+_DEVICE_CAPS = 0x80000000
+
+
+def _querycap(caps, device_caps):
+    # what VIDIOC_QUERYCAP answers: driver, card, bus_info, version, the caps
+    return struct.pack('=16s32s32sIII12x', b'uvcvideo', b'', b'', 0, caps, device_caps)
+
+
+class V4l2CtlCaptureDevicesTest(unittest.TestCase):
+    """Only the device nodes that capture video are offered (#2969)."""
+
+    LIST = (
+        'USB Camera: USB Camera (usb-0000:01:00.0-1.2):\n'
+        '\t/dev/video0\n\t/dev/video1\n\t/dev/media0\n\n'
+        'pispbe (platform:1000880000.pisp_be):\n'
+        '\t/dev/video20\n\t/dev/video31\n\n'
+    )
+    CAPS: ClassVar[dict[str, int]] = {
+        '/dev/video0': _CAPTURE,
+        '/dev/video1': _META_CAPTURE,
+        '/dev/video20': _OUTPUT_MPLANE,
+        '/dev/video31': _CAPTURE_MPLANE,
+    }
+
+    def _devices(self, caps, listed=LIST):
+        with (
+            patch.object(utils, 'call_subprocess', return_value=listed),
+            patch.object(v4l2ctl, '_device_caps', side_effect=caps) as asked,
+            patch.object(v4l2ctl, 'find_persistent_device', side_effect=lambda d: d),
+            patch.object(sys, 'platform', 'linux'),
+        ):
+            devices = v4l2ctl.list_devices()
+
+        return devices, [c.args[0] for c in asked.call_args_list]
+
+    def test_only_capture_nodes_are_listed(self):
+        devices, asked = self._devices(self.CAPS.get)
+
+        self.assertEqual(
+            [('/dev/video0', '/dev/video0', 'USB Camera: USB Camera')], devices
+        )
+        self.assertNotIn('/dev/media0', asked)  # a media controller is not asked
+
+    def test_a_node_that_cannot_be_asked_is_offered(self):
+        def caps(device):
+            raise PermissionError(13, 'Permission denied')
+
+        devices, _ = self._devices(caps)
+
+        self.assertEqual(
+            ['/dev/video0', '/dev/video1', '/dev/video20', '/dev/video31'],
+            [d[0] for d in devices],
+        )
+
+    def test_the_nodes_of_a_libcamera_camera_are_offered_without_asking(self):
+        # through libcamera's V4L2 layer, as listed on a Raspberry Pi 5
+        listed = (
+            '/base/axi/pcie@1000120000/rp1/i (libcamera:0):\n'
+            '\t/dev/video0\n\t/dev/video1\n\n'
+            'rp1-cfe (platform:1f00110000.csi):\n\t/dev/video7\n\t/dev/media0\n\n'
+        )
+
+        devices, asked = self._devices({'/dev/video7': _META_CAPTURE}.get, listed)
+
+        self.assertEqual(['/dev/video0', '/dev/video1'], [d[0] for d in devices])
+        self.assertEqual(['/dev/video7'], asked)
+
+    def test_the_device_caps_of_the_node_are_read(self):
+        def ioctl(fd, request, arg):
+            self.assertEqual(0x80685600, request)  # VIDIOC_QUERYCAP
+            return _querycap(_DEVICE_CAPS | _CAPTURE | _META_CAPTURE, _META_CAPTURE)
+
+        with (
+            patch.object(os, 'open', return_value=42) as opened,
+            patch.object(os, 'close') as closed,
+            patch.object(fcntl, 'ioctl', side_effect=ioctl),
+        ):
+            caps = v4l2ctl._device_caps('/dev/video1')
+
+        self.assertEqual(_META_CAPTURE, caps)  # the node's own, not the device's
+        self.assertEqual('/dev/video1', opened.call_args.args[0])
+        closed.assert_called_once_with(42)
+
+    def test_a_driver_without_device_caps_gives_its_capabilities(self):
+        with (
+            patch.object(os, 'open', return_value=42),
+            patch.object(os, 'close'),
+            patch.object(fcntl, 'ioctl', return_value=_querycap(_CAPTURE, 0)),
+        ):
+            self.assertEqual(_CAPTURE, v4l2ctl._device_caps('/dev/video0'))
 
 
 if __name__ == '__main__':
