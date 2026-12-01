@@ -875,9 +875,189 @@
           "content": {
             "application/json": {
               "schema": {
-                "type": "object",
-                "additionalProperties": true,
-                "description": "The settings to test, with the same names as in the camera's settings."
+                "anyOf": [
+                  {
+                    "title": "upload_service",
+                    "type": "object",
+                    "description": "With `what=upload_service`: the service and the fields it uses.",
+                    "properties": {
+                      "service": {
+                        "type": "string",
+                        "description": "The upload service: `gdrive`, `gphoto`, `dropbox`, `webdav`, `ftp`, `sftp` or `s3`."
+                      },
+                      "server": {
+                        "type": "string",
+                        "description": "`ftp` and `sftp`."
+                      },
+                      "port": {
+                        "type": [
+                          "integer",
+                          "string"
+                        ],
+                        "description": "`ftp` and `sftp`."
+                      },
+                      "username": {
+                        "type": "string",
+                        "description": "`webdav`, `ftp` and `sftp`."
+                      },
+                      "password": {
+                        "type": "string",
+                        "description": "`webdav`, `ftp` and `sftp`."
+                      },
+                      "location": {
+                        "type": "string",
+                        "description": "All but `s3`."
+                      },
+                      "tls": {
+                        "type": "boolean",
+                        "description": "`ftp`."
+                      },
+                      "verify": {
+                        "type": "boolean",
+                        "description": "Whether to check the server's certificate: `webdav`, `ftp` and `s3`."
+                      },
+                      "authorization_key": {
+                        "type": "string",
+                        "description": "`gdrive`, `gphoto` and `dropbox`."
+                      },
+                      "endpoint_url": {
+                        "type": "string",
+                        "description": "`webdav` and `s3`."
+                      },
+                      "access_key": {
+                        "type": "string",
+                        "description": "`s3`."
+                      },
+                      "secret_key": {
+                        "type": "string",
+                        "description": "`s3`."
+                      },
+                      "bucket": {
+                        "type": "string",
+                        "description": "`s3`."
+                      },
+                      "sse_c_key": {
+                        "type": "string",
+                        "description": "`s3`."
+                      }
+                    },
+                    "required": [
+                      "service"
+                    ]
+                  },
+                  {
+                    "title": "email",
+                    "type": "object",
+                    "description": "With `what=email`.",
+                    "properties": {
+                      "smtp_server": {
+                        "type": "string"
+                      },
+                      "smtp_port": {
+                        "type": [
+                          "integer",
+                          "string"
+                        ]
+                      },
+                      "smtp_account": {
+                        "type": "string"
+                      },
+                      "smtp_password": {
+                        "type": "string"
+                      },
+                      "smtp_tls": {
+                        "enum": [
+                          false,
+                          true,
+                          "implicit"
+                        ],
+                        "description": "`true` for STARTTLS, `implicit` for TLS from the start."
+                      },
+                      "smtp_verify": {
+                        "type": "boolean",
+                        "description": "Whether to check the server's certificate."
+                      },
+                      "from": {
+                        "type": "string"
+                      },
+                      "addresses": {
+                        "type": "string",
+                        "description": "The recipients, separated by commas."
+                      }
+                    },
+                    "required": [
+                      "smtp_server",
+                      "smtp_port",
+                      "smtp_account",
+                      "smtp_password",
+                      "smtp_tls",
+                      "from",
+                      "addresses"
+                    ]
+                  },
+                  {
+                    "title": "telegram",
+                    "type": "object",
+                    "description": "With `what=telegram`.",
+                    "properties": {
+                      "api": {
+                        "type": "string",
+                        "description": "The API token of the bot."
+                      },
+                      "chatid": {
+                        "type": [
+                          "integer",
+                          "string"
+                        ]
+                      },
+                      "thread_id": {
+                        "type": [
+                          "integer",
+                          "string"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "api",
+                      "chatid"
+                    ]
+                  },
+                  {
+                    "title": "network_share",
+                    "type": "object",
+                    "description": "With `what=network_share`.",
+                    "properties": {
+                      "server": {
+                        "type": "string"
+                      },
+                      "share": {
+                        "type": "string"
+                      },
+                      "smb_ver": {
+                        "type": "string",
+                        "description": "The SMB version, such as `3.0`."
+                      },
+                      "username": {
+                        "type": "string"
+                      },
+                      "password": {
+                        "type": "string"
+                      },
+                      "root_directory": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "server",
+                      "share",
+                      "smb_ver",
+                      "username",
+                      "password",
+                      "root_directory"
+                    ]
+                  }
+                ],
+                "description": "The settings to test, by `what`. The names differ from those in the camera's settings."
               }
             }
           }
@@ -1077,17 +1257,17 @@
           {
             "name": "width",
             "in": "query",
-            "description": "Scale the image to this width, in pixels.",
+            "description": "Scale the image to this width, in pixels. A value below 1 is a fraction of the image's width.",
             "schema": {
-              "type": "integer"
+              "type": "number"
             }
           },
           {
             "name": "height",
             "in": "query",
-            "description": "Scale the image to this height, in pixels.",
+            "description": "Scale the image to this height, in pixels. A value below 1 is a fraction of the image's height.",
             "schema": {
-              "type": "integer"
+              "type": "number"
             }
           }
         ]
@@ -2174,7 +2354,27 @@
                 "cameras": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/CameraConfig"
+                    "anyOf": [
+                      {
+                        "$ref": "#/components/schemas/CameraConfig"
+                      },
+                      {
+                        "type": "object",
+                        "description": "A camera found with `proto`, such as a local device, whose `id` is its path.",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name"
+                        ]
+                      }
+                    ]
                   }
                 },
                 "error": {
