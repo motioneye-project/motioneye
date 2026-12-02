@@ -22,13 +22,13 @@ from secrets import token_hex
 from time import time
 
 from tornado.concurrent import Future
-from tornado.web import HTTPError, RequestHandler
+from tornado.web import HTTPError, RequestHandler, StaticFileHandler
 
 from motioneye import VERSION, config, template
 from motioneye.settings import NORMAL_SESSION_EXPIRY_HOURS
 from motioneye.utils.authstate import verify_hmac_signature
 
-__all__ = ('BaseHandler', 'ManifestHandler', 'NotFoundHandler')
+__all__ = ('BaseHandler', 'ManifestHandler', 'NotFoundHandler', 'StaticHandler')
 
 # Session expiry: 24 hours
 _SESSION_EXPIRY_SECONDS: int = 86400
@@ -103,6 +103,11 @@ def _done() -> Future[None]:
     return done
 
 
+# asks search engines to index and follow nothing that motionEye answers, errors
+# included (#1244); unlike a robots.txt, this also takes indexed pages out
+_ROBOTS_TAG = 'noindex, nofollow'
+
+
 class BaseHandler(RequestHandler):
     def get_all_arguments(self) -> dict:
         keys = list(self.request.arguments.keys())
@@ -158,6 +163,7 @@ class BaseHandler(RequestHandler):
 
     def set_default_headers(self) -> None:
         self.set_header('X-Content-Type-Options', 'nosniff')
+        self.set_header('X-Robots-Tag', _ROBOTS_TAG)
 
     def finish(self, chunk: str | bytes | dict | None = None) -> Future[None]:
         if not self._finished:
@@ -318,6 +324,12 @@ class NotFoundHandler(BaseHandler):
         raise HTTPError(404, 'not found')
 
     post = head = get
+
+
+class StaticHandler(StaticFileHandler):
+    # the files under /static/, which Tornado serves without BaseHandler
+    def set_default_headers(self) -> None:
+        self.set_header('X-Robots-Tag', _ROBOTS_TAG)
 
 
 class ManifestHandler(BaseHandler):
