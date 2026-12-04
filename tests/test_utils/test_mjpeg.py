@@ -15,6 +15,16 @@ from tests import WebTestCase
 from tests.test_utils import digest_params, digest_response
 
 
+def _client_answering_200():
+    # in place of Tornado's client: connects nowhere, every request gets a 200
+    def fetch(request, **kwargs):
+        fetch_future: Future = Future()
+        fetch_future.set_result(HTTPResponse(request, 200))
+        return fetch_future
+
+    return mock.Mock(fetch=mock.Mock(side_effect=fetch))
+
+
 class RawStreamServer(TCPServer):
     # like `rpicam-vid --listen -o tcp://`: JPEG bytes without any HTTP response
     async def handle_stream(self, stream, address):
@@ -208,12 +218,7 @@ class UtilsMjpegTest(WebTestCase):
 
     @gen_test
     async def test_the_certificate_of_an_https_camera_is_verified(self):
-        def fetch(request, **kwargs):
-            fetch_future: Future = Future()
-            fetch_future.set_result(HTTPResponse(request, 200))
-            return fetch_future
-
-        client = mock.Mock(fetch=mock.Mock(side_effect=fetch))
+        client = _client_answering_200()
         client_patch = mock.patch(
             'motioneye.utils.mjpeg.AsyncHTTPClient', return_value=client
         )
@@ -226,6 +231,23 @@ class UtilsMjpegTest(WebTestCase):
         # None is Tornado's default here, which verifies
         self.assertIsNot(False, request.validate_cert)
         self.assertEqual('not a supported network camera', resp.error)
+
+    @gen_test
+    async def test_without_a_port_the_default_of_the_scheme_is_asked(self):
+        # the dialog sends an empty port when the URL has none: not port 80 for https
+        cases = [('https', '', 'https://cam.example/video')]
+        cases += [('http', '', 'http://cam.example/video')]
+        cases += [('https', '8443', 'https://cam.example:8443/video')]
+        for scheme, port, url in cases:
+            client = _client_answering_200()
+            client_patch = mock.patch(
+                'motioneye.utils.mjpeg.AsyncHTTPClient', return_value=client
+            )
+            camera = {'scheme': scheme, 'host': 'cam.example', 'port': port}
+            camera['path'] = '/video'
+            with self.subTest(url=url), client_patch, self.assertLogs():
+                await test_mjpeg_url(camera, auth_modes=['basic'], allow_jpeg=True)
+                self.assertEqual(url, client.fetch.call_args.args[0].url)
 
     @gen_test
     async def test_an_unsupported_scheme_error_leaves_out_the_query(self):
