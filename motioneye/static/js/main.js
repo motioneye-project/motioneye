@@ -3894,6 +3894,11 @@ function runAddCameraDialog() {
                     '<td class="dialog-item-value"><input type="password" class="styled" id="passwordEntry" placeholder="'+i18n.gettext("pasvorto...")+'"></td>' +
                     '<td><span class="help-mark" title="'+i18n.gettext("la pasvorto por la URL, se bezonata")+'">?</span></td>' +
                 '</tr>' +
+                '<tr class="netcam mjpeg test-verify">' +
+                    '<td class="dialog-item-label"><span class="dialog-item-label">'+i18n.gettext("Verify certificate")+'</span></td>' +
+                    '<td class="dialog-item-value"><input type="checkbox" class="styled" id="testVerifyDialogSwitch"></td>' +
+                    '<td><span class="help-mark" title="'+i18n.gettext("check the camera\'s TLS certificate against the trusted authorities of this system when it is tested here; turn this off only for a camera with a self-signed certificate that you trust; the test is then still encrypted, but the camera is not authenticated; this is not saved, it applies to the test in this dialog only")+'">?</span></td>' +
+                '</tr>' +
                 '<tr class="motioneye">' +
                     '<td class="dialog-item-label"><span class="dialog-item-label">'+i18n.gettext("Remote Secret")+'</span></td>' +
                     '<td class="dialog-item-value"><input type="password" class="styled" id="remoteSecretDialogEntry" placeholder="'+i18n.gettext("remote secret...")+'"></td>' +
@@ -3927,6 +3932,7 @@ function runAddCameraDialog() {
     var cameraMsgLabel = content.find('#cameraMsgLabel');
     var remoteSecretDialogEntry = content.find('#remoteSecretDialogEntry');
     var remoteVerifyDialogSwitch = content.find('#remoteVerifyDialogSwitch');
+    var testVerifyDialogSwitch = content.find('#testVerifyDialogSwitch');
 
     var isProgress = false;
 
@@ -3937,6 +3943,8 @@ function runAddCameraDialog() {
 
     remoteVerifyDialogSwitch[0].checked = true;
     makeCheckBox(remoteVerifyDialogSwitch);
+    testVerifyDialogSwitch[0].checked = true;
+    makeCheckBox(testVerifyDialogSwitch);
 
     /* ui interaction */
     function updateUi() {
@@ -3985,6 +3993,11 @@ function runAddCameraDialog() {
             content.find('tr.v4l2').css('display', 'table-row');
             addCameraInfo.html(
                 i18n.gettext("Lokaj V4L2-kameraoj estas kameraaj aparatoj konektitaj rekte al via motionEye-sistemo, kutime per USB."));
+        }
+
+        /* the certificate of a network camera only matters with HTTPS */
+        if (!/^https:\/\//i.test(urlEntry.val().trim())) {
+            content.find('tr.test-verify').css('display', 'none');
         }
 
         updateModalDialogPosition();
@@ -4084,6 +4097,10 @@ function runAddCameraDialog() {
         } else {
             data.username = usernameEntry.val();
             data.password = passwordEntry.val();
+            if (/^https$/i.test((data.scheme || '').trim())) {
+                /* for this test only: nothing of it is saved with the camera */
+                data.verify = testVerifyDialogSwitch[0].checked;
+            }
         }
 
         cameraMsgLabel.html('');
@@ -4137,6 +4154,7 @@ function runAddCameraDialog() {
     passwordEntry.on('change', updateUi);
     remoteSecretDialogEntry.on('change', updateUi);
     remoteVerifyDialogSwitch.on('change', updateUi);
+    testVerifyDialogSwitch.on('change', updateUi);
 
     runModalDialog({
         title: i18n.gettext('Aldonadi kameraon...'),
