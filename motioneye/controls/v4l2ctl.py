@@ -14,19 +14,29 @@
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
+import fcntl
 import logging
 import os.path
 import re
 import stat
+import struct
 import subprocess
-from shlex import quote
+import sys
 
 from motioneye import utils
 
 _resolutions_cache: dict = {}
+# kept when the device list is read again, as motion still uses the cameras then
+_resolutions_before_motion: dict = {}
 _ctrls_cache: dict = {}
 
 _DEV_V4L_BY_ID = '/dev/v4l/by-id/'
+
+# struct v4l2_capability (104 bytes): driver[16], card[32], bus_info[32], version,
+# capabilities, device_caps, reserved[3]; VIDIOC_QUERYCAP = _IOR('V', 0, it)
+_VIDIOC_QUERYCAP = 0x80685600
+_V4L2_CAP_VIDEO_CAPTURE = 0x00000001
+_V4L2_CAP_DEVICE_CAPS = 0x80000000
 
 
 def find_v4l2_ctl():
@@ -41,22 +51,33 @@ def list_devices():
     global _resolutions_cache, _ctrls_cache
 
     logging.debug('listing V4L2 devices')
-    output = b''
+    output = ''
 
     try:
         output = utils.call_subprocess(
-            ['v4l2-ctl', '--list-devices'], stderr=subprocess.STDOUT
+            ['v4l2-ctl', '--list-devices'],
+            stderr=subprocess.PIPE,
+            env=utils.libcamera_v4l2_env(),
         )
 
-    except Exception:
-        logging.debug(f'v4l2-ctl error: {output}')
+    except subprocess.CalledProcessError as e:
+        logging.debug(f'v4l2-ctl error: {(e.stderr or "").strip()}')
+        output = e.stdout or ''  # keep what it listed before failing
+
+    except Exception as e:
+        logging.debug(f'v4l2-ctl error: {e}')
 
     name = None
+    bus = ''
     devices = []
     output = utils.make_str(output)
     for line in output.split('\n'):
         if line.startswith('\t'):
             device = line.strip()
+            if not _is_capture_device(device, bus):
+                logging.debug(f'skipping {name}: {device}, which captures no video')
+                continue
+
             persistent_device = find_persistent_device(device)
             devices.append((device, persistent_device, name))
 
@@ -64,12 +85,51 @@ def list_devices():
 
         else:
             name = line.split('(')[0].strip()
+            bus = line.rsplit('(', 1)[-1].split(')')[0] if '(' in line else ''
 
     # clear the cache
     _resolutions_cache = {}
     _ctrls_cache = {}
 
     return devices
+
+
+def _is_capture_device(device, bus):
+    # e.g. a webcam's metadata node, a codec or an ISP node, or a media
+    # controller, none of which motion can capture from (#2969)
+    if not device.startswith('/dev/video'):
+        return False
+
+    # libcamera's V4L2 layer offers its camera as a capture device on each of the
+    # camera's nodes, so these are not asked
+    if bus.startswith('libcamera:'):
+        return True
+
+    if not sys.platform.startswith('linux'):
+        return True  # the ioctl below is numbered as on Linux
+
+    try:
+        caps = _device_caps(device)
+
+    except OSError as e:
+        logging.debug(f'could not tell what {device} can do: {e}')
+        return True  # offered as before
+
+    return bool(caps & _V4L2_CAP_VIDEO_CAPTURE)
+
+
+def _device_caps(device):
+    # the capabilities of the node itself ("Device Caps" of v4l2-ctl --info), asked
+    # here: a v4l2-ctl for each node took about a second with libcamera's layer
+    fd = os.open(device, os.O_RDWR | os.O_NONBLOCK)
+    try:
+        answer = fcntl.ioctl(fd, _VIDIOC_QUERYCAP, bytes(104))
+
+    finally:
+        os.close(fd)
+
+    caps, device_caps = struct.unpack_from('=II', answer, 84)
+    return device_caps if caps & _V4L2_CAP_DEVICE_CAPS else caps
 
 
 def list_resolutions(device):
@@ -80,26 +140,71 @@ def list_resolutions(device):
     if device in _resolutions_cache:
         return _resolutions_cache[device]
 
+    resolutions = _read_resolutions(device)
+    if not resolutions and device in _resolutions_before_motion:
+        logging.debug(
+            f'using the resolutions of device {device} read before motion started'
+        )
+        resolutions = _resolutions_before_motion[device]
+
+    if not resolutions:
+        logging.debug(f'no resolutions found for device {device}, using common values')
+
+        # no resolution returned by v4l2-ctl call, add common default resolutions
+        resolutions = utils.COMMON_RESOLUTIONS
+        resolutions = [r for r in resolutions if motionctl.resolution_is_valid(*r)]
+        resolutions = sorted(resolutions, key=lambda r: (r[0], r[1]))
+
+    _resolutions_cache[device] = resolutions
+
+    return resolutions
+
+
+def read_resolutions_before_motion(devices):
+    """Reads the resolutions of the cameras while motion is stopped: libcamera's V4L2
+    layer cannot list them while motion uses a camera, so they are offered then
+    instead of a common list."""
+
+    for device in devices:
+        device = utils.make_str(device)
+        _resolutions_cache.pop(device, None)
+        resolutions = _read_resolutions(device)
+        if resolutions:
+            _resolutions_before_motion[device] = resolutions
+
+
+def _read_resolutions(device):
+    # the valid resolutions that v4l2-ctl lists for the device, in order
+    from motioneye import motionctl
+
     logging.debug(f'listing resolutions of device {device}...')
 
     resolutions = set()
-    output = b''
-    cmd = f"v4l2-ctl -d {quote(device)} --list-formats-ext | grep -vi stepwise | grep -oE '[0-9]+x[0-9]+'"
-    logging.debug(f'running command "{cmd}"')
+    output = ''
+    cmd = ['v4l2-ctl', '-d', device, '--list-formats-ext']
+    logging.debug(f'running command "{" ".join(cmd)}"')
 
     try:
-        output = utils.call_subprocess(cmd, shell=True, check=False)  # nosec: B604
+        output = utils.call_subprocess(
+            cmd,
+            stderr=subprocess.PIPE,
+            env=utils.libcamera_v4l2_env(),
+        )
 
-    except Exception:
-        logging.error(f'failed to list resolutions of device "{device}"')
+    except Exception as e:
+        logging.error(f'failed to list resolutions of device "{device}": {e}')
 
     output = utils.make_str(output)
 
-    for pair in output.split('\n'):
-        pair = pair.strip()
-        if not pair:
-            continue
+    # the sizes listed, except for the ranges of a stepwise size
+    pairs = [
+        pair
+        for line in output.split('\n')
+        if 'stepwise' not in line.lower()
+        for pair in re.findall(r'[0-9]+x[0-9]+', line)
+    ]
 
+    for pair in pairs:
         width, height = pair.split('x')
         width = int(width)
         height = int(height)
@@ -117,17 +222,7 @@ def list_resolutions(device):
 
         logging.debug(f'found resolution {width}x{height} for device {device}')
 
-    if not resolutions:
-        logging.debug(f'no resolutions found for device {device}, using common values')
-
-        # no resolution returned by v4l2-ctl call, add common default resolutions
-        resolutions = utils.COMMON_RESOLUTIONS
-        resolutions = [r for r in resolutions if motionctl.resolution_is_valid(*r)]
-
-    resolutions = sorted(resolutions, key=lambda r: (r[0], r[1]))
-    _resolutions_cache[device] = resolutions
-
-    return resolutions
+    return sorted(resolutions, key=lambda r: (r[0], r[1]))
 
 
 def device_present(device):
@@ -164,14 +259,23 @@ def list_ctrls(device):
     if device in _ctrls_cache:
         return _ctrls_cache[device]
 
-    output = b''
+    output = ''
     cmd = ['v4l2-ctl', '-d', device, '--list-ctrls']
     logging.debug(f'running command "{" ".join(cmd)}"')
 
     try:
-        output = utils.call_subprocess(cmd, stderr=subprocess.STDOUT)
-    except Exception:
-        logging.error(f'failed to list controls of device "{device}"')
+        output = utils.call_subprocess(
+            cmd, stderr=subprocess.PIPE, env=utils.libcamera_v4l2_env()
+        )
+
+    except subprocess.CalledProcessError as e:
+        logging.error(
+            f'failed to list controls of device "{device}": {(e.stderr or "").strip()}'
+        )
+        output = e.stdout or ''  # keep what it listed before failing
+
+    except Exception as e:
+        logging.error(f'failed to list controls of device "{device}": {e}')
 
     controls = {}
     logging.debug(f'command output: "{output}"')

@@ -17,7 +17,9 @@ var deviceNameValidRegExp = new RegExp('^[A-Za-z0-9\-\_\+\ ]+$');
 var filenameValidRegExp = new RegExp('^([A-Za-z0-9 \(\)/._-]|%[CYmdHMSIplqv$])+$');
 var dirnameValidRegExp = new RegExp('^[A-Za-z0-9 \(\)/._-]+$');
 var emailValidRegExp = new RegExp('^[A-Za-z0-9 _+.@^~<>,-]+$');
-var webHookUrlValidRegExp = new RegExp('^[^;\']+$');
+var webHookUrlValidRegExp = new RegExp('^[^;\'\r\n]+$');
+// in motioneye/uploadservices.py: an SSE-C key is 32 bytes in base64
+var sseCKeyValidRegExp = /^[A-Za-z0-9+\/]{43}=$/;
 var initialConfigFetched = false; /* used to workaround browser extensions that trigger stupid change events */
 var pageContainer = null;
 var overlayVisible = false;
@@ -403,12 +405,34 @@ function doLogout() {
     });
 }
 
+function openAuthorizeTab(url) {
+    /* the tab is opened right away, as browsers allow it only during the click,
+     * and the link is asked for apart: the server refuses to create one when a
+     * link from another site is followed */
+    var tab = window.open('', '_blank');
+    if (!tab) {
+        /* asking for a link anyway would replace the pending one for nothing */
+        showErrorMessage(i18n.gettext("The browser did not open a new tab. Allow pop-ups for this page and try again."));
+        return;
+    }
+
+    tab.opener = null;
+    ajax('GET', url, null, function (data) {
+        if (data && data.url) {
+            tab.location = data.url;
+        }
+        else {
+            tab.close();
+        }
+    });
+}
+
 function authorizeUpload() {
     var service = $('#uploadServiceSelect').val();
     var cameraId = $('#cameraSelect').val();
     var url = basePath + 'config/' + cameraId + '/authorize/?service=' + service;
     if (service != 'gdrive' && service != 'gphoto') {
-        window.open(url, '_blank');
+        openAuthorizeTab(url);
         return;
     }
 
@@ -431,7 +455,7 @@ function authorizeUpload() {
         content: content,
         buttons: 'okcancel',
         onOk: function () {
-            window.open(url, '_blank');
+            openAuthorizeTab(url);
         }
     });
 }
@@ -560,9 +584,26 @@ function initUI() {
 
         return true;
     });
+    makeCustomValidator($('#telegramThreadIdEntry'), function (value) {
+        value = value.trim();
+        if (value === '1') {
+            return i18n.gettext('Leave the Topic ID blank to send to General.');
+        }
+        if (value && !/^[1-9][0-9]*$/.test(value)) {
+            return i18n.gettext('Enter the numeric ID from the topic link.');
+        }
+        return true;
+    });
     makeCustomValidator($('#imageFileNameEntry, #movieFileNameEntry'), function (value) {
         if (!value.match(filenameValidRegExp)) {
             return i18n.gettext("specialaj signoj ne rajtas en dosiernomo");
+        }
+
+        return true;
+    });
+    makeCustomValidator($('#uploadSseCKeyEntry'), function (value) {
+        if (value && !sseCKeyValidRegExp.test(value)) {
+            return i18n.gettext('The encryption key must be 32 bytes in base64, as made by "openssl rand 32 | base64"');
         }
 
         return true;
@@ -769,12 +810,17 @@ function initUI() {
     });
 
     /* capture mode and recording mode are not completely independent:
-     * all-frames capture mode implies continuous recording (and vice-versa) */
+     * all-frames capture mode implies continuous recording, and continuous
+     * recording takes every frame as motion, so it cannot go with the
+     * motion-triggered capture modes */
+    function isMotionTriggeredCapture() {
+        return $('#captureModeSelect').val().indexOf('motion-triggered') == 0;
+    }
     $('#captureModeSelect').on('change', function (val) {
         if ($('#captureModeSelect').val() == 'all-frames') {
             $('#recordingModeSelect').val('continuous');
         }
-        else {
+        else if (isMotionTriggeredCapture()) {
             if ($('#recordingModeSelect').val() == 'continuous') {
                 $('#recordingModeSelect').val('motion-triggered');
             }
@@ -784,7 +830,9 @@ function initUI() {
     });
     $('#recordingModeSelect').on('change', function (val) {
         if ($('#recordingModeSelect').val() == 'continuous') {
-            $('#captureModeSelect').val('all-frames');
+            if (isMotionTriggeredCapture()) {
+                $('#captureModeSelect').val('manual');
+            }
         }
         else {
             if ($('#captureModeSelect').val() == 'all-frames') {
@@ -1898,6 +1946,12 @@ function dict2MainUi(dict) {
     updateConfigUI();
 }
 
+function smtpTlsSetting() {
+    /* STARTTLS stays true, as older versions read it */
+    var value = $('#smtpTlsSelect').val();
+    return value == 'tls' ? 'implicit' : value == 'starttls';
+}
+
 function cameraUi2Dict() {
     if ($('#videoDeviceEnabledSwitch')[0].error) { /* config error */
         return {
@@ -2044,13 +2098,16 @@ function cameraUi2Dict() {
         'email_notifications_smtp_port': $('#smtpPortEntry').val(),
         'email_notifications_smtp_account': $('#smtpAccountEntry').val(),
         'email_notifications_smtp_password': $('#smtpPasswordEntry').val(),
-        'email_notifications_smtp_tls': $('#smtpTlsSwitch')[0].checked,
+        'email_notifications_smtp_tls': smtpTlsSetting(),
         'email_notifications_smtp_verify': $('#smtpVerifySwitch')[0].checked,
         'email_notifications_picture_time_span': $('#emailPictureTimeSpanEntry').val(),
         'telegram_notifications_enabled': $('#telegramNotificationsEnabledSwitch')[0].checked,
         'telegram_notifications_api': $('#telegramAPIEntry').val(),
         'telegram_notifications_chat_id': $('#telegramCIDEntry').val(),
+        'telegram_notifications_thread_id': $('#telegramThreadIdEntry').val().trim(),
         'telegram_notifications_picture_time_span': $('#telegramPictureTimeSpanEntry').val(),
+        'telegram_notifications_text_first': $('#telegramTextFirstSwitch')[0].checked,
+        'telegram_notifications_movies': $('#telegramMoviesSwitch')[0].checked,
         'web_hook_notifications_enabled': $('#webHookNotificationsEnabledSwitch')[0].checked,
         'web_hook_notifications_url': $('#webHookNotificationsUrlEntry').val(),
         'web_hook_notifications_http_method': $('#webHookNotificationsHttpMethodSelect').val(),
@@ -2409,14 +2466,18 @@ function dict2CameraUi(dict) {
     $('#smtpPortEntry').val(dict['email_notifications_smtp_port']);
     $('#smtpAccountEntry').val(dict['email_notifications_smtp_account']);
     $('#smtpPasswordEntry').val(dict['email_notifications_smtp_password']);
-    $('#smtpTlsSwitch')[0].checked = dict['email_notifications_smtp_tls'];
+    var smtpTls = dict['email_notifications_smtp_tls'];
+    $('#smtpTlsSelect').val(smtpTls == 'implicit' ? 'tls' : smtpTls ? 'starttls' : 'none');
     $('#smtpVerifySwitch')[0].checked = dict['email_notifications_smtp_verify'] !== false;
     $('#emailPictureTimeSpanEntry').val(dict['email_notifications_picture_time_span']);
 
     $('#telegramNotificationsEnabledSwitch')[0].checked = dict['telegram_notifications_enabled']; markHideIfNull('telegram_notifications_enabled', 'telegramNotificationsEnabledSwitch');
     $('#telegramAPIEntry').val(dict['telegram_notifications_api']);
     $('#telegramCIDEntry').val(dict['telegram_notifications_chat_id']);
+    $('#telegramThreadIdEntry').val(dict['telegram_notifications_thread_id'] || '');
     $('#telegramPictureTimeSpanEntry').val(dict['telegram_notifications_picture_time_span']);
+    $('#telegramTextFirstSwitch')[0].checked = dict['telegram_notifications_text_first'] === true;
+    $('#telegramMoviesSwitch')[0].checked = dict['telegram_notifications_movies'] === true;
 
     $('#webHookNotificationsEnabledSwitch')[0].checked = dict['web_hook_notifications_enabled']; markHideIfNull('web_hook_notifications_enabled', 'webHookNotificationsEnabledSwitch');
     $('#webHookNotificationsUrlEntry').val(dict['web_hook_notifications_url']);
@@ -2887,7 +2948,7 @@ function doRestore() {
 }
 
 function doTestUpload() {
-    var q = $('#uploadPortEntry, #uploadLocationEntry, #uploadServerEntry');
+    var q = $('#uploadPortEntry, #uploadLocationEntry, #uploadServerEntry, #uploadSseCKeyEntry');
     var valid = true;
     q.each(function() {
         this.validate();
@@ -2968,7 +3029,7 @@ function doTestEmail() {
         smtp_port: $('#smtpPortEntry').val(),
         smtp_account: $('#smtpAccountEntry').val(),
         smtp_password: $('#smtpPasswordEntry').val(),
-        smtp_tls: $('#smtpTlsSwitch')[0].checked,
+        smtp_tls: smtpTlsSetting(),
         smtp_verify: $('#smtpVerifySwitch')[0].checked
     };
 
@@ -2986,7 +3047,7 @@ function doTestEmail() {
 }
 
 function doTestTelegram() {
-    var q = $('#telegramAPIEntry, #telegramCIDEntry');
+    var q = $('#telegramAPIEntry, #telegramCIDEntry, #telegramThreadIdEntry');
     var valid = true;
     q.each(function() {
         this.validate();
@@ -3006,6 +3067,10 @@ function doTestTelegram() {
         api: $('#telegramAPIEntry').val(),
         chatid: $('#telegramCIDEntry').val(),
     };
+    var threadId = $('#telegramThreadIdEntry').val().trim();
+    if (threadId) {
+        data.thread_id = threadId;
+    }
 
     var cameraId = $('#cameraSelect').val();
 
@@ -3461,11 +3526,20 @@ function runLoginDialog(retry) {
                         +i18n.gettext("Pasvorto") + '</span></td>' +
                     '<td class="dialog-item-value"><input type="password" name="password" class="styled" id="passwordEntry"></td>' +
                 '</tr>' +
+                '<tr>' +
+                    '<td class="dialog-item-label"><span class="dialog-item-label">'
+                        +i18n.gettext("Remember me") + '</span></td>' +
+                    '<td class="dialog-item-value"><input type="checkbox" name="remember" class="styled" id="rememberCheck" checked></td>' +
+                    '<td><span class="help-mark" title="'+i18n.gettext("keeps you logged in after the browser is closed: for 24 hours as the admin, for 30 days as the surveillance user")+'">?</span></td>' +
+                '</tr>' +
             '</table></form>');
 
     var usernameEntry = form.find('#usernameEntry');
     var passwordEntry = form.find('#passwordEntry');
+    var rememberCheck = form.find('#rememberCheck');
     var errorTd = form.find('td.login-dialog-error');
+
+    makeCheckBox(rememberCheck);
 
     // A failed session check should prompt login prompt.
     if (window._loginRetry) {
@@ -3487,7 +3561,9 @@ function runLoginDialog(retry) {
                     type: 'POST',
                     data: {
                         username: username,
-                        password: password
+                        password: password,
+                        /* otherwise the session cookie is dropped when the browser is closed */
+                        remember: rememberCheck[0].checked ? 1 : 0
                     },
                     success: function(data) {
                         if (data.error) {
@@ -3640,7 +3716,8 @@ function runPictureDialog(entries, pos, mediaType, onDelete) {
             timelapseButton.show();
         }
 
-        img.on('load', function () {
+        /* Remove the previous load handler before attaching the new one. */
+        img.off('load.pictureDialog').on('load.pictureDialog', function () {
             var aspectRatio = this.naturalWidth / this.naturalHeight;
             var sizeWidth = width * width / aspectRatio;
             var sizeHeight = height * aspectRatio * height;
@@ -3668,7 +3745,7 @@ function runPictureDialog(entries, pos, mediaType, onDelete) {
 
     /* the handlers are registered once per dialog and read entries[pos] at
      * click time, so they always act on the currently displayed file */
-    playButton.on('click', function() {
+    function playEntry() {
         var entry = entries[pos];
         if (video_container.get(0).canPlayType(entry.mimeType) == '') {
             return;  /* the timelapse chain may trigger this on a non-playable entry */
@@ -3682,15 +3759,21 @@ function runPictureDialog(entries, pos, mediaType, onDelete) {
         video_container.off('canplay.pictureDialog').one('canplay.pictureDialog', function() {
            video_container.get(0).play();  /* Automatically play the video once the browser is ready */
         });
+    }
+
+    playButton.on('click', function() {
+        /* a plain play ends any chain started by the timelapse button */
+        video_container.off('ended.pictureDialog');
+        playEntry();
     });
 
     timelapseButton.on('click', function() {
-        playButton.trigger('click');
+        playEntry();
         video_container.get(0).playbackRate = 5;
         video_container.off('ended.pictureDialog').on('ended.pictureDialog', function() {
             if (pos > 0) {
                 nextArrow.trigger('click');
-                playButton.trigger('click');
+                playEntry();
                 video_container.get(0).playbackRate = 5;
             }
         });
