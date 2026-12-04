@@ -4,6 +4,7 @@ from unittest import mock
 
 from tornado.concurrent import Future
 from tornado.httpclient import HTTPResponse
+from tornado.httputil import HTTPHeaders
 from tornado.iostream import StreamClosedError
 from tornado.tcpserver import TCPServer
 from tornado.testing import bind_unused_port, gen_test, main
@@ -228,9 +229,30 @@ class UtilsMjpegTest(WebTestCase):
 
         request = client.fetch.call_args.args[0]
         self.assertEqual('https://cam.example:443', request.url)
-        # None is Tornado's default here, which verifies
-        self.assertIsNot(False, request.validate_cert)
+        self.assertIs(True, request.validate_cert)
         self.assertEqual('not a supported network camera', resp.error)
+
+    @gen_test
+    async def test_only_an_explicit_off_skips_the_certificate_check(self):
+        # as the dialog (JSON) and a form or query string send it
+        values = [(False, False), ('false', False), ('off', False), ('0', False)]
+        values += [('no', False), (True, True), ('true', True), ('', True)]
+        values += [('maybe', True)]
+        for value, verified in values:
+            client = _client_answering_200()
+            client_patch = mock.patch(
+                'motioneye.utils.mjpeg.AsyncHTTPClient', return_value=client
+            )
+            camera = {'scheme': 'https', 'host': 'cam.example', 'verify': value}
+            logs = self.assertLogs(level='DEBUG')
+            with self.subTest(verify=value), client_patch, logs as logged:
+                await test_mjpeg_url(camera, auth_modes=['basic'], allow_jpeg=True)
+                request = client.fetch.call_args.args[0]
+                self.assertIs(verified, request.validate_cert)
+                # a test without the check says so in the debug log
+                self.assertIs(
+                    not verified, '(certificate check off)' in str(logged.output)
+                )
 
     @gen_test
     async def test_without_a_port_the_default_of_the_scheme_is_asked(self):
@@ -248,6 +270,37 @@ class UtilsMjpegTest(WebTestCase):
             with self.subTest(url=url), client_patch, self.assertLogs():
                 await test_mjpeg_url(camera, auth_modes=['basic'], allow_jpeg=True)
                 self.assertEqual(url, client.fetch.call_args.args[0].url)
+
+    @gen_test
+    async def test_the_digest_request_keeps_the_certificate_choice(self):
+        challenge = 'Digest realm="cam", nonce="abc", qop="auth"'
+
+        def fetch(request, **kwargs):
+            fetch_future: Future = Future()
+            if 'Authorization' in request.headers:
+                response = HTTPResponse(request, 200)
+
+            else:
+                headers = HTTPHeaders({'WWW-Authenticate': challenge})
+                response = HTTPResponse(request, 401, headers=headers)
+
+            fetch_future.set_result(response)
+            return fetch_future
+
+        for value, verified in ((False, False), (True, True)):
+            client = mock.Mock(fetch=mock.Mock(side_effect=fetch))
+            client_patch = mock.patch(
+                'motioneye.utils.mjpeg.AsyncHTTPClient', return_value=client
+            )
+            camera = {'scheme': 'https', 'host': 'cam.example', 'verify': value}
+            camera['username'] = 'user'
+            modes = ['basic', 'digest']  # as for a simple MJPEG camera
+            with self.subTest(verify=value), client_patch, self.assertLogs():
+                await test_mjpeg_url(camera, auth_modes=modes, allow_jpeg=True)
+                requests = [call.args[0] for call in client.fetch.call_args_list]
+                self.assertEqual(2, len(requests))
+                self.assertIn('Authorization', requests[1].headers)
+                self.assertEqual([verified] * 2, [r.validate_cert for r in requests])
 
     @gen_test
     async def test_an_unsupported_scheme_error_leaves_out_the_query(self):
