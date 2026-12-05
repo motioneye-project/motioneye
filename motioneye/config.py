@@ -1190,9 +1190,9 @@ def motion_camera_ui_to_dict(ui: dict, prev_config: dict | None = None) -> dict:
     webHookUrlFailMessage = _(
         'URLs are not allowed to contain caret ^, semicolon ;, or apostrophe \''
     )
-    webHookHttpMethodValidRegExp = r'^(GET|POST|POSTf|POSTj)\Z'
+    webHookHttpMethodValidRegExp = r'^(GET|POST|POSTf|POSTj|PUT|PUTf|PUTj)\Z'
     webHookHttpMethodFailMessage = _(
-        'The webhook HTTP method must be one of GET, POST, POSTf, or POSTj'
+        'The webhook HTTP method must be one of GET, POST, POSTf, POSTj, PUT, PUTf, or PUTj'
     )
     telegramThreadIdValidRegExp = r'^[1-9][0-9]*\Z'
     telegramThreadIdFailMessage = _('Telegram topic IDs must be positive integers')
