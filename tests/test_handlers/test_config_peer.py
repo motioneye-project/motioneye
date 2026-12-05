@@ -6,6 +6,7 @@ from unittest.mock import patch
 import tornado.testing
 
 from motioneye import config
+from motioneye.handlers.base import BaseHandler
 from motioneye.utils.authstate import generate_hmac_signature
 from tests.test_handlers import HandlerTestCase
 
@@ -86,6 +87,13 @@ class PeerMainConfigTest(HandlerTestCase):
         self.assertEqual(403, response.code)
         set_main.assert_not_called()
         set_camera.assert_not_called()
+
+    def test_peer_refused_an_awaited_method_raises_nothing(self):
+        # post() awaits add_camera(), which is not allowed to a peer
+        with patch.object(BaseHandler, '_handle_request_exception') as handled:
+            response = self._peer_fetch('POST', '/config/add/', '{}')
+        self.assertEqual(403, response.code)
+        handled.assert_not_called()
 
 
 if __name__ == '__main__':
