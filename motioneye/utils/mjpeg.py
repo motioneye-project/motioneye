@@ -30,6 +30,7 @@ from motioneye.utils import (
     cast_future,
     parse_digest_challenge,
     pretty_http_error,
+    verify_setting,
 )
 from motioneye.utils.http import MjpegUrl
 
@@ -42,6 +43,10 @@ def test_mjpeg_url(
     url_obj = MjpegUrl.from_dict(data)
     url = str(url_obj)
     log_url = url.split('?')[0]  # the query may hold a password
+    # the dialog can turn the certificate check off, for this test only: afterwards
+    # the stream is fetched by motion, which does not check certificates, or, for
+    # a simple MJPEG camera, by the browser, which has its own check
+    verify = verify_setting(data.get('verify'))
 
     called = [False]
     status_2xx = [False]
@@ -56,7 +61,10 @@ def test_mjpeg_url(
         else:
             auth = 'no'
 
-        logging.debug(f'testing (m)jpg netcam at {log_url} using {auth} authentication')
+        logging.debug(
+            f'testing (m)jpg netcam at {log_url} using {auth} authentication'
+            f'{"" if verify else " (certificate check off)"}'
+        )
 
         # redirects are reported, not followed: Tornado's client never answers when
         # the redirected request fails, and a digest answer is for one URL only
@@ -65,6 +73,7 @@ def test_mjpeg_url(
             request = HTTPRequest(
                 url,
                 headers={'Authorization': authorization},
+                validate_cert=verify,
                 follow_redirects=False,
                 connect_timeout=settings.REMOTE_REQUEST_TIMEOUT,
                 request_timeout=settings.REMOTE_REQUEST_TIMEOUT,
@@ -77,6 +86,7 @@ def test_mjpeg_url(
                 auth_username=url_obj.username,
                 auth_password=url_obj.password or '',
                 auth_mode='basic',
+                validate_cert=verify,
                 follow_redirects=False,
                 connect_timeout=settings.REMOTE_REQUEST_TIMEOUT,
                 request_timeout=settings.REMOTE_REQUEST_TIMEOUT,
