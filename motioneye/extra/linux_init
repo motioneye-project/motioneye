@@ -110,17 +110,24 @@ if systemctl -q is-active motion 2> /dev/null || systemctl -q is-enabled motion 
 fi
 
 # Pre-create config and data dirs and install configuration files
+[[ -d '/etc/motioneye' ]] || mkdir /etc/motioneye
+chown -R motion:motion /etc/motioneye
+# The motion user owns /etc/motioneye and could replace motioneye.conf there at any moment, e.g. with a symbolic link to a file of root,
+# which the commands below would then read, change and open to the motion group. Hence the directory is root's until they are done,
+# and anything but a regular file is refused. If /etc/motioneye is a symbolic link itself, its target is left as it is.
+trap 'chown -h motion:motion /etc/motioneye' EXIT
+chown -h 0 /etc/motioneye
+[[ -L '/etc/motioneye' ]] || chmod go-w /etc/motioneye
+[[ -L '/etc/motioneye/motioneye.conf' || ( -e '/etc/motioneye/motioneye.conf' && ! -f '/etc/motioneye/motioneye.conf' ) ]] && Error_Out '/etc/motioneye/motioneye.conf is a symbolic link or not a regular file. Please check where it came from, then replace it with a regular config file, or remove it to get the default one.'
 if [[ -f '/etc/motioneye/motioneye.conf' ]]
 then
   # Update PID file directory if the default from old motionEye is still present: https://github.com/motioneye-project/motioneye/issues/2657
   grep -q '^run_path /var/run$' /etc/motioneye/motioneye.conf && sed -i '\|^run_path /var/run$|c\run_path /run/motioneye' /etc/motioneye/motioneye.conf
 else
-  [[ -d '/etc/motioneye' ]] || mkdir /etc/motioneye
   cp extra/motioneye.conf.sample /etc/motioneye/motioneye.conf
 fi
-chown -R motion:motion /etc/motioneye
 # The settings may contain credentials (motion_control_authentication), and motionEye is not supposed to write to this file
-chown 0:motion /etc/motioneye/motioneye.conf
+chown -h 0:motion /etc/motioneye/motioneye.conf
 chmod 0640 /etc/motioneye/motioneye.conf
 if [[ -n ${LIBCAMERA_PACKAGES[0]} ]]; then
   V4L2_COMPAT=$(dpkg -L libcamera-v4l2 2> /dev/null | grep -m1 '/v4l2-compat\.so$' || :)
@@ -138,6 +145,8 @@ if [[ -n ${LIBCAMERA_PACKAGES[0]} ]]; then
     fi
   fi
 fi
+chown -h motion:motion /etc/motioneye
+trap - EXIT
 
 # Install the helper which mounts SMB shares for the motion user, see smb_shares in motioneye.conf
 install -o 0 -g 0 -m 0755 extra/motioneye-smb /usr/local/sbin/motioneye-smb
