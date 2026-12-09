@@ -66,6 +66,11 @@ class UtilsRtspTest(AsyncTestCase):
         resp = await self.check(camera)
         self.assertIsNone(resp.error)
         self.assertEqual(['tcp', 'udp'], [c['id'] for c in resp.cameras])
+        # the Server header, a space, then the kind of camera
+        self.assertEqual(
+            ['Cam RTSP/TCP Camera', 'Cam RTSP/UDP Camera'],
+            [c['name'] for c in resp.cameras],
+        )
 
     @gen_test
     async def test_test_rtsp_url_connect_timeout(self):
@@ -112,6 +117,10 @@ class UtilsRtspTest(AsyncTestCase):
         resp = await self.check(camera, username='u')
         self.assertIsNone(resp.error)
         self.assertEqual(['tcp', 'udp'], [c['id'] for c in resp.cameras])
+        # no Server header: no leading space
+        self.assertEqual(
+            ['RTSP/TCP Camera', 'RTSP/UDP Camera'], [c['name'] for c in resp.cameras]
+        )
 
 
 if __name__ == '__main__':

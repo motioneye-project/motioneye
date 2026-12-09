@@ -225,14 +225,11 @@ def test_rtsp_url(data: dict) -> Future[GetCamerasResponse]:
 
         called[0] = True
         cameras = []
-        if identifier:
-            identifier = ' ' + identifier
+        # e.g. "Cam RTSP/TCP Camera", after the camera's Server header
+        prefix = f'{identifier} ' if identifier else ''
 
-        else:
-            identifier = ''
-
-        cameras.append({'id': 'tcp', 'name': f'{identifier}RTSP/TCP Camera'})
-        cameras.append({'id': 'udp', 'name': f'{identifier}RTSP/UDP Camera'})
+        cameras.append({'id': 'tcp', 'name': f'{prefix}RTSP/TCP Camera'})
+        cameras.append({'id': 'udp', 'name': f'{prefix}RTSP/UDP Camera'})
 
         future.set_result(GetCamerasResponse(cameras, None))
 
