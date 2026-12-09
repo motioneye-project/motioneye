@@ -61,4 +61,4 @@ class RtspUrl(StreamUrl):
 @dataclass
 class MjpegUrl(StreamUrl):
     scheme: str = 'http'
-    port: str = '80'
+    port: str = ''  # none in the URL: the default of the scheme, 443 for https

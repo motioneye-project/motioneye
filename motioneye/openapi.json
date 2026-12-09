@@ -292,6 +292,15 @@
             },
             "description": "With `proto=motioneye`: whether to check the other motionEye's certificate.",
             "deprecated": true
+          },
+          {
+            "name": "verify",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            },
+            "description": "With `proto=netcam` or `proto=mjpeg` and `scheme=https`: whether to check the camera's certificate in this test; checked when left out. Not saved.",
+            "deprecated": true
           }
         ]
       },
@@ -360,6 +369,10 @@
                   "remote_verify": {
                     "type": "boolean",
                     "description": "With `proto=motioneye`: whether to check the other motionEye's certificate."
+                  },
+                  "verify": {
+                    "type": "boolean",
+                    "description": "With `proto=netcam` or `proto=mjpeg` and `scheme=https`: whether to check the camera's certificate in this test; checked when left out. Not saved."
                   }
                 }
               }
