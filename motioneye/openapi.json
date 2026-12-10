@@ -2223,6 +2223,232 @@
         ]
       }
     },
+    "/apikey/list/": {
+      "get": {
+        "summary": "List the API keys",
+        "tags": [
+          "Session"
+        ],
+        "responses": {
+          "200": {
+            "description": "The keys, without their tokens, or an `error`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "keys": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "role": {
+                                "type": "string",
+                                "enum": [
+                                  "admin",
+                                  "normal"
+                                ]
+                              },
+                              "hint": {
+                                "type": "string",
+                                "description": "The last four characters of the token."
+                              },
+                              "created": {
+                                "type": "integer",
+                                "description": "Unix time."
+                              },
+                              "last_used": {
+                                "type": [
+                                  "integer",
+                                  "null"
+                                ],
+                                "description": "Unix time, to the hour; `null` if never used."
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "role",
+                              "hint",
+                              "created",
+                              "last_used"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "keys"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        },
+        "description": "**Requires the admin, signed in rather than with an API key.**"
+      }
+    },
+    "/apikey/add/": {
+      "post": {
+        "summary": "Add an API key",
+        "tags": [
+          "Session"
+        ],
+        "responses": {
+          "200": {
+            "description": "The new key and its token, which is shown only here, or an `error`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "key": {
+                          "type": "object",
+                          "properties": {
+                            "id": {
+                              "type": "string"
+                            },
+                            "name": {
+                              "type": "string"
+                            },
+                            "role": {
+                              "type": "string",
+                              "enum": [
+                                "admin",
+                                "normal"
+                              ]
+                            },
+                            "hint": {
+                              "type": "string",
+                              "description": "The last four characters of the token."
+                            },
+                            "created": {
+                              "type": "integer",
+                              "description": "Unix time."
+                            },
+                            "last_used": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ],
+                              "description": "Unix time, to the hour; `null` if never used."
+                            }
+                          },
+                          "required": [
+                            "id",
+                            "name",
+                            "role",
+                            "hint",
+                            "created",
+                            "last_used"
+                          ]
+                        },
+                        "token": {
+                          "type": "string",
+                          "description": "Starts with `meye_`."
+                        }
+                      },
+                      "required": [
+                        "key",
+                        "token"
+                      ]
+                    },
+                    {
+                      "$ref": "#/components/schemas/Error"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        },
+        "description": "**Requires the admin, signed in rather than with an API key.**",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "maxLength": 64
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "admin",
+                      "normal"
+                    ],
+                    "description": "The user whose rights the key has."
+                  }
+                },
+                "required": [
+                  "name",
+                  "role"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/apikey/{key_id}/rem/": {
+      "post": {
+        "summary": "Revoke an API key",
+        "tags": [
+          "Session"
+        ],
+        "responses": {
+          "200": {
+            "description": "Done, or an `error`, such as for a key that doesn't exist.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        },
+        "description": "**Requires the admin, signed in rather than with an API key.**",
+        "parameters": [
+          {
+            "name": "key_id",
+            "in": "path",
+            "required": true,
+            "description": "The key id, as listed by `/apikey/list/`.",
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9a-f]+$"
+            }
+          }
+        ]
+      }
+    },
     "/log/{name}/": {
       "get": {
         "summary": "Download a log",
