@@ -207,7 +207,7 @@ class TestRestore(unittest.TestCase):
         finally:
             apikeys.reset()
 
-    def test_restore_replaces_an_unreadable_api_keys_file(self):
+    def test_restore_replaces_a_broken_api_keys_file(self):
         with open(os.path.join(self.conf_dir, 'api_keys.json'), 'w') as f:
             f.write('[{"id": "1234abcd", "name": "Home Assis')
 
