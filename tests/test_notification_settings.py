@@ -69,6 +69,8 @@ _UI = {
     'telegram_notifications_api': '123456:FAKE-token',
     'telegram_notifications_chat_id': '-1001234567',
     'telegram_notifications_picture_time_span': 10,
+    'telegram_notifications_text_first': False,
+    'telegram_notifications_movies': False,
     'web_hook_notifications_enabled': True,
     'web_hook_notifications_http_method': 'POSTj',
     'web_hook_notifications_url': _MOTION_URL,
@@ -101,6 +103,8 @@ _STORED = {
     'telegram_notifications_api': '123456:FAKE-token',
     'telegram_notifications_chat_id': '-1001234567',
     'telegram_notifications_picture_time_span': '10',
+    'telegram_notifications_text_first': 'False',
+    'telegram_notifications_movies': 'False',
 }
 _STORED_LINES = ('# @email_notifications', '# @telegram_notifications')
 
@@ -123,8 +127,8 @@ def _short(name):
 def _new_lines():
     # motion's lines for _UI: the senders read their settings, webhooks as on dev
     hook = _find_command('webhook')
-    start = [f'{_RELAY} start %t', _short('sendmail'), _short('sendtelegram')]
-    start += [f"{hook} 'POSTj' '{_MOTION_URL}'", _CUSTOM]
+    start = [f'{_RELAY} start %t', f"{hook} 'POSTj' '{_MOTION_URL}'"]
+    start += [_short('sendmail'), _short('sendtelegram'), _CUSTOM]
     storage = f"{hook} 'POSTj' '{_STORAGE_URL}'"
     return {
         'on_event_start': '; '.join(start),
@@ -224,6 +228,19 @@ class ConfigTest(_ConfigCase):
                     for value in _HIDDEN:
                         self.assertNotIn(value, line)
 
+    def test_the_senders_run_after_the_webhook_and_before_the_command(self):
+        # motion runs the line in order: the senders wait for the pictures of their
+        # time span, which held up the webhook (#2543), and a custom command that
+        # exits the shell or does not return would stop them
+        data = self._save(**_UI)
+        line = data['on_event_start']
+        hook = line.index(f"'{_MOTION_URL}'")
+        command = line.index(_CUSTOM)
+        for name in ('sendmail', 'sendtelegram'):
+            with self.subTest(name):
+                self.assertGreater(line.index(_short(name)), hook)
+                self.assertLess(line.index(_short(name)), command)
+
     def test_a_webhook_with_the_check_off_carries_the_flag_on_its_line(self):
         off = {'web_hook_end_notifications_verify': False}
         off['web_hook_storage_verify'] = False
@@ -262,6 +279,82 @@ class ConfigTest(_ConfigCase):
 
         with self.assertRaises(ValueError):
             config.motion_camera_ui_to_dict(dict(ui), self.camera)
+
+    def test_a_webhook_method_not_offered_by_the_ui_is_refused(self):
+        for kind in ('notifications', 'end_notifications', 'storage'):
+            for method in ('PUT', 'get', '', 'GET\n', "GET' 'http://evil.example"):
+                with self.subTest(kind=kind, method=method):
+                    ui = config.motion_camera_dict_to_ui(self.camera)
+                    ui.update(_UI, **{f'web_hook_{kind}_http_method': method})
+
+                    with self.assertRaises(ValueError):
+                        config.motion_camera_ui_to_dict(dict(ui), self.camera)
+
+    def test_every_webhook_method_offered_by_the_ui_is_accepted(self):
+        options = {
+            'notifications': ('on_event_start',),
+            'end_notifications': ('on_event_end',),
+            'storage': ('on_movie_end', 'on_picture_save'),
+        }
+        for kind, names in options.items():
+            for method in ('GET', 'POST', 'POSTf', 'POSTj'):
+                with self.subTest(kind=kind, method=method):
+                    ui = config.motion_camera_dict_to_ui(self.camera)
+                    ui.update(_UI, **{f'web_hook_{kind}_http_method': method})
+                    data = config.motion_camera_ui_to_dict(dict(ui), self.camera)
+
+                    for name in names:
+                        self.assertIn(f" '{method}' ", data[name])
+
+    def test_a_trailing_or_embedded_newline_is_refused(self):
+        # Python's $ also matches before a trailing newline, \Z does not
+        values = {
+            'name': 'Camera1',
+            'movie_file_name': '%Y-%m-%d/%H-%M-%S',
+            'root_directory': '/var/lib/motioneye/Camera1',
+            'web_hook_notifications_url': _MOTION_URL,
+            'web_hook_end_notifications_url': _END_URL,
+            'web_hook_storage_url': _STORAGE_URL,
+            'email_notifications_addresses': 'a@example',
+            'email_notifications_from': 'c@example',
+            'telegram_notifications_thread_id': '42',
+        }
+        for key, value in values.items():
+            # the Telegram topic ID is stripped before its check
+            trailing = () if key == 'telegram_notifications_thread_id' else ('\n', '\r')
+            for bad in [value + end for end in trailing] + [value + '\nx']:
+                with self.subTest(key=key, value=bad):
+                    ui = config.motion_camera_dict_to_ui(self.camera)
+                    ui.update(_UI, **{key: bad})
+
+                    with self.assertRaises(ValueError):
+                        config.motion_camera_ui_to_dict(dict(ui), self.camera)
+
+            with self.subTest(key=key, value=value):
+                ui = config.motion_camera_dict_to_ui(self.camera)
+                ui.update(_UI, **{key: value})
+                config.motion_camera_ui_to_dict(dict(ui), self.camera)
+
+    def test_percent_encoding_in_a_webhook_url_reaches_the_service(self):
+        # motion reads the digits after % as a width and drops them, %20 becomes %
+        # (#2818); %% gives motion a plain %, its own conversion specifiers stay
+        url = 'http://192.168.20.31/cm?cmnd=power1%20on%2C%20cam%t'
+        motion = 'http://192.168.20.31/cm?cmnd=power1%%20on%%2C%%20cam%t'
+        names = (
+            'web_hook_notifications_url',
+            'web_hook_end_notifications_url',
+            'web_hook_storage_url',
+        )
+        data = self._save(**dict(_UI, **{name: url for name in names}))
+
+        for option in ('on_event_start', 'on_event_end', 'on_movie_end'):
+            with self.subTest(option):
+                self.assertIn(f"'{motion}'", data[option])
+                self.assertNotIn(f"'{url}'", data[option])
+
+        self._write(1, data)
+        got = self._get()
+        self.assertEqual({name: url for name in names}, {n: got[n] for n in names})
 
     def test_settings_round_trip_through_the_camera_file(self):
         numbers = {  # must stay text
@@ -302,6 +395,37 @@ class ConfigTest(_ConfigCase):
                 lines = _new_lines()
                 self.assertEqual(lines, {option: data[option] for option in lines})
 
+    def test_the_encryption_is_stored_as_older_versions_read_it(self):
+        # STARTTLS stays True, which a 0.44 remote behind a newer hub reads as STARTTLS
+        ui = config.motion_camera_dict_to_ui(self.camera)
+        ui.update(_UI)
+        for value, expected in (
+            (False, 'False'),
+            (True, 'True'),
+            ('implicit', 'implicit'),
+        ):
+            with self.subTest(value=value):
+                ui['email_notifications_smtp_tls'] = value
+                data = config.motion_camera_ui_to_dict(dict(ui), self.camera)
+
+                self.assertEqual(expected, data['@email_notifications_smtp_tls'])
+
+    def test_the_encryption_survives_a_round_trip_through_the_camera_file(self):
+        self._write(1, self.camera)
+        for value, line in ((False, 'False'), (True, 'True'), ('implicit', 'implicit')):
+            with self.subTest(value=value):
+                ui = dict(self._get(), **_UI)
+                ui['email_notifications_smtp_tls'] = value
+                self._post(ui)
+                text = self._read(1)
+                self.assertIn(f'\n# @email_notifications_smtp_tls {line}\n', text)
+
+                got = self._get()
+                self.assertEqual(value, got['email_notifications_smtp_tls'])
+                self.assertIs(type(value), type(got['email_notifications_smtp_tls']))
+                self._post(got)
+                self.assertEqual(text, self._read(1))
+
     def test_the_mail_check_survives_a_round_trip_through_the_camera_file(self):
         off = dict(_UI, email_notifications_smtp_verify=False)
         self._write(1, self.camera)
@@ -313,6 +437,74 @@ class ConfigTest(_ConfigCase):
         self.assertIs(False, got['email_notifications_smtp_verify'])
         self._post(got)
         self.assertEqual(text, self._read(1))
+
+    def test_text_first_survives_a_round_trip_through_the_camera_file(self):
+        self._write(1, self.camera)
+        self._post({**self._get(), **_UI, 'telegram_notifications_text_first': True})
+        self.assertIn('\n# @telegram_notifications_text_first True\n', self._read(1))
+
+        got = self._get()
+        self.assertIs(True, got['telegram_notifications_text_first'])
+        self._post(got)
+        self.assertIs(True, self._get()['telegram_notifications_text_first'])
+
+    def test_telegram_topic_can_be_set_and_cleared(self):
+        key = 'telegram_notifications_thread_id'
+        self._write(1, self._save(**_UI))  # a camera saved before topic support
+        self.assertEqual('', self._get()[key])
+        self.assertIsNone(
+            config.get_notification_settings(1, config.SENDTELEGRAM_KEYS)['thread_id']
+        )
+
+        self._post({**self._get(), key: '12345'})
+        self.assertIn(f'\n# @{key} 12345\n', self._read(1))
+        self.assertEqual('12345', self._get()[key])
+        self.assertEqual(
+            '12345',
+            config.get_notification_settings(1, config.SENDTELEGRAM_KEYS)['thread_id'],
+        )
+
+        self._post({**self._get(), key: ''})
+        self.assertNotIn(key, self._read(1))
+        self.assertEqual('', self._get()[key])
+
+    def test_invalid_telegram_topic_is_rejected(self):
+        for value in ('0', '-1', '1.5', '12\n34', 'abc'):
+            with (
+                self.subTest(value=value),
+                self.assertRaisesRegex(ValueError, 'telegram_notifications_thread_id'),
+            ):
+                self._save(**_UI, telegram_notifications_thread_id=value)
+
+    def test_general_topic_id_must_be_explicitly_cleared(self):
+        key = 'telegram_notifications_thread_id'
+        with self.assertRaisesRegex(ValueError, 'blank.*General'):
+            self._save(**_UI, **{key: ' 1 '})
+
+        # An older client saving unrelated settings cannot choose a new destination.
+        stored = self._save(**_UI)
+        stored['@' + key] = '1'
+        ui = config.motion_camera_dict_to_ui(stored)
+        del ui[key]
+        saved = config.motion_camera_ui_to_dict(ui, stored)
+        self.assertEqual('1', saved['@' + key])
+
+    def test_sending_movies_survives_a_round_trip_through_the_camera_file(self):
+        self._write(1, self.camera)
+        self._post({**self._get(), **_UI, 'telegram_notifications_movies': True})
+        self.assertIn('\n# @telegram_notifications_movies True\n', self._read(1))
+
+        got = self._get()
+        self.assertIs(True, got['telegram_notifications_movies'])
+        self._post(got)
+        self.assertIs(True, self._get()['telegram_notifications_movies'])
+
+    def test_a_file_without_the_movies_key_sends_none(self):
+        data = self._save(**_UI)
+        del data['@telegram_notifications_movies']  # as older releases saved it
+        self._write(1, data)
+
+        self.assertIs(False, self._get()['telegram_notifications_movies'])
 
     def test_a_file_without_the_mail_verify_key_shows_the_check_on(self):
         data = self._save(**_UI)
@@ -416,7 +608,7 @@ class ConfigTest(_ConfigCase):
         self._post(dict(self._get(), **_UI))
         lines = self._read(1).splitlines()
         stored = [line for line in lines if line.startswith(_STORED_LINES)]
-        self.assertEqual(12, len(stored))
+        self.assertEqual(len(_STORED), len(stored))
 
         off = {'email_notifications_enabled': False}
         off['telegram_notifications_enabled'] = False
@@ -562,6 +754,21 @@ class SenderTest(_ConfigCase):
                 self.assertEqual(self._stored_mail(), sent)  # the rest is unchanged
                 self.assertIs(False, self.send_mail.call_args.kwargs['verify'])
 
+    def test_the_stored_encryption_reaches_send_mail(self):
+        # saved in the UI, or edited by hand
+        for word, expected in (
+            ('False', False),
+            ('True', True),
+            ('true', True),
+            ('implicit', 'implicit'),
+        ):
+            with self.subTest(word=word):
+                self._write_stored(dict(_STORED, email_notifications_smtp_tls=word))
+                sent = self._mail('-c', _CONF, '1', _EVENT)
+
+                self.assertEqual(expected, sent[4])
+                self.assertEqual(self._stored_mail()[5:], sent[5:])
+
     def test_a_file_from_an_older_release_still_sends(self):
         stored = dict(_STORED)
         del stored['email_notifications_smtp_verify']  # what older releases wrote
@@ -581,6 +788,19 @@ class SenderTest(_ConfigCase):
         self.assertEqual(('123456:FAKE-token', '-1001234567'), sent)
         _, camera_id, moment, timespan, _ = self.make_telegram.call_args.args
         self.assertEqual((1, datetime(2026, 1, 1), 10), (camera_id, moment, timespan))
+
+    def test_the_stored_topic_reaches_the_text_and_followup_pictures(self):
+        self._write_stored(dict(_STORED, telegram_notifications_thread_id='73'))
+        self.send_telegram.return_value = 7
+        sendtelegram.main(
+            meyectl.make_arg_parser('sendtelegram'), ['-c', _CONF, '1', _EVENT]
+        )
+        on_message = self.make_telegram.call_args.args[-1]
+        on_message('message', None)
+        on_message('message', ['picture.jpg'])
+        text, pictures = self.send_telegram.call_args_list
+        self.assertEqual('73', text.kwargs['thread_id'])
+        self.assertEqual({'reply_to': 7, 'thread_id': '73'}, pictures.kwargs)
 
     def test_missing_settings_send_nothing(self):
         for camera_id in (None, 2):  # unknown motion camera, no settings

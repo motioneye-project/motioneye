@@ -32,7 +32,7 @@ from tornado.web import Application
 from motioneye import config, migration, settings, template
 from motioneye.controls import smbctl, v4l2ctl
 from motioneye.handlers.action import ActionHandler
-from motioneye.handlers.base import ManifestHandler, NotFoundHandler
+from motioneye.handlers.base import ManifestHandler, NotFoundHandler, StaticHandler
 from motioneye.handlers.config import ConfigHandler
 from motioneye.handlers.log import LogHandler
 from motioneye.handlers.login import LoginHandler
@@ -40,6 +40,7 @@ from motioneye.handlers.logout import LogoutHandler
 from motioneye.handlers.main import MainHandler
 from motioneye.handlers.movie import MovieHandler
 from motioneye.handlers.movie_playback import MovieDownloadHandler, MoviePlaybackHandler
+from motioneye.handlers.openapi import OpenApiHandler
 from motioneye.handlers.picture import PictureHandler
 from motioneye.handlers.power import PowerHandler
 from motioneye.handlers.relay_event import RelayEventHandler
@@ -146,9 +147,8 @@ class Daemon:
                     sys.stdout.write('server stopped\n')
                     break
 
-                else:
-                    sys.stderr.write(f'failed to terminate server: {e}\n')
-                    sys.exit(-11)
+                sys.stderr.write(f'failed to terminate server: {e}\n')
+                sys.exit(-11)
 
         else:
             sys.stderr.write('server failed to stop, killing it\n')
@@ -185,6 +185,7 @@ def _log_request(handler):
 handler_mapping: Sequence[tuple] = [
     (r'^/$', MainHandler),
     (r'^/manifest.json$', ManifestHandler),
+    (r'^/openapi.json$', OpenApiHandler),
     (r'^/config/main/(?P<op>set|get)/?$', ConfigHandler),
     (
         r'^/config/(?P<camera_id>\d+)/(?P<op>get|set|rem|test|authorize|credentials)/?$',
@@ -272,8 +273,11 @@ def test_requirements():
         )
         sys.exit(-1)
 
-    if os.geteuid() != 0 and settings.SMB_SHARES:
-        logging.fatal(_('smb-akcioj postulas radikajn privilegiojn'))
+    if os.geteuid() != 0 and settings.SMB_SHARES and not smbctl.helper_works():
+        logging.fatal(
+            f'SMB shares need root privileges, or "{smbctl.SMB_HELPER}" allowed '
+            'through sudo, which motioneye_init sets up'
+        )
         sys.exit(-1)
 
     try:
@@ -295,13 +299,6 @@ def test_requirements():
 
     except ImportError:
         logging.fatal(_('bonvolu instali pillow aŭ PIL'))
-        sys.exit(-1)
-
-    try:
-        import pycurl  # noqa: F401
-
-    except ImportError:
-        logging.fatal(_('bonvolu instali pycurl'))
         sys.exit(-1)
 
     from motioneye import motionctl
@@ -344,6 +341,13 @@ def make_media_folders():
     camera_ids = config.get_camera_ids()
     for camera_id in camera_ids:
         camera_config = config.get_camera(camera_id)
+        if (
+            settings.SMB_SHARES
+            and camera_config.get('@storage_device') == 'network-share'
+        ):
+            # the share is not mounted yet, and its mount point is root's
+            continue
+
         if 'target_dir' in camera_config and not os.path.exists(
             camera_config['target_dir']
         ):
@@ -414,6 +418,7 @@ def make_app(debug: bool = False) -> Application:
         log_function=_log_request,
         static_path=settings.STATIC_PATH,
         static_url_prefix='/static/',
+        static_handler_class=StaticHandler,
         cookie_secret=token_bytes(32),
     )
 
@@ -474,7 +479,7 @@ def run():
     # motion relays its events to 127.0.0.1 (see relayevent.sh), and the relay
     # event API only accepts local requests, so listen there as well when the
     # configured address does not include it
-    if settings.LISTEN not in ('', '0.0.0.0', '127.0.0.1', 'localhost'):  # nosec: B104
+    if settings.LISTEN not in ('', '0.0.0.0', '127.0.0.1', 'localhost'):  # noqa: S104
         application.listen(settings.PORT, '127.0.0.1')
     logging.info(_('servilo komenciĝis'))
 
