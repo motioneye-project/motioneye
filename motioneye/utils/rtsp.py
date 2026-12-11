@@ -101,10 +101,15 @@ def test_rtsp_url(data: dict) -> Future[GetCamerasResponse]:
         try:
             io_loop.remove_timeout(timeout[0])
             s = f.result()
-        except Exception:
+        except Exception as e:
             logging.exception('[ON_CONNECT] Stream connection error occurred')
             if _timeout:
                 return handle_error('timeout connecting to rtsp netcam')
+            # a refused certificate says why, as for an https:// camera, so that
+            # the user knows the certificate check is what stops the camera
+            reason = getattr(e, 'real_error', None) or getattr(stream, 'error', None)
+            if isinstance(reason, ssl.SSLError):
+                return handle_error(pretty_error_message(reason))
             return handle_error('failed to connect to rtsp netcam')
         else:
             logging.debug('connected to rtsp netcam')

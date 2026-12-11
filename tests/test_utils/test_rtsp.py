@@ -153,15 +153,20 @@ class UtilsRtspsTest(AsyncTestCase):
 
     @gen_test
     async def test_a_tls_camera_is_found_over_tcp(self):
-        camera = self._tls_camera()
-        # the dialog sends the switch as a query argument, so as a string
-        resp = await self.check(camera, 'rtsps', verify='false')
+        # the dialog posts JSON, so the switch arrives as false; an API call with a
+        # query string sends it as the string 'false'
+        for verify in (False, 'false'):
+            with self.subTest(verify=verify):
+                camera = self._tls_camera()
+                resp = await self.check(camera, 'rtsps', verify=verify)
 
-        self.assertIsNone(resp.error)
-        # FFmpeg plays RTSPS over TCP only, so there is no UDP camera to choose
-        self.assertEqual(['tcp'], [c['id'] for c in resp.cameras])
-        self.assertTrue(resp.cameras[0]['name'].endswith('RTSPS Camera'))
-        self.assertTrue(camera.requests[0].startswith(b'OPTIONS rtsps://127.0.0.1:'))
+                self.assertIsNone(resp.error)
+                # FFmpeg plays RTSPS over TCP only, so there is no UDP camera
+                self.assertEqual(['tcp'], [c['id'] for c in resp.cameras])
+                self.assertTrue(resp.cameras[0]['name'].endswith('RTSPS Camera'))
+                self.assertTrue(
+                    camera.requests[0].startswith(b'OPTIONS rtsps://127.0.0.1:')
+                )
 
     @gen_test
     async def test_a_self_signed_certificate_is_refused_unless_unchecked(self):
@@ -173,6 +178,9 @@ class UtilsRtspsTest(AsyncTestCase):
 
                 self.assertIsNone(resp.cameras)
                 self.assertIn('CERTIFICATE_VERIFY_FAILED', '\n'.join(logs.output))
+                # the dialog shows why, not only "failed to connect"
+                self.assertIn('CERTIFICATE_VERIFY_FAILED', resp.error)
+                self.assertIn('self-signed certificate', resp.error)
                 self.assertEqual([], camera.requests)
 
     @gen_test
