@@ -3,7 +3,7 @@
   "info": {
     "title": "motionEye",
     "version": "set when served",
-    "description": "The HTTP API of motionEye, the one its own web UI uses.\n\n## Signing in\n\nThere are two users: the admin, who can change everything, and the normal (surveillance) user, who can watch and download.\n\nSign in with `POST /login/` and send back the `user` cookie it sets, as the web UI does. Sessions end when motionEye restarts. Requests without one are refused with `403` and `{\"error\": \"unauthorized\"}`.\n\n## Conventions\n\nPaths end with a slash. Changes are `POST`, with a JSON body. Many operations answer `200` with an `error` field when they fail, rather than with an error status. Live video comes from motion's own streaming port, not from this API.",
+    "description": "The HTTP API of motionEye, the one its own web UI uses.\n\n## Signing in\n\nThere are two users: the admin, who can change everything, and the normal (surveillance) user, who can watch and download.\n\nSign in with `POST /login/` and send back the `user` cookie it sets, as the web UI does. Sessions end when motionEye restarts. Requests without one are refused with `403` and `{\"error\": \"unauthorized\"}`.\n\n### API keys\n\nScripts and integrations can use an API key instead of a session. The admin creates keys under General Settings, API Keys, or with `POST /apikey/add/`, each for the admin or the normal user. Send the key as `Authorization: Bearer <token>`, or, for clients that can send nothing else, as the password of HTTP basic auth, with any user name.\n\nA key can do what its user can, except:\n\n- It can't list, add or revoke keys, or back up or restore the configuration (the `/apikey/` routes, `/config/backup/` and `/config/restore/`).\n- It can't change user names or passwords with `POST /config/main/set/`.\n- `/config/main/get/` leaves out `_client_secret`.\n\n## Conventions\n\nPaths end with a slash. Changes are `POST`, with a JSON body. Many operations answer `200` with an `error` field when they fail, rather than with an error status. Live video comes from motion's own streaming port, not from this API.",
     "license": {
       "name": "GPL-3.0-or-later",
       "identifier": "GPL-3.0-or-later"
@@ -18,6 +18,12 @@
   "security": [
     {
       "session": []
+    },
+    {
+      "bearerKey": []
+    },
+    {
+      "basicKey": []
     }
   ],
   "tags": [
@@ -402,7 +408,7 @@
             "$ref": "#/components/responses/Unauthorized"
           }
         },
-        "description": "**Requires the admin.**"
+        "description": "With an API key, `_client_secret` is left out.\n\n**Requires the admin.**"
       }
     },
     "/config/main/set/": {
@@ -419,7 +425,7 @@
             "$ref": "#/components/responses/Unauthorized"
           }
         },
-        "description": "Send the whole object that `/config/main/get/` returns, changed where needed; leave a password empty to keep it. Changing a password ends that user's sessions.\n\n**Requires the admin.**",
+        "description": "Send the whole object that `/config/main/get/` returns, changed where needed; leave a password empty to keep it. Changing a password ends that user's sessions. With an API key, changing a user name or password is refused with `403`.\n\n**Requires the admin.**",
         "requestBody": {
           "required": true,
           "content": {
@@ -622,7 +628,12 @@
             "$ref": "#/components/responses/Unauthorized"
           }
         },
-        "description": "**Requires the admin.**"
+        "description": "**Requires the admin, signed in rather than with an API key.**",
+        "security": [
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/config/restore/": {
@@ -665,7 +676,7 @@
             }
           }
         },
-        "description": "The restored configuration takes effect at once. Where motionEye may reboot the system (its `enable_reboot` option), it reboots instead, and `reboot` is true.\n\n**Requires the admin.**",
+        "description": "The restored configuration takes effect at once. Where motionEye may reboot the system (its `enable_reboot` option), it reboots instead, and `reboot` is true.\n\n**Requires the admin, signed in rather than with an API key.**",
         "requestBody": {
           "required": true,
           "content": {
@@ -682,7 +693,12 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/config/{camera_id}/get/": {
@@ -2227,7 +2243,8 @@
       "get": {
         "summary": "List the API keys",
         "tags": [
-          "Session"
+          "Session",
+          "Settings"
         ],
         "responses": {
           "200": {
@@ -2300,14 +2317,20 @@
             "$ref": "#/components/responses/Unauthorized"
           }
         },
-        "description": "**Requires the admin, signed in rather than with an API key.**"
+        "description": "**Requires the admin, signed in rather than with an API key.**",
+        "security": [
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/apikey/add/": {
       "post": {
         "summary": "Add an API key",
         "tags": [
-          "Session"
+          "Session",
+          "Settings"
         ],
         "responses": {
           "200": {
@@ -2410,14 +2433,20 @@
               }
             }
           }
-        }
+        },
+        "security": [
+          {
+            "session": []
+          }
+        ]
       }
     },
     "/apikey/{key_id}/rem/": {
       "post": {
         "summary": "Revoke an API key",
         "tags": [
-          "Session"
+          "Session",
+          "Settings"
         ],
         "responses": {
           "200": {
@@ -2445,6 +2474,11 @@
               "type": "string",
               "pattern": "^[0-9a-f]+$"
             }
+          }
+        ],
+        "security": [
+          {
+            "session": []
           }
         ]
       }
@@ -2538,6 +2572,16 @@
         "in": "cookie",
         "name": "user",
         "description": "The session cookie set by `POST /login/`."
+      },
+      "bearerKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "An API key, which starts with `meye_`."
+      },
+      "basicKey": {
+        "type": "http",
+        "scheme": "basic",
+        "description": "An API key as the password, with any user name, for clients that can send nothing else."
       }
     },
     "responses": {
