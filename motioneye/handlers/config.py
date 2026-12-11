@@ -542,7 +542,7 @@ class ConfigHandler(BaseHandler):
                 self._handle_list_cameras_response(resp)
                 return
 
-            if scheme == 'rtsp':
+            if scheme in ['rtsp', 'rtsps']:
                 resp = await test_rtsp_url(self.get_all_arguments())
                 self._handle_list_cameras_response(resp)
                 return
