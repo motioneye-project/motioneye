@@ -39,7 +39,15 @@ from argon2 import PasswordHasher
 from tornado.ioloop import IOLoop
 
 import motioneye
-from motioneye import meyectl, motionctl, settings, tasks, uploadservices, utils
+from motioneye import (
+    apikeys,
+    meyectl,
+    motionctl,
+    settings,
+    tasks,
+    uploadservices,
+    utils,
+)
 from motioneye.controls import diskctl, smbctl, v4l2ctl
 from motioneye.controls.powerctl import PowerControl
 
@@ -2459,9 +2467,18 @@ def backup() -> bytes | None:
 
     files = [
         f
-        for p in ('motion.conf', 'camera-*.conf', 'mask_*.pgm')
+        for p in ('motion.conf', 'camera-*.conf', 'mask_*.pgm', 'api_keys.json')
         for f in glob(os.path.join(settings.CONF_PATH, p))
     ]
+
+    # A keys file that can't be read, for example after motionEye ran as root
+    # once, would fail the whole backup.
+    keys_path = os.path.join(settings.CONF_PATH, 'api_keys.json')
+    if keys_path in files and not os.access(keys_path, os.R_OK):
+        logging.warning(
+            f'leaving the API keys out of the backup: cannot read "{keys_path}"'
+        )
+        files.remove(keys_path)
 
     try:
         buf = BytesIO()
@@ -2481,6 +2498,30 @@ def restore(content: bytes) -> dict | None:
     logging.info('restoring config from backup file')
 
     patterns = ['motion.conf', 'camera-*.conf', 'mask_*.pgm']
+
+    # The keys in use are kept, so that keys revoked since the backup stay
+    # revoked. The backup's keys are restored only when there are none to lose:
+    # the file is missing, or it can be read but holds no list of keys. A file
+    # motionEye can't read or write, for example one left by running it as root,
+    # is kept too: it could not be replaced, and the restore would fail halfway.
+    keys_path = os.path.join(settings.CONF_PATH, 'api_keys.json')
+    if not os.path.exists(keys_path):
+        patterns.append('api_keys.json')
+
+    elif not os.access(keys_path, os.R_OK | os.W_OK):
+        logging.warning(
+            f'keeping the API keys file "{keys_path}": it cannot be read or replaced'
+        )
+
+    elif apikeys.file_readable():
+        logging.info('keeping the API keys in use rather than those of the backup')
+
+    else:
+        logging.warning(
+            f'the API keys file "{keys_path}" is broken, '
+            'restoring the keys from the backup if it has any'
+        )
+        patterns.append('api_keys.json')
 
     try:
         with tarfile.open(fileobj=BytesIO(content)) as tf:
@@ -2504,6 +2545,10 @@ def restore(content: bytes) -> dict | None:
             tf.extractall(settings.CONF_PATH, members=members)  # noqa: S202
 
         logging.debug('configuration restored successfully')
+
+        # Also before a reboot: until then, a key in use would otherwise save
+        # the cached keys over the restored ones.
+        apikeys.reset()
 
         if settings.ENABLE_REBOOT:
             IOLoop.current().call_later(2, PowerControl.reboot)
