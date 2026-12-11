@@ -2501,11 +2501,26 @@ def restore(content: bytes) -> dict | None:
 
     # The keys in use are kept, so that keys revoked since the backup stay
     # revoked. The backup's keys are restored only when there are none to lose:
-    # the file is missing or cannot be read.
-    if apikeys.file_readable():
+    # the file is missing, or it can be read but holds no list of keys. A file
+    # motionEye can't read or write, for example one left by running it as root,
+    # is kept too: it could not be replaced, and the restore would fail halfway.
+    keys_path = os.path.join(settings.CONF_PATH, 'api_keys.json')
+    if not os.path.exists(keys_path):
+        patterns.append('api_keys.json')
+
+    elif not os.access(keys_path, os.R_OK | os.W_OK):
+        logging.warning(
+            f'keeping the API keys file "{keys_path}": it cannot be read or replaced'
+        )
+
+    elif apikeys.file_readable():
         logging.info('keeping the API keys in use rather than those of the backup')
 
     else:
+        logging.warning(
+            f'the API keys file "{keys_path}" is broken, '
+            'restoring the keys from the backup if it has any'
+        )
         patterns.append('api_keys.json')
 
     try:
