@@ -102,6 +102,9 @@ class WebhookTest(unittest.TestCase):
             ('PUTt', 'OPEN', 'PUT', b'OPEN'),
             ('POSTt', 'ON', 'POST', b'ON'),
             ('PUTt', 'Motion%20at%20door', 'PUT', b'Motion at door'),
+            # the space as motionEye saves it in the URL, as for the json variant
+            ('PUTt', 'Motion+at+door', 'PUT', b'Motion at door'),
+            ('POSTt', '1%2B1', 'POST', b'1+1'),
             ('PUTt', '', 'PUT', b''),
         ):
             with self.subTest(method=method, query=query):
