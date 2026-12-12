@@ -74,6 +74,55 @@ class WebhookTest(unittest.TestCase):
         error = f'ERROR:root:failed to call webhook: <urlopen error {reason}>'
         self.assertEqual([error], logs.output)
 
+    def test_put_sends_what_post_does(self):
+        # e.g. openHAB's REST API takes a state change as PUT (#852)
+        for method, url, data, content_type in (
+            ('PUT', _URL, b'', 'text/plain'),
+            (
+                'PUTf',
+                'https://hooks.example/notify',
+                b'a=1',
+                'application/x-www-form-urlencoded',
+            ),
+            ('PUTj', 'https://hooks.example/notify', b'{"a": "1"}', 'application/json'),
+        ):
+            with self.subTest(method):
+                self.urlopen.reset_mock()
+                request = self._call(method, _URL).args[0]
+
+                self.assertEqual('PUT', request.get_method())
+                self.assertEqual(url, request.full_url)
+                self.assertEqual(data, request.data)
+                self.assertEqual(content_type, request.get_header('Content-type'))
+
+    def test_text_sends_the_query_as_the_body(self):
+        # e.g. openHAB's REST API takes an item's new state as plain text (#852)
+        url = 'http://openhab.example:8080/rest/items/Motion/state'
+        for method, query, sent, body in (
+            ('PUTt', 'OPEN', 'PUT', b'OPEN'),
+            ('POSTt', 'ON', 'POST', b'ON'),
+            ('PUTt', 'Motion%20at%20door', 'PUT', b'Motion at door'),
+            # the space as motionEye saves it in the URL, as for the json variant
+            ('PUTt', 'Motion+at+door', 'PUT', b'Motion at door'),
+            ('POSTt', '1%2B1', 'POST', b'1+1'),
+            ('PUTt', '', 'PUT', b''),
+        ):
+            with self.subTest(method=method, query=query):
+                self.urlopen.reset_mock()
+                request = self._call(method, f'{url}?{query}').args[0]
+
+                self.assertEqual(sent, request.get_method())
+                self.assertEqual(url, request.full_url)
+                self.assertEqual(body, request.data)
+                self.assertEqual(
+                    'text/plain; charset=utf-8', request.get_header('Content-type')
+                )
+
+    def test_post_is_still_post(self):
+        request = self._call('POSTf', _URL).args[0]
+
+        self.assertEqual('POST', request.get_method())
+
 
 if __name__ == '__main__':
     unittest.main()

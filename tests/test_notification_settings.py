@@ -282,7 +282,14 @@ class ConfigTest(_ConfigCase):
 
     def test_a_webhook_method_not_offered_by_the_ui_is_refused(self):
         for kind in ('notifications', 'end_notifications', 'storage'):
-            for method in ('PUT', 'get', '', 'GET\n', "GET' 'http://evil.example"):
+            for method in (
+                'DELETE',
+                'put',
+                'POSTx',
+                '',
+                'GET\n',
+                "GET' 'http://evil.example",
+            ):
                 with self.subTest(kind=kind, method=method):
                     ui = config.motion_camera_dict_to_ui(self.camera)
                     ui.update(_UI, **{f'web_hook_{kind}_http_method': method})
@@ -297,7 +304,17 @@ class ConfigTest(_ConfigCase):
             'storage': ('on_movie_end', 'on_picture_save'),
         }
         for kind, names in options.items():
-            for method in ('GET', 'POST', 'POSTf', 'POSTj'):
+            for method in (
+                'GET',
+                'POST',
+                'POSTf',
+                'POSTj',
+                'POSTt',
+                'PUT',
+                'PUTf',
+                'PUTj',
+                'PUTt',
+            ):
                 with self.subTest(kind=kind, method=method):
                     ui = config.motion_camera_dict_to_ui(self.camera)
                     ui.update(_UI, **{f'web_hook_{kind}_http_method': method})
