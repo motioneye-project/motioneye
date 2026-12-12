@@ -14,96 +14,96 @@
 # LibreTranslate <noreply-mt-libretranslate@weblate.org>, 2026.
 # Gabriel <bloxgabriel18@gmail.com>, 2026.
 # User2068 <user603849745775@proton.me>, 2026.
+# alexz-kh <alexz-kh@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-02-17 02:12+0000\n"
-"PO-Revision-Date: 2026-10-31 10:37+0000\n"
-"Last-Translator: LibreTranslate <noreply-mt-libretranslate@weblate.org>\n"
+"PO-Revision-Date: 2026-11-30 16:18+0000\n"
+"Last-Translator: alexz-kh <alexz-kh@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/motioneye-project/motioneye-python-texts/uk/>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2026.12.dev0\n"
 "Generated-By: Babel 2.6.0\n"
 
 #: motioneye/cleanup.py:47
 msgid "purigado komenciĝis"
 msgstr "очищення запущено"
 
-#: motioneye/config.py:1055
+#: motioneye/config.py:1060
 msgid "Device names are only allowed to contain alphanumerical characters, hyphen -, underscore _, plus +, and space"
 msgstr "Назви пристроїв можуть містити лише буквено-цифрові символи, дефіс -, символ підкреслення _, символ + та пробіл"
 
-#: motioneye/config.py:1059
+#: motioneye/config.py:1064
 msgid "File names are only allowed to contain alphanumerical characters, parenthesis (), forward slash /, dot ., underscore _, hyphen -, space, and a subset of motion conversion specifiers: %C %Y %m %d %H %M %S %I %p %l %q %v %$"
 msgstr "Імена файлів можуть містити лише буквено-цифрові символи, круглі дужки (), скісну риску /, крапку ., символ підкреслення _, дефіс -, пробіл та підмножину специфікаторів перетворення руху: %C %Y %m %d %H %M %S %I %p %l %q %v %$"
 
-#: motioneye/config.py:1064
+#: motioneye/config.py:1069
 msgid "Directory names are only allowed to contain alphanumerical characters, space, parenthesis (), forward slash /, dot ., underscore _, and hyphen -"
 msgstr "Назви каталогів можуть містити лише буквено-цифрові символи, пробіл, дужки (), скісну риску /, крапку ., символ підкреслення _ та дефіс -"
 
-#: motioneye/config.py:1069
+#: motioneye/config.py:1074
 msgid "Email addresses are only allowed to contain alphanumerical characters, underscore _, plus +, dot ., at @, caret ^, tilde ~, angle brackets <>, hyphen -, and may be separated by comma, and space"
 msgstr "Адреси електронної пошти можуть містити лише буквено-цифрові символи, символ підкреслення _, символ плюса (+), крапку ., символ @, символ каретки ^, тильду ~, кутові дужки <>, дефіс -, а також можуть бути розділені комою та пробілом"
 
-#: motioneye/config.py:1074
+#: motioneye/config.py:1079
 msgid "URLs are not allowed to contain caret ^, semicolon ;, or apostrophe '"
 msgstr "URL-адреси не можуть містити символ каретки ^, крапку з комою ; або апостроф '"
 
-#: motioneye/server.py:236
+#: motioneye/server.py:234
 msgid "interrompa signalo ricevita, fermanta …"
-msgstr "Сигнал преривання отримано, зачиняюсь …"
+msgstr "Сигнал переривання отримано, зачиняюсь …"
 
-#: motioneye/server.py:278
+#: motioneye/server.py:276
 msgid "smb-akcioj postulas radikajn privilegiojn"
 msgstr "SMB-shares вимагає root доступу"
 
-#: motioneye/server.py:285
+#: motioneye/server.py:283
 msgid "bonvolu instali tornado version 3.1 aŭ pli"
-msgstr "Будь-ласка, встановіть компонент tornado>=3.1 версії"
+msgstr "Будь ласка, встановіть компонент tornado>=3.1 версії"
 
-#: motioneye/server.py:292
+#: motioneye/server.py:290
 msgid "bonvolu instali jinja2"
-msgstr "Будь-ласка, встановіть компонент jinja2"
+msgstr "Будь ласка, встановіть компонент jinja2"
 
-#: motioneye/server.py:299
+#: motioneye/server.py:297
 msgid "bonvolu instali pillow aŭ PIL"
 msgstr "будь ласка, встановіть подушку або PIL"
 
-#: motioneye/server.py:306
+#: motioneye/server.py:304
 msgid "bonvolu instali pycurl"
 msgstr "Будь ласка, встановіть компонент pycurl"
 
-#: motioneye/server.py:428
+#: motioneye/server.py:426
 msgid "saluton! ĉi tio estas motionEye-servilo "
 msgstr "Вітаю, це сервер motionEye! "
 
-#: motioneye/server.py:443
-#, fuzzy
+#: motioneye/server.py:441
 msgid "The admin and/or surveillance user has no password assigned. Please login to the web interface to set both passwords."
-msgstr "Адміністратор і / або Windows немає користувача. Будь ласка, ввійдіть до веб-інтерфейсу, щоб встановити обидва паролі."
+msgstr "Для користувача з правами адміністратора та/або користувача для спостереження не встановлено пароль. Будь ласка, увійдіть у веб-інтерфейс, щоб задати обидва паролі."
 
-#: motioneye/server.py:464
+#: motioneye/server.py:462
 msgid "mjpg klienta rubo-kolektanto komenciĝis"
 msgstr "mjpg збиральник сміття запущено"
 
-#: motioneye/server.py:481
+#: motioneye/server.py:479
 msgid "servilo komenciĝis"
 msgstr "сервер запущено"
 
-#: motioneye/server.py:489
+#: motioneye/server.py:487
 msgid "servilo haltis"
 msgstr "сервер зупинено"
 
-#: motioneye/server.py:497
+#: motioneye/server.py:495
 msgid "motion haltis"
 msgstr "motion зупинено"
 
-#: motioneye/server.py:503
+#: motioneye/server.py:501
 msgid "adiaŭ!"
 msgstr "до побачення!"
 
@@ -115,7 +115,7 @@ msgstr "завдання запущено"
 msgid "taskoj haltis"
 msgstr "завдання зупинено"
 
-#: motioneye/wsswitch.py:36
+#: motioneye/wsswitch.py:46
 msgid "wsswitch komenciĝis"
 msgstr "wsswitch запущено"
 
@@ -184,14 +184,12 @@ msgid "reduktas la efektivan rezolucion de ĉiuj fotiloj por ŝpari retan larĝa
 msgstr "зменшує фактичну роздільну здатність усіх камер, щоб зберегти онлайн -широкий гурт та трафік (не працюючи в простих камерах MJPEG)"
 
 #: motioneye/templates/main.html:88
-#, fuzzy
 msgid "Enable Reordering"
-msgstr "Замовлення"
+msgstr "Увімкнути зміну порядку"
 
 #: motioneye/templates/main.html:90
-#, fuzzy
 msgid "when enabled, you will be able to move cameras around in the live view to your preferred order"
-msgstr "якщо увімкнено, ви зможете перемістити на свій помірний порядок"
+msgstr "Якщо цю функцію ввімкнено, ви зможете змінювати розташування камер у режимі перегляду в реальному часі та встановлювати їх у бажаному для вас порядку"
 
 #: motioneye/templates/main.html:96
 msgid "ĝeneralaj parametroj, komunaj al ĉiuj fotiloj"
@@ -239,19 +237,16 @@ msgid "la pasvorto de la uzanto de monitorado"
 msgstr "Пароль користувача моніторингу"
 
 #: motioneye/templates/main.html:131
-#, fuzzy
 msgid "Client Secret"
-msgstr "Секрет"
+msgstr "Клієнтський Секрет"
 
 #: motioneye/templates/main.html:135
-#, fuzzy
 msgid "Show/hide"
-msgstr "Показати / приховати"
+msgstr "Показати/приховати"
 
 #: motioneye/templates/main.html:138
-#, fuzzy
 msgid "Auto-generated secret for this motionEye server. Copy this value into the Remote Secret field when adding this server as a remote camera on another motionEye server."
-msgstr "Автогенерований секрет для цього руху Eye. Скопіюйте це значення в поле дистанційного секрету при сприянні цьому вперед як віддалена камера на іншому русі."
+msgstr "Авто-генерований секрет для цього motionEye серверу. Скопіюйте це значення в поле «Віддалений секрет» (Remote Secret) під час додавання цього сервера як віддаленої камери на іншому сервері motionEye."
 
 #: motioneye/templates/main.html:144
 msgid "motionEye Versio"
@@ -347,31 +342,26 @@ msgid "Kamerao Tipo"
 msgstr "Тип камери"
 
 #: motioneye/templates/main.html:208
-#, fuzzy
 msgid "Connection"
 msgstr "Підключення"
 
 #: motioneye/templates/main.html:209
-#, fuzzy
 msgid "Edit Credentials"
-msgstr "Редагування значень"
+msgstr "Редагувати облікові дані"
 
 #: motioneye/templates/main.html:210
-#, fuzzy
 msgid "edit the camera URL and credentials"
-msgstr "змінено URL-адресу камери та облікові дані"
+msgstr "редагувати URL-адресу камери та облікові дані"
 
 #: motioneye/templates/main.html:213 motioneye/templates/main.html:434
 #: motioneye/templates/main.html:533 motioneye/templates/main.html:1046
 #: motioneye/templates/main.html:1113 motioneye/templates/main.html:1163
-#, fuzzy
 msgid "Verify certificate"
-msgstr "Сертифікати"
+msgstr "Перевірити сертифікат"
 
 #: motioneye/templates/main.html:215
-#, fuzzy
 msgid "check the remote motionEye's TLS certificate against the trusted authorities of this system; turn this off only for a remote with a self-signed certificate that you trust; the connection is then still encrypted, but the remote is not authenticated"
-msgstr "перевірити дистанційне керування Сертифікатом Eye's TLS на законодавчі органи цієї системи; вимкнути це тільки віддалено з самопризначеним сертифікатом, який ви довіряєте; специфікація потім ще зашифрована, але віддалений не автентифікований"
+msgstr "Перевіряти TLS-сертифікат віддаленого екземпляра motionEye за допомогою довірених центрів сертифікації цієї системи; вимикайте цю перевірку лише у випадку, якщо віддалений вузол використовує само-підписаний сертифікат, якому ви довіряєте. У такому разі з’єднання залишатиметься зашифрованим, проте автентичність віддаленого вузла не перевірятиметься"
 
 #: motioneye/templates/main.html:218
 msgid "Admin-only access"
@@ -459,7 +449,7 @@ msgstr "Ви можете додати тут будь -які додатков�
 
 #: motioneye/templates/main.html:302
 msgid "elektu kie kaj kiel viaj amaskomunikiloj estas konservitaj"
-msgstr "Виберіть, де і як зберігаються ваші ЗМІ"
+msgstr "виберіть, де і як зберігаються ваші медіафайли"
 
 #: motioneye/templates/main.html:303
 msgid "Stokado de dosieroj"
@@ -579,14 +569,12 @@ msgid "elektu servon, al kiu la mediadosieroj estu alŝutitaj"
 msgstr "Виберіть послугу, до якої слід завантажувати медіа -файли"
 
 #: motioneye/templates/main.html:402
-#, fuzzy
 msgid "Use TLS (FTPS)"
 msgstr "Використання TLS (FTPS)"
 
 #: motioneye/templates/main.html:404
-#, fuzzy
 msgid "encrypt the connection with explicit TLS on the normal FTP port (usually 21), the way most servers offer it; implicit TLS on port 990 is not supported"
-msgstr "шифрування специфікації з TLS на нормальному FTP Portland, спосіб більшість моделей пропонують його; імплит TLS на порту 990 не підтримується"
+msgstr "шифрувати з’єднання за допомогою явного (explicit) TLS на стандартному порту FTP (зазвичай 21) — так, як це пропонує більшість серверів; неявний TLS на порту 990 не підтримується"
 
 #: motioneye/templates/main.html:407
 msgid "Servila Adreso"
@@ -631,9 +619,8 @@ msgstr "Для WebDav: напр. https://my.cloud/remote.php/dav/files/me/"
 #: motioneye/templates/main.html:436 motioneye/templates/main.html:535
 #: motioneye/templates/main.html:1048 motioneye/templates/main.html:1115
 #: motioneye/templates/main.html:1165
-#, fuzzy
 msgid "check the server's TLS certificate against the trusted authorities of this system; turn this off only for a server with a self-signed certificate that you trust; the connection is then still encrypted, but the server is not authenticated"
-msgstr "перевірити сертифікат TLS щодо лімітів декларацій цієї системи; відключити це лише за допомогою самовизнаного сертифіката, який ви довіряєте; корпоративний потім ще зашифрований, але другий не гармонічно"
+msgstr "перевіряти TLS-сертифікат сервера за допомогою довірених центрів сертифікації цієї системи; вимикайте цю перевірку лише для сервера із самопідписаним сертифікатом, якому ви довіряєте; у такому разі з’єднання залишається зашифрованим, проте автентичність сервера не перевіряється"
 
 #: motioneye/templates/main.html:439
 msgid "Loko"
@@ -660,14 +647,12 @@ msgid "ebligu ĉi tion forigi amaskomunikilaĵojn dosierojn alŝutitajn al la nu
 msgstr "Увімкніть цю опцію, щоб видаляти завантажені медіафайли з хмари, а також локальні медіафайли, видалені відповідно до налаштувань збереження файлів. Наразі ця опція доступна лише для gdrive."
 
 #: motioneye/templates/main.html:454
-#, fuzzy
 msgid "Forigi Dosierojn Post Alŝuto"
 msgstr "Видалити файли Після завантаження"
 
 #: motioneye/templates/main.html:456
-#, fuzzy
 msgid "ebligu ĉi tion por forigi la lokan plurmedian dosieron tuj post kiam ĝi estis sukcese alŝutita al la ekstera servo (utila por liberigi malgrandajn SD-kartojn)"
-msgstr "застосуйте це, щоб видалити локальний синдикований файл відразу після того, як він був успішно завантажений на зовнішній сервіс (звісно, щоб звільнити невеликі SD-карти)"
+msgstr "Увімкніть цю опцію, щоб видалити локальний медіафайл одразу після його успішного завантаження на зовнішній сервіс (корисно для звільнення місця на картах пам'яті SD невеликого обсягу)"
 
 #: motioneye/templates/main.html:461
 msgid "la uzantnomo por la alŝuta servo-konto"
@@ -682,8 +667,8 @@ msgid "Rajtiga ŝlosilo"
 msgstr "Ключ авторизації"
 
 #: motioneye/templates/main.html:471
-msgid "la ŝlosilo uzata por aŭtentiĝi kun la alŝuta servo (kutime bezonata nur dum agordo)"
-msgstr "Ключ, що використовується для аутентифікації за допомогою послуги завантаження (зазвичай вимагається лише під час конфігурації)"
+msgid "the key used to authenticate with the upload service, usually only needed during setup; for Google, the whole address of the page that cannot be loaded after allowing access"
+msgstr "ключ, який використовується для автентифікації з завантаженням сервісу, тільки необхідний під час налаштування; для Google, всю адресу сторінки, яка буде завантажена після доступу до очей"
 
 #: motioneye/templates/main.html:477
 msgid "Akiri ŝlosilon"
@@ -715,7 +700,7 @@ msgstr "Відро"
 
 #: motioneye/templates/main.html:495
 msgid "la nomo S3-sitelo por la alŝuta servo (kutime bezonata nur dum agordo)"
-msgstr "Назва S3 SELLE для служби завантаження (зазвичай вимагається лише під час конфігурації)"
+msgstr "назва S3-бакета для сервісу завантаження (зазвичай потрібна лише під час налаштування)"
 
 #: motioneye/templates/main.html:498
 msgid "Encryption key"
@@ -898,7 +883,7 @@ msgstr "Режим аутентифікації"
 
 #: motioneye/templates/main.html:643
 msgid "la aŭtentiga metodo uzata de la rivereto (elektu 'Bazic' anstataŭ 'Digest' se vi renkontas problemojn kun triaj programoj)"
-msgstr "Метод аутентифікації, що використовується потоком (виберіть \"BASIC\" замість \"Дайджест\", якщо ви стикаєтесь з проблемами з третімпартійними програмами)"
+msgstr "метод автентифікації, що використовується потоком (якщо виникають проблеми зі сторонніми програмами, виберіть Basic замість Digest)"
 
 #: motioneye/templates/main.html:648
 msgid "username used for video streaming authentication. When Admin-only access is enabled, use credentials different from the Surveillance user."
@@ -1281,7 +1266,7 @@ msgstr "Редагований"
 
 #: motioneye/templates/main.html:945
 msgid "La Inteligenta opcio aŭtomate detektas regionojn per regula movado kaj dinamike kreas internan maskon, dum la Redaktebla opcio permesas permane konstrui ĝin mem."
-msgstr "SMART варіант автоматично виявляє регіони регулярним рухом і динамічно створює внутрішню маску, в той час як редагований варіант дозволяє вам вручну побудувати її сам."
+msgstr "Опція \"розумний вибір\" (smart option) автоматично виявляє ділянки з постійним рухом і динамічно створює внутрішню маску, тоді як редагована маска дозволяє створити її власноруч."
 
 #: motioneye/templates/main.html:948
 msgid "Inteligenta-maska Malrapideco"
@@ -1320,24 +1305,20 @@ msgid "Kiam ebligite, kreas specialajn filmojn kaj bildojn, kiuj helpas elpurigi
 msgstr "Якщо ввімкнути, створює спеціальні фільми та зображення, які допомагають налагодити проблеми виявлення руху."
 
 #: motioneye/templates/main.html:980
-#, fuzzy
 msgid "Manual motion event button"
-msgstr "Ручна кнопка події руху"
+msgstr "Ручний запуск події руху"
 
 #: motioneye/templates/main.html:982
-#, fuzzy
 msgid "If enabled, an action button is added to the camera frame, which allows to start and end a manual motion event. This can be used to manually create motion-triggered recordings, and test the motion notification pipeline."
 msgstr "Якщо увімкнено, кнопка дії полягає в тому, щоб додати в рамку камери, яка почнеться і закінчить ручний рух. Це може бути використаний для ручного створення варіанту руху, і тестування руху для замітки трубопроводу."
 
 #: motioneye/templates/main.html:985
-#, fuzzy
 msgid "Motion detection toggle button"
-msgstr "Кнопка перемикання передач"
+msgstr "Кнопка перемикання виявлення руху"
 
 #: motioneye/templates/main.html:987
-#, fuzzy
 msgid "If enabled, an action button is added to the camera frame, which allows to temporarily pause and reactivate motion detection. Saving settings, adding/removing cameras, and restarting motionEye resets the state."
-msgstr "Якщо увімкнено, кнопка дії полягає в тому, щоб додати в рамку камери, яка є випадок, що саме тому ви можете вибрати картинку руху. Ощадний номер, розклад і перезавантаження рухуОко скидає стан."
+msgstr "Якщо цю функцію ввімкнено, у кадрі камери з’являється кнопка, яка дозволяє тимчасово призупинити та знову ввімкнути виявлення руху. Збереження налаштувань, додавання або видалення камер, а також перезапуск motionEye скидають цей стан."
 
 #: motioneye/templates/main.html:993
 msgid "Ebligu tion se vi volas esti sciigita kiam moviĝo estas detektita."
