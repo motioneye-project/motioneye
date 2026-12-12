@@ -44,6 +44,7 @@ from motioneye.handlers.openapi import OpenApiHandler
 from motioneye.handlers.picture import PictureHandler
 from motioneye.handlers.power import PowerHandler
 from motioneye.handlers.relay_event import RelayEventHandler
+from motioneye.handlers.settings import SettingsHandler
 from motioneye.utils import authstate
 
 _PID_FILE = 'motioneye.pid'
@@ -221,6 +222,7 @@ handler_mapping: Sequence[tuple] = [
     (r'^/_relay_event/?$', RelayEventHandler),
     (r'^/log/(?P<name>\w+)/?$', LogHandler),
     (r'^/power/(?P<op>shutdown|reboot)/?$', PowerHandler),
+    (r'^/settings/?$', SettingsHandler),
     (r'^/login/?$', LoginHandler),
     (r'^/logout/?$', LogoutHandler),
     (r'^.*$', NotFoundHandler),

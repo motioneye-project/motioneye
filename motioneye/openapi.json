@@ -2303,6 +2303,52 @@
         },
         "description": "Two seconds after the response.\n\n**Requires the admin.**"
       }
+    },
+    "/settings/": {
+      "get": {
+        "summary": "Show the server settings",
+        "tags": [
+          "System"
+        ],
+        "responses": {
+          "200": {
+            "description": "Every option of `motioneye.conf`, by its name there, with the value in use: the one from the file, or the default. A secret is shown as `*****` when set and as an empty string when not.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "enable_reboot": {
+                      "type": "boolean",
+                      "description": "Whether the web UI offers the shutdown and reboot buttons."
+                    },
+                    "add_remove_cameras": {
+                      "type": "boolean",
+                      "description": "Whether cameras can be added and removed."
+                    },
+                    "smb_shares": {
+                      "type": "boolean",
+                      "description": "Whether SMB shares can be mounted for the media."
+                    },
+                    "log_level": {
+                      "description": "`debug`, `info`, `warning`, `error`, `critical`, `quiet`, or a number."
+                    },
+                    "motion_control_authentication": {
+                      "type": "string",
+                      "description": "`*****` when set, else empty."
+                    }
+                  },
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "403": {
+            "$ref": "#/components/responses/Unauthorized"
+          }
+        },
+        "description": "The options of `motioneye.conf`, so that a client can tell, for example, whether to offer the power buttons. They change only when motionEye restarts.\n\n**Requires the admin.**"
+      }
     }
   },
   "components": {
