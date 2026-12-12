@@ -20,6 +20,7 @@ OPTIONS = (
     'port',
     'trusted_proxies',
     'motion_binary',
+    'libcamera_v4l2',
     'motion_control_localhost',
     'motion_control_port',
     'motion_control_authentication',
@@ -51,6 +52,19 @@ SECRETS = frozenset({'motion_control_authentication'})
 
 MASK = '*****'
 
+# on/off options: meyectl keeps a value such as "1" as a number, so it is shown
+# as true or false here, as the API describes them
+SWITCHES = frozenset(
+    {
+        'log_to_file',
+        'motion_control_localhost',
+        'motion_restart_on_errors',
+        'smb_shares',
+        'enable_reboot',
+        'add_remove_cameras',
+    }
+)
+
 # the names meyectl takes for log_level, besides a number
 _LOG_LEVELS = {
     logging.DEBUG: 'debug',
@@ -68,6 +82,9 @@ def current_settings() -> dict:
         value = getattr(settings, name.upper())
         if name in SECRETS:
             value = MASK if value else ''
+
+        elif name in SWITCHES:
+            value = bool(value)
 
         elif name == 'log_level':
             value = _LOG_LEVELS.get(value, value)

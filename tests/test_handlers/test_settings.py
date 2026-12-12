@@ -1,3 +1,4 @@
+import importlib.util
 import json
 import logging
 import os
@@ -48,6 +49,17 @@ class SettingsHandlerTest(HandlerTestCase):
         self.assertEqual(settings.PORT, body['port'])
         self.assertEqual(settings.ADD_REMOVE_CAMERAS, body['add_remove_cameras'])
 
+    def test_a_switch_set_as_a_number_is_shown_as_true_or_false(self):
+        # "enable_reboot 1" in motioneye.conf reaches the settings as 1
+        for value, shown in ((1, True), (0, False)):
+            with (
+                self.subTest(value=value),
+                patch.object(settings, 'ENABLE_REBOOT', value),
+            ):
+                body = json.loads(self.fetch_settings('admin').body)
+
+                self.assertIs(shown, body['enable_reboot'])
+
     def test_the_motion_control_login_is_masked(self):
         for value, shown in (('admin:s3cret', '*****'), ('', '')):
             with (
@@ -76,9 +88,24 @@ class SettingsOptionsTest(unittest.TestCase):
     def test_every_option_of_the_sample_config_is_listed(self):
         # a new option has to be listed, after deciding whether it is a secret
         with open(_SAMPLE) as f:
-            names = set(re.findall(r'^#?([a-z_]+)(?: |$)', f.read(), re.MULTILINE))
+            names = set(re.findall(r'^#?([a-z0-9_]+)(?: |$)', f.read(), re.MULTILINE))
 
         self.assertEqual(set(), names - set(settings_handler.OPTIONS))
+
+    def test_the_switches_are_the_options_that_default_to_a_boolean(self):
+        # the defaults, from a fresh copy of the module that no config has touched
+        spec = importlib.util.spec_from_file_location('_defaults', settings.__file__)
+        defaults = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(defaults)
+
+        self.assertEqual(
+            {
+                name
+                for name in settings_handler.OPTIONS
+                if isinstance(getattr(defaults, name.upper()), bool)
+            },
+            settings_handler.SWITCHES,
+        )
 
     def test_every_listed_option_is_a_setting(self):
         for name in settings_handler.OPTIONS:
