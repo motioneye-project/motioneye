@@ -25,6 +25,7 @@ import unittest
 from types import SimpleNamespace
 from typing import ClassVar
 from unittest.mock import AsyncMock, patch
+from urllib.parse import urlparse
 
 from tornado.httputil import HTTPHeaders
 
@@ -484,6 +485,39 @@ class TestRemoteAuthorizeUrl(unittest.IsolatedAsyncioTestCase):
                     url = await remote.get_authorize_url(self._LOCAL_CONFIG, 'gdrive')
 
                 self.assertIsNone(url)
+
+
+class TestPrettyCameraUrl(unittest.TestCase):
+    def test_only_the_default_port_of_the_scheme_is_left_out(self):
+        for scheme, port, url in (
+            ('http', '80', 'http://nas/config/1'),
+            ('https', '443', 'https://nas/config/1'),
+            ('HTTPS', '443', 'HTTPS://nas/config/1'),
+            ('http', '443', 'http://nas:443/config/1'),
+            ('https', '80', 'https://nas:80/config/1'),
+            ('http', '8765', 'http://nas:8765/config/1'),
+            ('http', '', 'http://nas/config/1'),
+        ):
+            with self.subTest(scheme=scheme, port=port):
+                local_config = {
+                    '@scheme': scheme,
+                    '@host': 'nas',
+                    '@port': port,
+                    '@path': '/',
+                    '@remote_camera_id': 1,
+                }
+
+                self.assertEqual(url, remote.pretty_camera_url(local_config))
+
+    def test_the_url_keeps_the_port_the_hub_uses(self):
+        # the Edit credentials dialog sends this URL back, and the camera's
+        # address is then read from it
+        for scheme, port in (('http', '443'), ('https', '80'), ('https', '8443')):
+            with self.subTest(scheme=scheme, port=port):
+                local_config = {'@scheme': scheme, '@host': 'nas', '@port': port}
+                url = remote.pretty_camera_url(local_config, camera=False)
+
+                self.assertEqual(int(port), urlparse(url).port)
 
 
 if __name__ == '__main__':

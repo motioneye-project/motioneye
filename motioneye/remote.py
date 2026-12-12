@@ -108,6 +108,9 @@ async def _send_request(request: HTTPRequest) -> HTTPResponse:
     return response
 
 
+_DEFAULT_PORTS = {'http': '80', 'https': '443'}
+
+
 def pretty_camera_url(local_config, camera=True):
     scheme = local_config.get('@scheme', local_config.get('scheme')) or 'http'
     host = local_config.get('@host', local_config.get('host'))
@@ -115,7 +118,10 @@ def pretty_camera_url(local_config, camera=True):
     path = local_config.get('@path', local_config.get('path')) or ''
 
     url = scheme + '://' + host
-    if port and str(port) not in ['80', '443']:
+    # only the scheme's own default port goes without saying: the URL is shown
+    # as a link and prefills the Edit credentials dialog, so http://nas:443
+    # must not become http://nas
+    if port and str(port) != _DEFAULT_PORTS.get(scheme.lower()):
         url += ':' + str(port)
 
     if path:
