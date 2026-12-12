@@ -79,7 +79,9 @@ def main(parser, args):
 
     elif variant == 'POSTt':  # plain text, e.g. a state for openHAB's REST API
         headers['Content-Type'] = 'text/plain; charset=utf-8'
-        data = urllib.parse.unquote(parts.query).encode()
+        # motionEye saves a space in the URL as "+", so "+" is a space here, as
+        # for the json variant; a literal plus is typed as %2B
+        data = urllib.parse.unquote_plus(parts.query).encode()
         url = options.url.split('?')[0]
 
     else:  # GET
