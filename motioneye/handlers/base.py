@@ -25,7 +25,7 @@ from time import time
 from tornado.concurrent import Future
 from tornado.web import HTTPError, RequestHandler, StaticFileHandler
 
-from motioneye import VERSION, apikeys, config, template
+from motioneye import VERSION, apikeys, config, remote, template, utils
 from motioneye.settings import NORMAL_SESSION_EXPIRY_HOURS
 from motioneye.utils.authstate import verify_hmac_signature
 
@@ -315,6 +315,24 @@ class BaseHandler(RequestHandler):
 
         except RuntimeError:
             pass  # nevermind
+
+    async def remote_download_name(self, camera_config, camera_id, filename) -> str:
+        """The name a movie or picture of a remote camera is downloaded as through this
+        hub: after the camera, the folders and the file, as on the camera's own motionEye.
+
+        This hub knows the remote camera's address but not its name, so it asks the
+        camera's motionEye. Without an answer, the name starts with "Camera" and the
+        number that the camera has on this hub.
+
+        The camera is not asked when it is another hub that fetches the file through
+        this one: that hub gives the file a name itself and does not use this one."""
+        name = ''
+        if self.current_user != 'peer':
+            name = await remote.get_camera_name(camera_config)
+        if name == '':
+            name = f'Camera{camera_id}'
+
+        return utils.download_name(name, filename)
 
     @staticmethod
     def peer_allowed():

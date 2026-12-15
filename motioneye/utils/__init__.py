@@ -709,6 +709,44 @@ def libcamera_v4l2_env() -> dict[str, str] | None:
     return env
 
 
+# the parts of a name that are letters and digits: "2026", "12" and "13" in "2026-12-13"
+_NAME_WORDS = re.compile(r'[^\W_]+')
+
+
+def download_name(camera_name: str, path: str) -> str:
+    """The file name that a browser saves a downloaded movie or picture under.
+
+    It is made of the camera's name, the folders and the file name, so that the date,
+    which is the folder by default, is not lost: "2026-12-13/10-20-30.mp4" of Camera1
+    becomes "Camera1_2026-12-13_10-20-30.mp4"."""
+    folder, name = os.path.split(path)
+    folders = [part for part in folder.split('/') if part not in ('', '.')]
+    # A first folder named exactly like the camera is left out: the camera's name is
+    # put in front anyway.
+    if folders[:1] == [camera_name]:
+        del folders[0]
+
+    # The folders go in front of the file name. They are left out when the file name
+    # says the same already, as in "2026-12-13/2026-12-13_10-20-30.mp4", where the
+    # date would be there twice. "Says the same" means: the letters and digits of all
+    # the folders together ("2026", "12", "13") are in the file name, in that order
+    # and as whole parts. This is only done when they add up to 8 characters or more,
+    # the length of a date. Fewer could match by chance, like a folder for the day
+    # "12" and a file from "12" o'clock, and then the day would be missing.
+    words = _NAME_WORDS.findall('/'.join(folders))
+    in_name = _NAME_WORDS.findall(os.path.splitext(name)[0])
+    if len(''.join(words)) < 8 or not any(
+        in_name[i : i + len(words)] == words for i in range(len(in_name))
+    ):
+        name = '_'.join([*folders, name])
+
+    # The name travels in an HTTP header. A character that the header cannot hold,
+    # e.g. a Cyrillic letter, becomes "_", as the download would fail otherwise. So
+    # do ";", '"' and a backslash, which would end the name early in the header, and
+    # a comma, with which Chrome and Edge refuse the download.
+    return re.sub(r'[^\x20-\x7e\x80-\xff]|[;",\\]', '_', f'{camera_name}_{name}')
+
+
 def validate_paths(
     *paths: str | None,
     camera_id: str | None = None,

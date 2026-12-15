@@ -236,6 +236,77 @@ class TestRemoteGetConfig(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(expected, resp.remote_ui_config)
 
 
+class TestRemoteCameraName(unittest.IsolatedAsyncioTestCase):
+    """A hub asks a camera's motionEye for the camera's name: the hub itself stores the
+    camera's address, not its name."""
+
+    _LOCAL_CONFIG: ClassVar[dict[str, str | int]] = {
+        '@proto': 'motioneye',
+        '@host': 'cam.example',
+        '@port': 8765,
+        '@remote_camera_id': 2,
+    }
+
+    def setUp(self):
+        remote._camera_names.clear()
+
+    async def _name(self, body):
+        answer = SimpleNamespace(error=None, body=json.dumps(body).encode())
+        with patch.object(remote, '_send_request', AsyncMock(return_value=answer)):
+            return await remote.get_camera_name(self._LOCAL_CONFIG)
+
+    async def test_the_name_is_the_one_of_the_remote_config(self):
+        self.assertEqual('Front Door', await self._name({'name': 'Front Door'}))
+
+    async def test_a_name_that_looks_like_nothing_is_still_a_name(self):
+        remote._camera_names.clear()
+        self.assertEqual('0', await self._name({'name': 0}))
+
+    async def test_there_is_none_without_an_answer_that_has_it(self):
+        for body in ({'enabled': True}, {'name': None}):
+            with self.subTest(body=body):
+                remote._camera_names.clear()
+                self.assertEqual('', await self._name(body))
+
+    async def test_there_is_none_when_the_remote_cannot_be_asked(self):
+        failure = SimpleNamespace(code=599, error=Exception('Connection refused'))
+        with (
+            patch.object(remote, '_send_request', AsyncMock(return_value=failure)),
+            self.assertLogs(level='ERROR'),
+        ):
+            self.assertEqual('', await remote.get_camera_name(self._LOCAL_CONFIG))
+
+    async def test_the_answer_is_remembered_for_a_minute(self):
+        # asking fetches all of the camera's settings, and a download can be many
+        # requests, e.g. when it is resumed
+        answer = SimpleNamespace(error=None, body=b'{"name": "Front Door"}')
+        send = AsyncMock(return_value=answer)
+        with (
+            patch.object(remote, '_send_request', send),
+            patch.object(remote, 'time', return_value=1000.0) as now,
+        ):
+            await remote.get_camera_name(self._LOCAL_CONFIG)
+            now.return_value = 1059.0
+            self.assertEqual(
+                'Front Door', await remote.get_camera_name(self._LOCAL_CONFIG)
+            )
+            send.assert_awaited_once()
+
+            now.return_value = 1060.0
+            await remote.get_camera_name(self._LOCAL_CONFIG)
+            self.assertEqual(2, send.await_count)
+
+    async def test_each_camera_has_its_own_name(self):
+        other = {**self._LOCAL_CONFIG, '@remote_camera_id': 3}
+
+        self.assertEqual('Front Door', await self._name({'name': 'Front Door'}))
+        with patch.object(remote, 'get_config', AsyncMock()) as get_config:
+            get_config.return_value = SimpleNamespace(
+                error=None, remote_ui_config={'name': 'Back Door'}
+            )
+            self.assertEqual('Back Door', await remote.get_camera_name(other))
+
+
 class TestRemoteErrorAnswers(unittest.IsolatedAsyncioTestCase):
     """A remote motionEye answers some failures with 200 and an error in the body."""
 
@@ -318,6 +389,7 @@ class TestRemoteVerifyCertificate(unittest.IsolatedAsyncioTestCase):
     _CALLS: ClassVar[dict[str, tuple]] = {
         'list_cameras': (),
         'get_config': (),
+        'get_camera_name': (),
         'set_config': ({'name': 'cam'},),
         'test': ({'what': 'email'},),
         'get_current_picture': (None, None),
@@ -344,6 +416,9 @@ class TestRemoteVerifyCertificate(unittest.IsolatedAsyncioTestCase):
             body=b'{"cameras": [], "key": "k"}',
             headers=HTTPHeaders({'Content-Type': 'application/json'}),
         )
+
+    def setUp(self):
+        remote._camera_names.clear()  # get_camera_name remembers its answer
 
     async def _assert_every_request_verifies(self, local_config, expected):
         send = AsyncMock(return_value=self._answer())

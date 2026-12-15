@@ -282,6 +282,28 @@ async def get_config(local_config) -> utils.GetConfigResponse:
         return utils.GetConfigResponse(remote_ui_config=response, error=None)
 
 
+# the names of remote cameras as last asked for: {the camera's URL: (when, name)}
+_camera_names: dict[str, tuple[float, str]] = {}
+
+
+async def get_camera_name(local_config) -> str:
+    """The name that a remote camera has on its own motionEye, or an empty text when
+    it cannot be found out.
+
+    A hub needs it to name a downloaded file: what the hub itself stores about a remote
+    camera is its address, not its name. Asking means fetching all of the camera's
+    settings, so the answer is remembered for a minute, also when there was none."""
+    url = pretty_camera_url(local_config)
+    asked, name = _camera_names.get(url, (0.0, ''))
+    if time() - asked >= 60:
+        resp = await get_config(local_config)
+        answer = None if resp.error else resp.remote_ui_config.get('name')
+        name = '' if answer is None else str(answer)
+        _camera_names[url] = (time(), name)
+
+    return name
+
+
 async def set_config(local_config, ui_config) -> str | None:
     scheme, host, port, remote_secret, path, camera_id, verify = _remote_params(
         local_config
