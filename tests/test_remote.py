@@ -25,10 +25,12 @@ import unittest
 from types import SimpleNamespace
 from typing import ClassVar
 from unittest.mock import AsyncMock, patch
+from urllib.parse import parse_qs, unquote, urlsplit
 
-from tornado.httputil import HTTPHeaders
+from tornado.httputil import HTTPHeaders, parse_request_start_line
 
 from motioneye import remote
+from motioneye.utils.authstate import generate_hmac_signature
 
 
 class TestRemotePathTraversal(unittest.IsolatedAsyncioTestCase):
@@ -484,6 +486,122 @@ class TestRemoteAuthorizeUrl(unittest.IsolatedAsyncioTestCase):
                     url = await remote.get_authorize_url(self._LOCAL_CONFIG, 'gdrive')
 
                 self.assertIsNone(url)
+
+
+class TestRemoteNamesInTheUrl(unittest.IsolatedAsyncioTestCase):
+    """A hub asks a camera's motionEye for a file by putting the file's name into the
+    URL. The name has to be encoded for that (a space becomes %20), or the camera's
+    motionEye refuses the request and the file cannot be opened through the hub."""
+
+    _LOCAL_CONFIG: ClassVar[dict[str, str | int]] = {
+        '@proto': 'motioneye',
+        '@host': 'cam.example',
+        '@port': 8765,
+        '@remote_secret': 'secret',
+        '@remote_camera_id': 2,
+    }
+
+    # awkward on purpose: a space, as the file name setting
+    # "%Y-%m-%d/%Y-%m-%d %H-%M-%S" gives it, other characters that have to be encoded
+    # (# % é ?) and some that must stay as they are (( ) +)
+    _FILE = '2026-12-13/2026-12-13 10-20-30 (1)+#%é?.mp4'
+    _GROUP = 'Front Door+1/2026-12-13#?'
+
+    # every function that puts a file or folder name into the URL: its arguments,
+    # and the path that the camera's motionEye must end up with
+    _CALLS: ClassVar[dict[str, tuple]] = {
+        'get_media_content': ((_FILE, 'movie'), f'/movie/2/download/{_FILE}'),
+        'get_media_preview': ((_FILE, 'movie'), f'/movie/2/preview/{_FILE}'),
+        'del_media_content': ((_FILE, 'movie'), f'/movie/2/delete/{_FILE}'),
+        'make_zipped_content': (('picture', _GROUP), f'/picture/2/zipped/{_GROUP}/'),
+        'get_zipped_content': (
+            ('picture', 'key 1#', _GROUP),
+            f'/picture/2/zipped/{_GROUP}/',
+        ),
+        'make_timelapse_movie': ((2, 1, _GROUP), f'/picture/2/timelapse/{_GROUP}/'),
+        'check_timelapse_movie': ((_GROUP,), f'/picture/2/timelapse/{_GROUP}/'),
+        'get_timelapse_movie': (
+            ('key 1#', _GROUP),
+            f'/picture/2/timelapse/{_GROUP}/',
+        ),
+        'del_media_group': ((_GROUP, 'picture'), f'/picture/2/delete_all/{_GROUP}/'),
+    }
+
+    async def _request(self, name, *args):
+        answer = SimpleNamespace(
+            error=None,
+            code=200,
+            body=b'{"key": "k"}',
+            headers=HTTPHeaders({'Content-Type': 'application/json'}),
+        )
+        send = AsyncMock(return_value=answer)
+        with patch.object(remote, '_send_request', send):
+            await getattr(remote, name)(self._LOCAL_CONFIG, *args)
+
+        return send.call_args.args[0]
+
+    def test_every_function_with_a_name_in_its_path_is_covered(self):
+        # found by their parameter names: a new function with a "filename" or "group"
+        # has to be added to the table above
+        with_a_name = {
+            name
+            for name, value in vars(remote).items()
+            if inspect.iscoroutinefunction(value)
+            and {'filename', 'group'} & set(inspect.signature(value).parameters)
+        }
+
+        self.assertEqual(with_a_name, set(self._CALLS))
+
+    async def test_the_remote_sees_the_name_as_it_is(self):
+        for name, (args, path) in self._CALLS.items():
+            with self.subTest(function=name):
+                request = await self._request(name, *args)
+                sent = urlsplit(request.url)
+                uri = sent.path + ('?' + sent.query if sent.query else '')
+
+                # the camera's web server (Tornado) must accept the request at all:
+                # it refuses one with a space in the path
+                line = parse_request_start_line(f'{request.method} {uri} HTTP/1.1')
+                self.assertEqual(uri, line.path)
+                self.assertEqual('', sent.fragment)
+                # and after decoding, it must see the very name that was asked for
+                self.assertEqual(path, unquote(sent.path))
+                if 'key 1#' in args:
+                    self.assertEqual({'key': ['key 1#']}, parse_qs(sent.query))
+
+    async def test_the_signature_is_for_the_url_that_is_sent(self):
+        for name, (args, _path) in self._CALLS.items():
+            with self.subTest(function=name):
+                request = await self._request(name, *args)
+                sent = urlsplit(request.url)
+
+                self.assertEqual(
+                    generate_hmac_signature(
+                        'secret',
+                        request.method,
+                        sent.path + ('?' + sent.query if sent.query else ''),
+                        request.headers['X-Timestamp'],
+                        request.headers['X-Nonce'],
+                        request.body,
+                    ),
+                    request.headers['X-HMAC-Signature'],
+                )
+
+    async def test_a_name_that_needs_no_encoding_is_sent_as_before(self):
+        # only what has to be encoded is encoded. If "(" were sent as %28, a proxy
+        # between hub and camera could turn it back, and the request's signature,
+        # which covers the exact URL, would no longer match
+        file = "2026-12-13/10-20-30_(1)+a,b;c=d&e@f!g$h*i:j'k.mp4"
+        request = await self._request('get_media_content', file, 'movie')
+
+        self.assertEqual(
+            f'http://cam.example:8765/movie/2/download/{file}', request.url
+        )
+
+    async def test_media_without_a_group_has_an_empty_one(self):
+        request = await self._request('del_media_group', '', 'picture')
+
+        self.assertEqual('http://cam.example:8765/picture/2/delete_all/', request.url)
 
 
 if __name__ == '__main__':

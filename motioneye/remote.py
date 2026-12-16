@@ -20,7 +20,7 @@ import logging
 import re
 from math import isfinite
 from time import time
-from urllib.parse import urlencode
+from urllib.parse import quote, urlencode
 
 from tornado.httpclient import AsyncHTTPClient, HTTPRequest, HTTPResponse
 
@@ -28,6 +28,17 @@ from motioneye import settings, utils
 from motioneye.utils.authstate import generate_hmac_signature, generate_nonce
 
 _DOUBLE_SLASH_REGEX = re.compile('//+')
+
+
+def _quote(name: str) -> str:
+    """A file or folder name, made safe to put into a URL: a space becomes %20, a "#"
+    becomes %23, and so on. With a space left as it is, the other motionEye refuses
+    the request.
+
+    Characters that a URL path may contain anyway (RFC 3986) are left alone. So a name
+    of letters, digits and the usual signs, such as - _ . ( ) and +, is sent exactly
+    as it was before. Any other name is sent encoded and arrives as the same name."""
+    return quote(name, safe="/:@!$&'()*+,;=")
 
 
 def _make_request(
@@ -516,7 +527,7 @@ async def get_media_content(
         f'downloading file {filename} of remote camera {camera_id} on {pretty_camera_url(local_config)}'
     )
 
-    path += f'/{media_type}/{camera_id}/download/{filename}'
+    path += f'/{media_type}/{camera_id}/download/{_quote(filename)}'
 
     # timeout here is 10 times larger than usual - we expect a big delay when fetching the media list
     request = _make_request(
@@ -557,7 +568,7 @@ async def make_zipped_content(
         )
     )
 
-    prepare_path = path + f'/{media_type}/{camera_id}/zipped/{group}/'
+    prepare_path = path + f'/{media_type}/{camera_id}/zipped/{_quote(group)}/'
 
     # timeout here is 100 times larger than usual - we expect a big delay
     request = _make_request(
@@ -611,7 +622,7 @@ async def get_zipped_content(
         f'downloading zip file for remote camera {camera_id} on {pretty_camera_url(local_config)}'
     )
 
-    p = path + f'/{media_type}/{camera_id}/zipped/{group}/?key={key}'
+    p = path + f'/{media_type}/{camera_id}/zipped/{_quote(group)}/'
 
     request = _make_request(
         scheme,
@@ -619,6 +630,7 @@ async def get_zipped_content(
         port,
         remote_secret,
         p,
+        query={'key': key},
         timeout=10 * settings.REMOTE_REQUEST_TIMEOUT,
         validate_cert=verify,
     )
@@ -662,7 +674,7 @@ async def make_timelapse_movie(
 
     logging.debug(msg)
 
-    path += f'/picture/{camera_id}/timelapse/{group}/?interval={interval}&framerate={framerate}'
+    path += f'/picture/{camera_id}/timelapse/{_quote(group)}/?interval={interval}&framerate={framerate}'
 
     request = _make_request(
         scheme,
@@ -721,7 +733,7 @@ async def check_timelapse_movie(
         f'checking timelapse movie status for remote camera {camera_id} on {pretty_camera_url(local_config)}'
     )
 
-    p = path + f'/picture/{camera_id}/timelapse/{group}/?check=true'
+    p = path + f'/picture/{camera_id}/timelapse/{_quote(group)}/?check=true'
     request = _make_request(scheme, host, port, remote_secret, p, validate_cert=verify)
     response = await _send_request(request)
 
@@ -763,7 +775,7 @@ async def get_timelapse_movie(
         f'downloading timelapse movie for remote camera {camera_id} on {pretty_camera_url(local_config)}'
     )
 
-    p = path + f'/picture/{camera_id}/timelapse/{group}/?key={key}'
+    p = path + f'/picture/{camera_id}/timelapse/{_quote(group)}/'
 
     request = _make_request(
         scheme,
@@ -771,6 +783,7 @@ async def get_timelapse_movie(
         port,
         remote_secret,
         p,
+        query={'key': key},
         timeout=10 * settings.REMOTE_REQUEST_TIMEOUT,
         validate_cert=verify,
     )
@@ -809,7 +822,7 @@ async def get_media_preview(
         f'getting file preview for {filename} of remote camera {camera_id} on {pretty_camera_url(local_config)}'
     )
 
-    path += f'/{media_type}/{camera_id}/preview/{filename}'
+    path += f'/{media_type}/{camera_id}/preview/{_quote(filename)}'
 
     query = {}
 
@@ -847,7 +860,7 @@ async def del_media_content(
         f'deleting file {filename} of remote camera {camera_id} on {pretty_camera_url(local_config)}'
     )
 
-    path += f'/{media_type}/{camera_id}/delete/{filename}'
+    path += f'/{media_type}/{camera_id}/delete/{_quote(filename)}'
 
     request = _make_request(
         scheme,
@@ -891,7 +904,7 @@ async def del_media_group(
         )
     )
 
-    path += f'/{media_type}/{camera_id}/delete_all/{group}/'
+    path += f'/{media_type}/{camera_id}/delete_all/{_quote(group)}/'
 
     request = _make_request(
         scheme,
