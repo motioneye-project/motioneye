@@ -288,17 +288,19 @@ _camera_names: dict[str, tuple[float, str]] = {}
 
 async def get_camera_name(local_config) -> str:
     """The name that a remote camera has on its own motionEye, or an empty text when
-    it cannot be found out.
+    it was never found out.
 
     A hub needs it to name a downloaded file: what the hub itself stores about a remote
     camera is its address, not its name. Asking means fetching all of the camera's
-    settings, so the answer is remembered for a minute, also when there was none."""
+    settings, so the camera is asked once a minute at most. When it cannot be asked,
+    the name it had last is kept."""
     url = pretty_camera_url(local_config)
     asked, name = _camera_names.get(url, (0.0, ''))
     if time() - asked >= 60:
         resp = await get_config(local_config)
         answer = None if resp.error else resp.remote_ui_config.get('name')
-        name = '' if answer is None else str(answer)
+        if answer is not None:
+            name = str(answer)
         _camera_names[url] = (time(), name)
 
     return name

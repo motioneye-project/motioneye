@@ -276,6 +276,32 @@ class TestRemoteCameraName(unittest.IsolatedAsyncioTestCase):
         ):
             self.assertEqual('', await remote.get_camera_name(self._LOCAL_CONFIG))
 
+    async def test_the_last_known_name_is_kept_when_the_remote_cannot_be_asked(self):
+        # a movie that the hub still has is then downloaded under the same name as before
+        failure = SimpleNamespace(code=599, error=Exception('Connection refused'))
+        with patch.object(remote, 'time', return_value=1000.0) as now:
+            self.assertEqual('Front Door', await self._name({'name': 'Front Door'}))
+
+            now.return_value = 1060.0
+            send = AsyncMock(return_value=failure)
+            with (
+                patch.object(remote, '_send_request', send),
+                self.assertLogs(level='ERROR'),
+            ):
+                self.assertEqual(
+                    'Front Door', await remote.get_camera_name(self._LOCAL_CONFIG)
+                )
+                # the camera is not asked again for a minute
+                now.return_value = 1119.0
+                self.assertEqual(
+                    'Front Door', await remote.get_camera_name(self._LOCAL_CONFIG)
+                )
+                send.assert_awaited_once()
+
+            # when the camera answers again, the name is the one it has then
+            now.return_value = 1120.0
+            self.assertEqual('Side Door', await self._name({'name': 'Side Door'}))
+
     async def test_the_answer_is_remembered_for_a_minute(self):
         # asking fetches all of the camera's settings, and a download can be many
         # requests, e.g. when it is resumed
