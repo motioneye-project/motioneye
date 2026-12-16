@@ -237,8 +237,8 @@ class TestRemoteGetConfig(unittest.IsolatedAsyncioTestCase):
 
 
 class TestRemoteCameraName(unittest.IsolatedAsyncioTestCase):
-    """A hub asks a camera's motionEye for the camera's name: the hub itself stores the
-    camera's address, not its name."""
+    """A hub names downloaded files after the camera. It stores a remote camera's
+    address but not its name, which comes with the camera's settings."""
 
     _LOCAL_CONFIG: ClassVar[dict[str, str | int]] = {
         '@proto': 'motioneye',
@@ -250,16 +250,25 @@ class TestRemoteCameraName(unittest.IsolatedAsyncioTestCase):
     def setUp(self):
         remote._camera_names.clear()
 
-    async def _name(self, body):
-        answer = SimpleNamespace(error=None, body=json.dumps(body).encode())
-        with patch.object(remote, '_send_request', AsyncMock(return_value=answer)):
-            return await remote.get_camera_name(self._LOCAL_CONFIG)
+    @staticmethod
+    def _answer(body):
+        return SimpleNamespace(error=None, body=json.dumps(body).encode())
+
+    @staticmethod
+    def _no_answer(message='Connection refused'):
+        return SimpleNamespace(code=599, error=Exception(message))
+
+    async def _name(self, body, local_config=None):
+        """The name, from a camera that answers its settings with this."""
+        with patch.object(
+            remote, '_send_request', AsyncMock(return_value=self._answer(body))
+        ):
+            return await remote.get_camera_name(local_config or self._LOCAL_CONFIG)
 
     async def test_the_name_is_the_one_of_the_remote_config(self):
         self.assertEqual('Front Door', await self._name({'name': 'Front Door'}))
 
     async def test_a_name_that_looks_like_nothing_is_still_a_name(self):
-        remote._camera_names.clear()
         self.assertEqual('0', await self._name({'name': 0}))
 
     async def test_there_is_none_without_an_answer_that_has_it(self):
@@ -269,68 +278,132 @@ class TestRemoteCameraName(unittest.IsolatedAsyncioTestCase):
                 self.assertEqual('', await self._name(body))
 
     async def test_there_is_none_when_the_remote_cannot_be_asked(self):
-        failure = SimpleNamespace(code=599, error=Exception('Connection refused'))
         with (
-            patch.object(remote, '_send_request', AsyncMock(return_value=failure)),
+            patch.object(
+                remote, '_send_request', AsyncMock(return_value=self._no_answer())
+            ),
             self.assertLogs(level='ERROR'),
         ):
             self.assertEqual('', await remote.get_camera_name(self._LOCAL_CONFIG))
 
-    async def test_the_last_known_name_is_kept_when_the_remote_cannot_be_asked(self):
-        # a movie that the hub still has is then downloaded under the same name as before
-        failure = SimpleNamespace(code=599, error=Exception('Connection refused'))
-        with patch.object(remote, 'time', return_value=1000.0) as now:
-            self.assertEqual('Front Door', await self._name({'name': 'Front Door'}))
-
-            now.return_value = 1060.0
-            send = AsyncMock(return_value=failure)
-            with (
-                patch.object(remote, '_send_request', send),
-                self.assertLogs(level='ERROR'),
-            ):
-                self.assertEqual(
-                    'Front Door', await remote.get_camera_name(self._LOCAL_CONFIG)
-                )
-                # the camera is not asked again for a minute
-                now.return_value = 1119.0
-                self.assertEqual(
-                    'Front Door', await remote.get_camera_name(self._LOCAL_CONFIG)
-                )
-                send.assert_awaited_once()
-
-            # when the camera answers again, the name is the one it has then
-            now.return_value = 1120.0
-            self.assertEqual('Side Door', await self._name({'name': 'Side Door'}))
-
-    async def test_the_answer_is_remembered_for_a_minute(self):
+    async def test_the_camera_is_asked_once_a_minute_at_most(self):
         # asking fetches all of the camera's settings, and a download can be many
         # requests, e.g. when it is resumed
-        answer = SimpleNamespace(error=None, body=b'{"name": "Front Door"}')
-        send = AsyncMock(return_value=answer)
-        with (
-            patch.object(remote, '_send_request', send),
-            patch.object(remote, 'time', return_value=1000.0) as now,
-        ):
-            await remote.get_camera_name(self._LOCAL_CONFIG)
-            now.return_value = 1059.0
-            self.assertEqual(
-                'Front Door', await remote.get_camera_name(self._LOCAL_CONFIG)
-            )
-            send.assert_awaited_once()
+        for body in ({'name': 'Front Door'}, {'enabled': True}):
+            with self.subTest(body=body):
+                remote._camera_names.clear()
+                send = AsyncMock(return_value=self._answer(body))
+                with (
+                    patch.object(remote, '_send_request', send),
+                    patch.object(remote, 'monotonic', return_value=1000.0) as now,
+                ):
+                    name = await remote.get_camera_name(self._LOCAL_CONFIG)
+                    now.return_value = 1059.0
+                    self.assertEqual(
+                        name, await remote.get_camera_name(self._LOCAL_CONFIG)
+                    )
+                    send.assert_awaited_once()
 
-            now.return_value = 1060.0
-            await remote.get_camera_name(self._LOCAL_CONFIG)
-            self.assertEqual(2, send.await_count)
+                    now.return_value = 1060.0
+                    await remote.get_camera_name(self._LOCAL_CONFIG)
+                    self.assertEqual(2, send.await_count)
+
+    async def test_the_last_known_name_is_kept_when_the_remote_cannot_be_asked(self):
+        # a movie that the hub still has is then downloaded under the same name as before
+        for message in ('Connection refused', ' '):
+            with (
+                self.subTest(message=message),
+                patch.object(remote, 'monotonic', return_value=1000.0) as now,
+            ):
+                remote._camera_names.clear()
+                self.assertEqual('Front Door', await self._name({'name': 'Front Door'}))
+
+                now.return_value = 1060.0
+                send = AsyncMock(return_value=self._no_answer(message))
+                with (
+                    patch.object(remote, '_send_request', send),
+                    self.assertLogs(level='ERROR'),
+                ):
+                    self.assertEqual(
+                        'Front Door', await remote.get_camera_name(self._LOCAL_CONFIG)
+                    )
+                    # the camera is left alone for a minute
+                    now.return_value = 1119.0
+                    self.assertEqual(
+                        'Front Door', await remote.get_camera_name(self._LOCAL_CONFIG)
+                    )
+                    send.assert_awaited_once()
+
+                # when the camera answers again, the name is the one it has then
+                now.return_value = 1120.0
+                self.assertEqual('Side Door', await self._name({'name': 'Side Door'}))
+
+    async def test_the_name_is_learned_whenever_the_settings_are_fetched(self):
+        # the hub fetches a camera's settings when its page is opened; a movie that
+        # is then only played keeps its name when it is downloaded later, also when
+        # the camera's motionEye has gone off in between
+        with patch.object(remote, 'monotonic', return_value=1000.0) as now:
+            with patch.object(
+                remote,
+                '_send_request',
+                AsyncMock(return_value=self._answer({'name': 'Front Door'})),
+            ):
+                await remote.get_config(self._LOCAL_CONFIG)
+
+            send = AsyncMock(return_value=self._no_answer())
+            with patch.object(remote, '_send_request', send):
+                # within a minute, the camera is not asked at all
+                now.return_value = 1059.0
+                self.assertEqual(
+                    'Front Door', await remote.get_camera_name(self._LOCAL_CONFIG)
+                )
+                send.assert_not_awaited()
+
+                # later it is asked, and when it does not answer, the name stays
+                now.return_value = 1060.0
+                with self.assertLogs(level='ERROR'):
+                    self.assertEqual(
+                        'Front Door', await remote.get_camera_name(self._LOCAL_CONFIG)
+                    )
+                send.assert_awaited_once()
 
     async def test_each_camera_has_its_own_name(self):
-        other = {**self._LOCAL_CONFIG, '@remote_camera_id': 3}
+        # also two motionEyes on one host, on the ports that a URL may leave out
+        cameras = {
+            'Front Door': self._LOCAL_CONFIG,
+            'Back Door': {**self._LOCAL_CONFIG, '@remote_camera_id': 3},
+            'On port 80': {**self._LOCAL_CONFIG, '@port': 80},
+            'On port 443': {**self._LOCAL_CONFIG, '@port': 443},
+            'On https': {**self._LOCAL_CONFIG, '@port': 443, '@scheme': 'https'},
+            'Under a path': {**self._LOCAL_CONFIG, '@path': '/cams'},
+            'On another host': {**self._LOCAL_CONFIG, '@host': 'cam2.example'},
+        }
+        for name, local_config in cameras.items():
+            self.assertEqual(name, await self._name({'name': name}, local_config))
 
-        self.assertEqual('Front Door', await self._name({'name': 'Front Door'}))
-        with patch.object(remote, 'get_config', AsyncMock()) as get_config:
-            get_config.return_value = SimpleNamespace(
-                error=None, remote_ui_config={'name': 'Back Door'}
-            )
-            self.assertEqual('Back Door', await remote.get_camera_name(other))
+        # none of them is asked again, and none got the name of another
+        for name, local_config in cameras.items():
+            with self.subTest(name=name):
+                self.assertEqual(
+                    name, await self._name({'name': 'asked'}, local_config)
+                )
+
+    async def test_an_answer_belongs_to_the_address_that_was_asked(self):
+        # the "Edit credentials" dialog changes the address of a camera in place, and
+        # an answer from the old address may arrive only after that
+        local_config = dict(self._LOCAL_CONFIG)
+
+        async def answer_late(request):
+            local_config['@host'] = 'new.example'
+            return self._answer({'name': 'Old Cam'})
+
+        with patch.object(remote, '_send_request', answer_late):
+            await remote.get_config(local_config)
+
+        self.assertEqual('New Cam', await self._name({'name': 'New Cam'}, local_config))
+
+    async def test_a_name_is_not_kept_longer_than_a_file_name_can_be(self):
+        self.assertEqual(255, len(await self._name({'name': 'x' * 5000})))
 
 
 class TestRemoteErrorAnswers(unittest.IsolatedAsyncioTestCase):
@@ -443,9 +516,6 @@ class TestRemoteVerifyCertificate(unittest.IsolatedAsyncioTestCase):
             headers=HTTPHeaders({'Content-Type': 'application/json'}),
         )
 
-    def setUp(self):
-        remote._camera_names.clear()  # get_camera_name remembers its answer
-
     async def _assert_every_request_verifies(self, local_config, expected):
         send = AsyncMock(return_value=self._answer())
         fetch = AsyncMock(return_value=self._answer())
@@ -459,6 +529,8 @@ class TestRemoteVerifyCertificate(unittest.IsolatedAsyncioTestCase):
                 with self.subTest(function=name):
                     send.reset_mock()
                     fetch.reset_mock()
+                    # a camera's name is remembered; forgotten, it is asked for
+                    remote._camera_names.clear()
                     await getattr(remote, name)(local_config, *args)
 
                     request = (send.call_args or fetch.call_args).args[0]

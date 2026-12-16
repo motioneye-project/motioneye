@@ -18,8 +18,8 @@ from __future__ import annotations
 import json
 import logging
 import re
-from math import isfinite
-from time import time
+from math import inf, isfinite
+from time import monotonic, time
 from urllib.parse import urlencode
 
 from tornado.httpclient import AsyncHTTPClient, HTTPRequest, HTTPResponse
@@ -224,6 +224,28 @@ async def list_cameras(local_config) -> utils.GetCamerasResponse:
         return utils.GetCamerasResponse(cameras, None)
 
 
+# what the remote cameras are called, to name the files downloaded from them:
+# {where the camera is asked: (when it was last asked, its name)}
+_camera_names: dict[tuple, tuple[float, str]] = {}
+
+
+def _camera_key(local_config) -> tuple:
+    """Where a remote camera is asked. No two cameras have this in common."""
+    scheme, host, port, _, path, camera_id, _ = _remote_params(local_config)
+
+    return scheme, host, str(port), path, camera_id
+
+
+def _remember_camera_name(key: tuple, name) -> None:
+    """Notes what a remote camera is called, and that it was asked just now. Without a
+    name, as when the camera did not answer, the name it had last is kept."""
+    if name is None:
+        name = _camera_names.get(key, (-inf, ''))[1]
+
+    # no file name can be longer than 255 characters, so nothing longer is kept
+    _camera_names[key] = (monotonic(), str(name)[:255])
+
+
 async def get_config(local_config) -> utils.GetConfigResponse:
     scheme, host, port, remote_secret, path, camera_id, verify = _remote_params(
         local_config
@@ -233,6 +255,8 @@ async def get_config(local_config) -> utils.GetConfigResponse:
         f'getting config for remote camera {camera_id} on {pretty_camera_url(local_config)}'
     )
 
+    # taken before waiting for the answer: the camera's address can be edited meanwhile
+    key = _camera_key(local_config)
     request = _make_request(
         scheme,
         host,
@@ -279,11 +303,10 @@ async def get_config(local_config) -> utils.GetConfigResponse:
         ):
             del response['streaming_password']
 
+        # this hub names downloaded files after the camera, see get_camera_name()
+        _remember_camera_name(key, response.get('name'))
+
         return utils.GetConfigResponse(remote_ui_config=response, error=None)
-
-
-# the names of remote cameras as last asked for: {the camera's URL: (when, name)}
-_camera_names: dict[str, tuple[float, str]] = {}
 
 
 async def get_camera_name(local_config) -> str:
@@ -291,17 +314,18 @@ async def get_camera_name(local_config) -> str:
     it was never found out.
 
     A hub needs it to name a downloaded file: what the hub itself stores about a remote
-    camera is its address, not its name. Asking means fetching all of the camera's
-    settings, so the camera is asked once a minute at most. When it cannot be asked,
-    the name it had last is kept."""
-    url = pretty_camera_url(local_config)
-    asked, name = _camera_names.get(url, (0.0, ''))
-    if time() - asked >= 60:
-        resp = await get_config(local_config)
-        answer = None if resp.error else resp.remote_ui_config.get('name')
-        if answer is not None:
-            name = str(answer)
-        _camera_names[url] = (time(), name)
+    camera is its address, not its name. The name comes with the camera's settings and
+    is remembered every time this hub fetches them, for example when its page is
+    opened. The camera is asked here only when that was a minute ago or longer. When
+    it does not answer, the name it had last is kept and it is left alone for a minute."""
+    key = _camera_key(local_config)
+    asked, name = _camera_names.get(key, (-inf, ''))
+    if monotonic() - asked >= 60:
+        resp = await get_config(local_config)  # remembers the name when it gets one
+        if resp.remote_ui_config is None:
+            _remember_camera_name(key, None)
+
+        name = _camera_names.get(key, (-inf, name))[1]
 
     return name
 

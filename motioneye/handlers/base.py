@@ -320,9 +320,10 @@ class BaseHandler(RequestHandler):
         """The name a movie or picture of a remote camera is downloaded as through this
         hub: after the camera, the folders and the file, as on the camera's own motionEye.
 
-        This hub knows the remote camera's address but not its name, so it asks the
-        camera's motionEye. Without an answer, the name starts with "Camera" and the
-        number that the camera has on this hub.
+        This hub knows the remote camera's address but not its name: the name comes
+        from the camera's motionEye, see remote.get_camera_name(). When it was never
+        found out, the name starts with "Camera" and the number that the camera has
+        on this hub.
 
         The camera is not asked when it is another hub that fetches the file through
         this one: that hub gives the file a name itself and does not use this one."""
