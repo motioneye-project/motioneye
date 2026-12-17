@@ -229,7 +229,7 @@
           {
             "name": "scheme",
             "in": "query",
-            "description": "With `proto=netcam`: `http`, `https`, `mjpeg` or `rtsp`.",
+            "description": "With `proto=netcam`: `http`, `https`, `mjpeg`, `rtsp` or `rtsps`.",
             "schema": {
               "type": "string",
               "default": "http"
@@ -305,7 +305,7 @@
             "schema": {
               "type": "boolean"
             },
-            "description": "With `proto=netcam` or `proto=mjpeg` and `scheme=https`: whether to check the camera's certificate in this test; checked when left out. Not saved.",
+            "description": "With `proto=netcam` and `scheme=https` or `rtsps`, or `proto=mjpeg` and `scheme=https`: whether to check the camera's certificate in this test; checked when left out. Not saved.",
             "deprecated": true
           }
         ]
@@ -346,7 +346,7 @@
                   "scheme": {
                     "type": "string",
                     "default": "http",
-                    "description": "With `proto=netcam`: `http`, `https`, `mjpeg`, `rtsp`, or `rtmp`."
+                    "description": "With `proto=netcam`: `http`, `https`, `mjpeg`, `rtsp`, `rtsps`, or `rtmp`."
                   },
                   "host": {
                     "type": "string",
@@ -378,7 +378,7 @@
                   },
                   "verify": {
                     "type": "boolean",
-                    "description": "With `proto=netcam` or `proto=mjpeg` and `scheme=https`: whether to check the camera's certificate in this test; checked when left out. Not saved."
+                    "description": "With `proto=netcam` and `scheme=https` or `rtsps`, or `proto=mjpeg` and `scheme=https`: whether to check the camera's certificate in this test; checked when left out. Not saved."
                   }
                 }
               }
