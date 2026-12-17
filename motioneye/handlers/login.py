@@ -21,6 +21,7 @@ import logging
 from hashlib import sha1
 from ipaddress import IPv4Network, IPv6Address, IPv6Network, ip_address, ip_network
 from math import ceil
+from re import fullmatch
 from secrets import compare_digest
 from time import monotonic
 from typing import Any
@@ -160,6 +161,16 @@ def verify_legacy_sha1_password(stored_hash, plaintext_password):
     return compare_digest(candidate, stored_hash)
 
 
+def verify_legacy_password(stored, password):
+    # motionEye 0.44 and older saved the admin password as its SHA1 hash and the
+    # normal one as plain text. A hash is checked only as a hash: the hash itself,
+    # as found in motion.conf or a backup, must not sign in.
+    if fullmatch('[0-9a-f]{40}', stored):
+        return verify_legacy_sha1_password(stored, password)
+
+    return compare_digest(password.encode(), stored.encode())
+
+
 def should_use_secure_cookie(handler):
     proto = handler.request.headers.get("X-Forwarded-Proto")
     if proto:
@@ -245,9 +256,7 @@ class LoginHandler(BaseHandler):
                     return
 
             elif hash_type == 'legacy':
-                if password != stored_hash and not verify_legacy_sha1_password(
-                    stored_hash, password
-                ):
+                if not verify_legacy_password(stored_hash, password):
                     self.set_status(401)
                     self.finish_json({'error': 'invalid credentials'})
                     return
