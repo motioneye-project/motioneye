@@ -852,7 +852,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Done; `error` is set when the test failed.",
+            "description": "Done; `error` is set when the test failed, or names the settings it needs and did not get, such as `missing smtp_server`.",
             "content": {
               "application/json": {
                 "schema": {

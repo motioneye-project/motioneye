@@ -45,6 +45,28 @@ from motioneye.utils.rtsp import test_rtsp_url
 
 __all__ = ('ConfigHandler',)
 
+# the settings that each test of a local camera reads, without a default
+_TEST_FIELDS = {
+    'upload_service': ['service'],
+    'email': [
+        'smtp_server',
+        'smtp_port',
+        'smtp_account',
+        'smtp_password',
+        'from',
+        'addresses',
+    ],
+    'telegram': ['api', 'chatid'],
+    'network_share': [
+        'server',
+        'share',
+        'smb_ver',
+        'username',
+        'password',
+        'root_directory',
+    ],
+}
+
 
 class ConfigHandler(BaseHandler):
     # fields visible to the normal/surveillance user
@@ -816,6 +838,11 @@ class ConfigHandler(BaseHandler):
         camera_config = config.get_camera(camera_id)
 
         if utils.is_local_motion_camera(camera_config):
+            missing = [f for f in _TEST_FIELDS.get(what, []) if f not in data]
+            if missing:
+                self.finish_json_with_error('missing ' + ', '.join(missing))
+                return
+
             if what == 'upload_service':
                 service_name = data['service']
                 ConfigHandler._upload_service_test_info = (self, service_name)
