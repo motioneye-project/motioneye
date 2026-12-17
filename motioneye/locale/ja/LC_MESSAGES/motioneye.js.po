@@ -116,652 +116,745 @@ msgstr "自動ホワイトバランス (色温度)"
 msgid "Zoom Absolute"
 msgstr "絶対ズーム"
 
-#: motioneye/static/js/main.js:390
+#: motioneye/static/js/main.js:392
 msgid "An error occurred. Refreshing is recommended."
 msgstr "エラーが発生しました。更新をお勧めします。"
 
-#: motioneye/static/js/main.js:418
+#: motioneye/static/js/main.js:415
+msgid "The browser did not open a new tab. Allow pop-ups for this page and try again."
+msgstr ""
+
+#: motioneye/static/js/main.js:442
 msgid "Sign in to Google in the new tab, and allow access."
 msgstr "新しいタブで Google にサインインし、アクセスを許可してください。"
 
-#: motioneye/static/js/main.js:419
+#: motioneye/static/js/main.js:443
 msgid "The tab then shows a page that cannot be loaded, at an address starting with http://127.0.0.1/. This is expected."
 msgstr "するとそのタブに、http://127.0.0.1/ で始まるアドレスの、読み込めないページが表示されます。これは想定どおりの動作です。"
 
-#: motioneye/static/js/main.js:420
+#: motioneye/static/js/main.js:444
 msgid "Copy the whole address from the address bar of that tab, and paste it as the authorization key."
 msgstr "そのタブのアドレスバーからアドレス全体をコピーし、認証キーとして貼り付けてください。"
 
-#: motioneye/static/js/main.js:426
+#: motioneye/static/js/main.js:450
 msgid "Testing the upload with the new key replaces the current Google authorization, even before the settings are applied."
 msgstr "新しいキーでアップロードをテストすると、設定を適用する前でも、現在の Google の認証が置き換えられます。"
 
-#: motioneye/static/js/main.js:430
+#: motioneye/static/js/main.js:454
 msgid "Obtaining the key from Google"
 msgstr "Google から認証キーを取得する"
 
-#: motioneye/static/js/main.js:486
+#: motioneye/static/js/main.js:510
 msgid "specialaj signoj ne rajtas en pasvorto"
 msgstr "パスワードに特殊文字は使用できません"
 
-#: motioneye/static/js/main.js:493
+#: motioneye/static/js/main.js:517
 msgid "use of colon (:) is not allowed in video streaming username"
 msgstr "ビデオストリーミングのユーザ名にコロン (:) は使用できません"
 
-#: motioneye/static/js/main.js:504
+#: motioneye/static/js/main.js:528
 msgid "video streaming authentication mode must be Basic or Digest when admin-only access is enabled"
 msgstr "管理者のみのアクセスを有効化している場合、ビデオストリーミングの認証モードは Basic または Digest でなければなりません"
 
-#: motioneye/static/js/main.js:511 motioneye/static/js/main.js:522
-#: motioneye/static/js/main.js:588 motioneye/static/js/ui.js:393
+#: motioneye/static/js/main.js:535 motioneye/static/js/main.js:546
+#: motioneye/static/js/main.js:629 motioneye/static/js/ui.js:414
 msgid "Ĉi tiu kampo estas deviga"
 msgstr "この項目は必須です"
 
-#: motioneye/static/js/main.js:515
+#: motioneye/static/js/main.js:539
 msgid "specialaj signoj ne rajtas en la nomo de kamerao"
 msgstr "カメラ名に特殊文字は使用できません"
 
-#: motioneye/static/js/main.js:527
+#: motioneye/static/js/main.js:551
 msgid "valoro devas esti multoblo de 8"
 msgstr "値は 8 の倍数でなければなりません"
 
-#: motioneye/static/js/main.js:534
+#: motioneye/static/js/main.js:558
 msgid "specialaj signoj ne rajtas en radika voja nomo"
 msgstr "ルートパス名に特殊文字は使用できません"
 
-#: motioneye/static/js/main.js:537
+#: motioneye/static/js/main.js:561
 msgid "dosieroj ne povas esti kreitaj rekte en la radiko de via sistemo"
 msgstr "システムルートに直接ファイルを作成することはできません"
 
-#: motioneye/static/js/main.js:544
+#: motioneye/static/js/main.js:568
 msgid "The configured storage device is not writable. Recordings cannot be saved until write access is restored."
 msgstr "設定されたストレージデバイスには書き込みできません。書き込みアクセスができるようになるまで、録画は保存されなくなります。"
 
-#: motioneye/static/js/main.js:551
+#: motioneye/static/js/main.js:575
 msgid "enigu validan retpoŝtadreson"
 msgstr "正しい電子メールアドレスを入力してください"
 
-#: motioneye/static/js/main.js:558
+#: motioneye/static/js/main.js:582
 msgid "enigu liston de koma apartaj validaj retpoŝtadresoj"
 msgstr "カンマ区切りで正しい電子メールアドレスのリストを入力してください"
 
-#: motioneye/static/js/main.js:565
+#: motioneye/static/js/main.js:590
+msgid "Leave the Topic ID blank to send to General."
+msgstr ""
+
+#: motioneye/static/js/main.js:593
+msgid "Enter the numeric ID from the topic link."
+msgstr ""
+
+#: motioneye/static/js/main.js:599
 msgid "specialaj signoj ne rajtas en dosiernomo"
 msgstr "ファイル名に特殊文字は使用できません"
 
-#: motioneye/static/js/main.js:592
+#: motioneye/static/js/main.js:606
+msgid "The encryption key must be 32 bytes in base64, as made by \"openssl rand 32 | base64\""
+msgstr ""
+
+#: motioneye/static/js/main.js:633
 msgid "enigu validan valoron"
 msgstr "有効な値を入力してください"
 
-#: motioneye/static/js/main.js:744
+#: motioneye/static/js/main.js:785
 msgid "Ĉi rekursie forigos ĉiujn dosierojn ĉeestantajn en la nuba dosierujo \""
 msgstr "これを有効にすると、クラウドフォルダ内にあるすべてのファイルを再帰的に削除します。\""
 
-#: motioneye/static/js/main.js:745
+#: motioneye/static/js/main.js:786
 msgid "\", ne nur tiuj alŝutitaj de motionEye!"
 msgstr "\"なお、 motionEye がアップロードしたもの以外も削除対象になります!"
 
-#: motioneye/static/js/main.js:754
+#: motioneye/static/js/main.js:795
 msgid "\"Purigi la nubon\" estis malŝaltita ĉar ĝi konfliktas kun \"Forigi Dosierojn Post Alŝuto\"."
 msgstr "\"アップロード後にファイルを削除\" が有効化されているため、 \"クラウドのクリーンアップ\" が無効化されています。"
 
-#: motioneye/static/js/main.js:846
+#: motioneye/static/js/main.js:894
 msgid "Ĉi rekursie forigos ĉiujn malnovajn amaskomunikilajn dosierojn en la dosierujo \""
 msgstr "これを有効にすると、フォルダ内にあるすべてのファイルを再帰的に削除します。\""
 
-#: motioneye/static/js/main.js:847
+#: motioneye/static/js/main.js:895
 msgid "\", ne nur tiuj kreitaj de motionEye!"
 msgstr "\"なお、 motionEye がアップロードしたもの以外も削除対象になります!"
 
-#: motioneye/static/js/main.js:931
+#: motioneye/static/js/main.js:982
 msgid "Ne eblas redakti la maskon sen valida kameraa bildo!"
 msgstr "有効なカメラ画像が無い場合、マスクを編集することはできません!"
 
-#: motioneye/static/js/main.js:2200
+#: motioneye/static/js/main.js:2277
 msgid "Propra"
 msgstr "独自設定"
 
-#: motioneye/static/js/main.js:2233
+#: motioneye/static/js/main.js:2310
 msgid "No write access"
 msgstr "書き込み許可がありません"
 
-#: motioneye/static/js/main.js:2247
+#: motioneye/static/js/main.js:2324
 msgid "Propra dosierindiko"
 msgstr "独自のファイルパス"
 
-#: motioneye/static/js/main.js:2249
+#: motioneye/static/js/main.js:2326
 msgid "Retan kunlokon"
 msgstr "オンラインコロケーション"
 
-#: motioneye/static/js/main.js:2573
+#: motioneye/static/js/main.js:2660
 msgid "Via retumilo ne efektivigas ĉi tiun funkcion!"
 msgstr "お使いのブラウザは、この機能を実装していません!"
 
-#: motioneye/static/js/main.js:2589
+#: motioneye/static/js/main.js:2676
 msgid "Apliki"
 msgstr "適用"
 
-#: motioneye/static/js/main.js:2616 motioneye/static/js/main.js:2900
-#: motioneye/static/js/main.js:2958 motioneye/static/js/main.js:3034
+#: motioneye/static/js/main.js:2703 motioneye/static/js/main.js:3126
+#: motioneye/static/js/main.js:3184 motioneye/static/js/main.js:3264
 msgid "Certigu, ke ĉiuj agordaj opcioj validas!"
 msgstr "すべての設定が正しいことをご確認ください!"
 
-#: motioneye/static/js/main.js:2670
+#: motioneye/static/js/main.js:2757
 msgid "Admin password updated. Please log in again."
 msgstr "管理者パスワードを更新しました。ログインし直してください。"
 
-#: motioneye/static/js/main.js:2702
+#: motioneye/static/js/main.js:2789
 msgid "Vere fermiti sistemon?"
 msgstr "システムを停止してよろしいですか？"
 
-#: motioneye/static/js/main.js:2714
+#: motioneye/static/js/main.js:2801
 msgid "Malŝaltita"
 msgstr "スイッチオフ"
 
-#: motioneye/static/js/main.js:2729
+#: motioneye/static/js/main.js:2816
 msgid "Ĉu vere restartigi ?"
 msgstr "再起動してよろしいですか？"
 
-#: motioneye/static/js/main.js:2743
+#: motioneye/static/js/main.js:2830
 msgid "La sistemo rekomencis!"
 msgstr "システムを再起動しました！"
 
-#: motioneye/static/js/main.js:2763 motioneye/static/js/main.js:3783
-#: motioneye/static/js/main.js:4131
+#: motioneye/static/js/main.js:2850 motioneye/static/js/main.js:4031
+#: motioneye/static/js/main.js:4397
 msgid "Bonvolu apliki unue la modifitajn agordojn!"
 msgstr "まずは変更した設定を適用してください！"
 
-#: motioneye/static/js/main.js:2768
+#: motioneye/static/js/main.js:2855
 msgid "Neniu fotilo por forigi!"
 msgstr "削除するカメラがありません！"
 
-#: motioneye/static/js/main.js:2774
+#: motioneye/static/js/main.js:2861
 msgid "Ĉu forigi kameraon "
 msgstr "カメラを削除してよろしいですか "
 
-#: motioneye/static/js/main.js:2802
+#: motioneye/static/js/main.js:2892 motioneye/static/js/main.js:2933
+msgid "Name"
+msgstr ""
+
+#: motioneye/static/js/main.js:2894
+msgid "what the key is for, such as Home Assistant"
+msgstr ""
+
+#: motioneye/static/js/main.js:2897 motioneye/static/js/main.js:2934
+msgid "Acts as"
+msgstr ""
+
+#: motioneye/static/js/main.js:2899 motioneye/static/js/main.js:2945
+msgid "Surveillance"
+msgstr ""
+
+#: motioneye/static/js/main.js:2900 motioneye/static/js/main.js:2945
+msgid "Admin"
+msgstr ""
+
+#: motioneye/static/js/main.js:2902
+msgid "A key can do what this user can do. Treat an admin key like the admin password."
+msgstr ""
+
+#: motioneye/static/js/main.js:2906
+msgid "Add Key"
+msgstr ""
+
+#: motioneye/static/js/main.js:2917
+msgid "never"
+msgstr ""
+
+#: motioneye/static/js/main.js:2928
+msgid "No API keys yet."
+msgstr ""
+
+#: motioneye/static/js/main.js:2935
+msgid "Ends in"
+msgstr ""
+
+#: motioneye/static/js/main.js:2936
+msgid "Last used"
+msgstr ""
+
+#: motioneye/static/js/main.js:2942
+msgid "Revoke"
+msgstr ""
+
+#: motioneye/static/js/main.js:2949
+msgid "Revoke this key? Anything using it will stop working."
+msgstr ""
+
+#: motioneye/static/js/main.js:2984
+msgid "Copy the key now: it will not be shown again. Send it as \"Authorization: Bearer <key>\", or as the password of HTTP basic auth."
+msgstr ""
+
+#: motioneye/static/js/main.js:2987
+msgid "New API Key"
+msgstr ""
+
+#: motioneye/static/js/main.js:3017
+msgid "API Keys"
+msgstr ""
+
+#: motioneye/static/js/main.js:3028
 msgid "Rezerva dosiero"
 msgstr "バックアップファイル"
 
-#: motioneye/static/js/main.js:2804
+#: motioneye/static/js/main.js:3030
 msgid "La rezervan dosieron, kiun vi antaŭe elŝutis."
 msgstr "以前にダウンロードしたバックアップファイルです。"
 
-#: motioneye/static/js/main.js:2833
+#: motioneye/static/js/main.js:3059
 msgid "Restaŭrigi Agordon"
 msgstr "設定の復元"
 
-#: motioneye/static/js/main.js:2845
+#: motioneye/static/js/main.js:3071
 msgid "Restaŭriganta agordon ..."
 msgstr "設定を復元しています..."
 
-#: motioneye/static/js/main.js:2852
+#: motioneye/static/js/main.js:3078
 msgid "La agordo restaŭrigis!"
 msgstr "設定を復元しました！"
 
-#: motioneye/static/js/main.js:2862 motioneye/static/js/main.js:2881
+#: motioneye/static/js/main.js:3088 motioneye/static/js/main.js:3107
 msgid "Malsukcesis restaŭri la agordon!"
 msgstr "設定の復元に失敗しました！"
 
-#: motioneye/static/js/main.js:2939
+#: motioneye/static/js/main.js:3165
 msgid "Aliri la alŝutan servon malsukcesis: "
 msgstr "アップロードサービスへのアクセスが失敗しました: "
 
-#: motioneye/static/js/main.js:2942
+#: motioneye/static/js/main.js:3168
 msgid "Aliri la alŝutan servon sukcesis!"
 msgstr "アップロードサービスへのアクセスに成功しました！"
 
-#: motioneye/static/js/main.js:2980
+#: motioneye/static/js/main.js:3206
 msgid "Sciiga retpoŝto fiaskis:"
 msgstr "通知メールの送信に失敗しました:"
 
-#: motioneye/static/js/main.js:2983
+#: motioneye/static/js/main.js:3209
 msgid "Notification email succeeded!"
 msgstr "通知メールの送信に成功しました！"
 
-#: motioneye/static/js/main.js:2999
+#: motioneye/static/js/main.js:3225
 msgid "Certiĝu, ke ĉiuj agordaj opcioj estas validaj!"
 msgstr "すべての設定が正しいことをご確認ください！"
 
-#: motioneye/static/js/main.js:3015
+#: motioneye/static/js/main.js:3245
 msgid "Sciiga Telegramo fiaskis:"
 msgstr "Telegram の通知送信に失敗しました:"
 
-#: motioneye/static/js/main.js:3018
+#: motioneye/static/js/main.js:3248
 msgid "Sciiga Telegramo sukcesis!"
 msgstr "Telegram の通知送信に成功しました！"
 
-#: motioneye/static/js/main.js:3054
+#: motioneye/static/js/main.js:3284
 msgid "Aliro al retdividado fiaskis: "
 msgstr "ネットワーク共有へのアクセスに失敗しました: "
 
-#: motioneye/static/js/main.js:3057
+#: motioneye/static/js/main.js:3287
 msgid "Aliro al retdividado sukcesis!"
 msgstr "ネットワーク共有へのアクセスに成功しました！"
 
-#: motioneye/static/js/main.js:3081
+#: motioneye/static/js/main.js:3311
 msgid "Ĉu vere forigi ĉi tiun dosieron?"
 msgstr "このファイルを削除してよろしいですか？"
 
-#: motioneye/static/js/main.js:3105
+#: motioneye/static/js/main.js:3335
 msgid "Ĉu vere forigi ĉiujn bildojn de \"%(group)s\"?"
 msgstr "\"%(group)s\" のすべての画像を削除してよろしいですか？"
 
-#: motioneye/static/js/main.js:3108
+#: motioneye/static/js/main.js:3338
 msgid "Ĉu vere forigi ĉiujn filmojn de \"%(group)s\"?"
 msgstr "\"%(group)s\" のすべての映像を削除してよろしいですか？"
 
-#: motioneye/static/js/main.js:3113
+#: motioneye/static/js/main.js:3343
 msgid "Ĉu vere forigi ĉiujn ne grupigitajn bildojn?"
 msgstr "グループ化されていないすべての画像を削除してよろしいですか？"
 
-#: motioneye/static/js/main.js:3116
+#: motioneye/static/js/main.js:3346
 msgid "Ĉu vere forigi ĉiujn ne grupigitajn filmojn?"
 msgstr "グループ化されていないすべての映像を削除してよろしいですか？"
 
-#: motioneye/static/js/main.js:3212
+#: motioneye/static/js/main.js:3442
 msgid "aldonadi kameraon..."
 msgstr "カメラを追加しています..."
 
-#: motioneye/static/js/main.js:3456 motioneye/static/js/main.js:3805
-#: motioneye/static/js/main.js:4144
+#: motioneye/static/js/main.js:3686 motioneye/static/js/main.js:4053
+#: motioneye/static/js/main.js:4410
 msgid "Uzantnomo"
 msgstr "ユーザ名"
 
-#: motioneye/static/js/main.js:3461 motioneye/static/js/main.js:3810
-#: motioneye/static/js/main.js:4149
+#: motioneye/static/js/main.js:3691 motioneye/static/js/main.js:4058
+#: motioneye/static/js/main.js:4415
 msgid "Pasvorto"
 msgstr "パスワード"
 
-#: motioneye/static/js/main.js:3473
+#: motioneye/static/js/main.js:3696
+msgid "Remember me"
+msgstr ""
+
+#: motioneye/static/js/main.js:3698
+msgid "keeps you logged in after the browser is closed: for 24 hours as the admin, for 30 days as the surveillance user"
+msgstr ""
+
+#: motioneye/static/js/main.js:3712
 msgid "Please login to continue."
 msgstr "続行するにはログインしてください。"
 
-#: motioneye/static/js/main.js:3477 motioneye/static/js/main.js:3481
+#: motioneye/static/js/main.js:3716 motioneye/static/js/main.js:3720
 msgid "Ensaluti"
 msgstr "ログイン"
 
-#: motioneye/static/js/main.js:3480 motioneye/static/js/ui.js:737
-#: motioneye/static/js/ui.js:744
+#: motioneye/static/js/main.js:3719 motioneye/static/js/ui.js:758
+#: motioneye/static/js/ui.js:765
 msgid "Nuligi"
 msgstr "キャンセル"
 
-#: motioneye/static/js/main.js:3508
+#: motioneye/static/js/main.js:3749
 msgid "Your account requires a password to be set. Please contact the administrator to set a password for your account."
 msgstr "お使いのアカウントにパスワードを設定する必要があります。管理者に連絡して、パスワードの設定を依頼してください。"
 
-#: motioneye/static/js/main.js:3521
+#: motioneye/static/js/main.js:3762
 msgid "Please set a password for your account."
 msgstr "アカウントに対するパスワードを設定してください。"
 
-#: motioneye/static/js/main.js:3538
+#: motioneye/static/js/main.js:3779
 msgid "Login failed."
 msgstr "ログインが失敗しました。"
 
-#: motioneye/static/js/main.js:3541
+#: motioneye/static/js/main.js:3782
 msgid "Too many failed login attempts. Try again in %(seconds)s s."
 msgstr "ログイン試行が多すぎます。 %(seconds) 秒経過するまでお待ちください。"
 
-#: motioneye/static/js/main.js:3575
+#: motioneye/static/js/main.js:3816
 msgid "Vi abortis la filmeton."
 msgstr "映像を停止しました。"
 
-#: motioneye/static/js/main.js:3578
+#: motioneye/static/js/main.js:3819
 msgid "Reto eraro okazis."
 msgstr "ネットワークエラーが発生しました。"
 
-#: motioneye/static/js/main.js:3581
+#: motioneye/static/js/main.js:3822
 msgid "Malkodado-eraro aŭ neprogresinta funkcio."
 msgstr "デコード時のエラーが発生したか、必要な機能が実装されていません。"
 
-#: motioneye/static/js/main.js:3584
+#: motioneye/static/js/main.js:3825
 msgid "Formato ne subtenata aŭ neatingebla/netaŭga por ludado."
 msgstr "サポートされていない形式、もしくは再生が利用できない／再生に対応していない形式です。"
 
-#: motioneye/static/js/main.js:3587
+#: motioneye/static/js/main.js:3828
 msgid "Nekonata eraro okazis."
 msgstr "不明なエラーが発生しました。"
 
-#: motioneye/static/js/main.js:3590
+#: motioneye/static/js/main.js:3831
 msgid "Eraro : "
 msgstr "エラー: "
 
-#: motioneye/static/js/main.js:3595
+#: motioneye/static/js/main.js:3836
 msgid "antaŭa bildo"
 msgstr "前の画像"
 
-#: motioneye/static/js/main.js:3600
+#: motioneye/static/js/main.js:3841
 msgid "ludi"
 msgstr "再生"
 
-#: motioneye/static/js/main.js:3603
+#: motioneye/static/js/main.js:3844
 msgid "ludi * 5 kaj enĉenigi"
 msgstr "5 倍速で再生して繋げる"
 
-#: motioneye/static/js/main.js:3608
+#: motioneye/static/js/main.js:3849
 msgid "sekva bildo"
 msgstr "次の画像"
 
-#: motioneye/static/js/main.js:3736
+#: motioneye/static/js/main.js:3984
 msgid "Fermi"
 msgstr "閉じる"
 
-#: motioneye/static/js/main.js:3737 motioneye/static/js/main.js:4427
+#: motioneye/static/js/main.js:3985 motioneye/static/js/main.js:4693
 msgid "Elŝuti"
 msgstr "ダウンロード"
 
-#: motioneye/static/js/main.js:3745 motioneye/static/js/main.js:4430
+#: motioneye/static/js/main.js:3993 motioneye/static/js/main.js:4696
 msgid "Forigi"
 msgstr "削除"
 
-#: motioneye/static/js/main.js:3789
+#: motioneye/static/js/main.js:4037
 msgid "Kamerao tipo"
 msgstr "カメラタイプ"
 
-#: motioneye/static/js/main.js:3791
+#: motioneye/static/js/main.js:4039
 msgid "Loka V4L2-kamerao"
 msgstr "ローカル V4L2 カメラ"
 
-#: motioneye/static/js/main.js:3792
+#: motioneye/static/js/main.js:4040
 msgid "Loka MMAL-kamerao"
 msgstr "ローカル MMAL カメラ"
 
-#: motioneye/static/js/main.js:3793
+#: motioneye/static/js/main.js:4041
 msgid "Reta kamerao"
 msgstr "Web カメラ"
 
-#: motioneye/static/js/main.js:3794
+#: motioneye/static/js/main.js:4042
 msgid "Fora motionEye kamerao"
 msgstr "リモートの motionEye カメラ"
 
-#: motioneye/static/js/main.js:3795
+#: motioneye/static/js/main.js:4043
 msgid "Simpla MJPEG-kamerao"
 msgstr "シンプルな MJPEG カメラ"
 
-#: motioneye/static/js/main.js:3797
+#: motioneye/static/js/main.js:4045
 msgid "la speco de kamerao, kiun vi volas aldoni"
 msgstr "追加したいカメラの種類"
 
-#: motioneye/static/js/main.js:3800 motioneye/static/js/main.js:4136
+#: motioneye/static/js/main.js:4048 motioneye/static/js/main.js:4402
 msgid "URL"
 msgstr "URL"
 
-#: motioneye/static/js/main.js:3801 motioneye/static/js/main.js:4137
+#: motioneye/static/js/main.js:4049 motioneye/static/js/main.js:4403
 msgid "http://ekzemplo.com:8765/cams/..."
 msgstr "http://example.com:8765/cams/..."
 
-#: motioneye/static/js/main.js:3802 motioneye/static/js/main.js:4138
+#: motioneye/static/js/main.js:4050 motioneye/static/js/main.js:4404
 msgid "la kameraa URL (ekz. http://ekzemplo.com:8080/cam/)"
 msgstr "カメラ URL (例: http://example.com:80/cam/)"
 
-#: motioneye/static/js/main.js:3806 motioneye/static/js/main.js:4145
+#: motioneye/static/js/main.js:4054 motioneye/static/js/main.js:4411
 msgid "uzantnomo..."
 msgstr "ユーザー名..."
 
-#: motioneye/static/js/main.js:3807
+#: motioneye/static/js/main.js:4055
 msgid "la uzantnomo por la URL, se bezonata (ekz. administranto)"
 msgstr "URL のユーザー名 (管理者アカウントなど, 必要であれば)"
 
-#: motioneye/static/js/main.js:3811 motioneye/static/js/main.js:4150
+#: motioneye/static/js/main.js:4059 motioneye/static/js/main.js:4416
 msgid "pasvorto..."
 msgstr "パスワード..."
 
-#: motioneye/static/js/main.js:3812
+#: motioneye/static/js/main.js:4060
 msgid "la pasvorto por la URL, se bezonata"
 msgstr "URL のパスワード (必要であれば)"
 
-#: motioneye/static/js/main.js:3815 motioneye/static/js/main.js:4157
-msgid "Remote Secret"
-msgstr "リモートシークレット"
-
-#: motioneye/static/js/main.js:3816 motioneye/static/js/main.js:4158
-msgid "remote secret..."
-msgstr "リモートシークレット..."
-
-#: motioneye/static/js/main.js:3817
-msgid "the client secret of the remote motionEye server. Find this value in the Client Secret field of the remote server's general settings."
-msgstr "接続先の motionEye サーバでのクライアントシークレットです。この値は、接続先の motionEye サーバの一般設定内に書かれています。"
-
-#: motioneye/static/js/main.js:3820 motioneye/static/js/main.js:4162
+#: motioneye/static/js/main.js:4063 motioneye/static/js/main.js:4073
+#: motioneye/static/js/main.js:4428
 msgid "Verify certificate"
 msgstr "証明書の確認"
 
-#: motioneye/static/js/main.js:3822 motioneye/static/js/main.js:4164
+#: motioneye/static/js/main.js:4065
+msgid "check the camera's TLS certificate against the trusted authorities of this system when it is tested here; turn this off only for a camera with a self-signed certificate that you trust; the test is then still encrypted, but the camera is not authenticated; this is not saved, it applies to the test in this dialog only"
+msgstr ""
+
+#: motioneye/static/js/main.js:4068 motioneye/static/js/main.js:4423
+msgid "Remote Secret"
+msgstr "リモートシークレット"
+
+#: motioneye/static/js/main.js:4069 motioneye/static/js/main.js:4424
+msgid "remote secret..."
+msgstr "リモートシークレット..."
+
+#: motioneye/static/js/main.js:4070
+msgid "the client secret of the remote motionEye server. Find this value in the Client Secret field of the remote server's general settings."
+msgstr "接続先の motionEye サーバでのクライアントシークレットです。この値は、接続先の motionEye サーバの一般設定内に書かれています。"
+
+#: motioneye/static/js/main.js:4075 motioneye/static/js/main.js:4430
 msgid "check the remote motionEye's TLS certificate against the trusted authorities of this system; turn this off only for a remote with a self-signed certificate that you trust; the connection is then still encrypted, but the remote is not authenticated"
 msgstr "このシステムに設定されている信頼済み証明機関を利用して、接続先の motionEye の TLS 証明書を確認します。接続先の証明書が確実に信頼できる自己署名証明書である場合に限り、この項目をオフにしてください。この場合、従来どおり通信は暗号化されますが、接続先を認証せずに接続することになります"
 
-#: motioneye/static/js/main.js:3825
+#: motioneye/static/js/main.js:4078
 msgid "Kamerao"
 msgstr "カメラ"
 
-#: motioneye/static/js/main.js:3827
+#: motioneye/static/js/main.js:4080
 msgid "la kameraon, kiun vi volas aldoni"
 msgstr "追加したいカメラ"
 
-#: motioneye/static/js/main.js:3868
+#: motioneye/static/js/main.js:4124
 msgid "Fora motionEye kamerao estas kameraoj instalitaj malantaŭ alia servilo de MotionEye. Aldonante ilin ĉi tie permesos vin rigardi kaj administri ilin de malproksime."
 msgstr "リモートの motionEye カメラとは、リモートの motionEye サーバ内に設定されているカメラのことを指します。ここではそのようなカメラを追加して、映像の表示や管理などを行うことができます。"
 
-#: motioneye/static/js/main.js:3881
+#: motioneye/static/js/main.js:4137
 msgid "Retaj kameraoj (aŭ IP-kameraoj) estas aparatoj, kiuj denaske fluas RTSP/RTMP aŭ MJPEG-filmetojn aŭ simplajn JPEG-bildojn. Konsultu la manlibron de via aparato por ekscii la ĝustan URL RTSP, RTMP, MJPEG aŭ JPEG."
 msgstr "オンラインカメラ (IP カメラとも言います) とは、RTSP, RTMP, MJPEG などの形式でストリーミング機能を提供したり、単純に JPEG 形式で画像を提供するカメラのことを指します。 RTSP, RTMP, MJPEG, JPEG などの各形式に対応する URL を知るには、カメラのマニュアルをお読みください。"
 
-#: motioneye/static/js/main.js:3886
+#: motioneye/static/js/main.js:4142
 msgid "Lokaj MMAL-kameraoj estas aparatoj konektitaj rekte al via motionEye-sistemo. Ĉi tiuj estas kutime kart-specifaj kameraoj."
 msgstr "ローカル MMAL カメラとは、この motionEye システムに直接接続されているカメラのことを指します。通常はボード固有のカメラになります。"
 
-#: motioneye/static/js/main.js:3899
+#: motioneye/static/js/main.js:4155
 msgid "Aldonante vian aparaton kiel simplan MJPEG-kameraon anstataŭ kiel retan kameraon plibonigos la fotografaĵon, sed neniu moviĝo-detekto, bilda kaptado aŭ registrado de filmoj estos disponebla por ĝi. La kamerao devas esti alirebla por via servilo kaj via retumilo. Ĉi tiu tipo de kamerao ne kongruas kun Internet Explorer."
 msgstr "カメラをオンラインカメラではなく単純な MJPEG カメラとして追加すると画像品質が向上しますが、モーション検出、画像キャプチャ、および映像の録画はすべて利用できなくなります。また、このサーバーとお使いのブラウザの両方から、カメラにアクセスできるようにする必要があります。 このタイプのカメラは Internet Explorer をお使いの場合は利用できません。"
 
-#: motioneye/static/js/main.js:3904
+#: motioneye/static/js/main.js:4160
 msgid "Lokaj V4L2-kameraoj estas kameraaj aparatoj konektitaj rekte al via motionEye-sistemo, kutime per USB."
 msgstr "ローカル V4L2 カメラとは、一般的には USB などで motionEye サーバに直接接続されているカメラのことを指します。"
 
-#: motioneye/static/js/main.js:4059
+#: motioneye/static/js/main.js:4325
 msgid "Aldonadi kameraon..."
 msgstr "カメラを追加しています..."
 
-#: motioneye/static/js/main.js:4146 motioneye/static/js/main.js:4151
+#: motioneye/static/js/main.js:4412 motioneye/static/js/main.js:4417
 msgid "leave both empty to keep the current username and password"
 msgstr "現在設定されているユーザ名とパスワードを維持したい場合は、両方とも何も指定しないでください"
 
-#: motioneye/static/js/main.js:4159
+#: motioneye/static/js/main.js:4425
 msgid "leave empty to keep the current remote secret"
 msgstr "現在のリモートシークレットを維持したい場合は、何も指定しないでください"
 
-#: motioneye/static/js/main.js:4193
+#: motioneye/static/js/main.js:4459
 msgid "Edit connection information"
 msgstr "接続情報の編集"
 
-#: motioneye/static/js/main.js:4247
+#: motioneye/static/js/main.js:4513
 msgid "Grupo"
 msgstr "グループ"
 
-#: motioneye/static/js/main.js:4251
+#: motioneye/static/js/main.js:4517
 msgid "Inkluzivi foton prenitan ĉiun"
 msgstr "写真撮影間隔"
 
-#: motioneye/static/js/main.js:4254
+#: motioneye/static/js/main.js:4520
 msgid "sekundo"
 msgstr "秒"
 
-#: motioneye/static/js/main.js:4255
+#: motioneye/static/js/main.js:4521
 msgid "5 sekundoj"
 msgstr "5 秒"
 
-#: motioneye/static/js/main.js:4256
+#: motioneye/static/js/main.js:4522
 msgid "10 sekundoj"
 msgstr "10 秒"
 
-#: motioneye/static/js/main.js:4257
+#: motioneye/static/js/main.js:4523
 msgid "30 sekundoj"
 msgstr "30 秒"
 
-#: motioneye/static/js/main.js:4258
+#: motioneye/static/js/main.js:4524
 msgid "minuto"
 msgstr "分"
 
-#: motioneye/static/js/main.js:4259
+#: motioneye/static/js/main.js:4525
 msgid "5 minutoj"
 msgstr "5 分"
 
-#: motioneye/static/js/main.js:4260
+#: motioneye/static/js/main.js:4526
 msgid "10 minutoj"
 msgstr "10 分"
 
-#: motioneye/static/js/main.js:4261
+#: motioneye/static/js/main.js:4527
 msgid "30 minutoj"
 msgstr "30 分"
 
-#: motioneye/static/js/main.js:4262
+#: motioneye/static/js/main.js:4528
 msgid "horo"
 msgstr "時"
 
-#: motioneye/static/js/main.js:4265
+#: motioneye/static/js/main.js:4531
 msgid "Elektu la intervalon de tempo inter du elektitaj bildoj."
 msgstr "写真の撮影間隔を設定してください。"
 
-#: motioneye/static/js/main.js:4268
+#: motioneye/static/js/main.js:4534
 msgid "Filmo framfrekvenco"
 msgstr "映像フレームレート"
 
-#: motioneye/static/js/main.js:4270
+#: motioneye/static/js/main.js:4536
 msgid "Elektu kiom rapide vi volas ke la akselita video estu."
 msgstr "映像の速さを指定してください。"
 
-#: motioneye/static/js/main.js:4280
+#: motioneye/static/js/main.js:4546
 msgid "Konsiderante la grandan nombron da bildoj, krei vian video povus daŭri iom da tempo!"
 msgstr "多数の画像が存在する場合、映像の生成には時間がかかります！"
 
-#: motioneye/static/js/main.js:4297
+#: motioneye/static/js/main.js:4563
 msgid "Krei akselita video"
 msgstr "高速化した映像を作成する"
 
-#: motioneye/static/js/main.js:4306
+#: motioneye/static/js/main.js:4572
 msgid "Filmo kreanta en progreso..."
 msgstr "映像を生成しています..."
 
-#: motioneye/static/js/main.js:4554
+#: motioneye/static/js/main.js:4820
 msgid "Zipitaj"
 msgstr "zip 圧縮"
 
-#: motioneye/static/js/main.js:4563
+#: motioneye/static/js/main.js:4829
 msgid "Akselita video"
 msgstr "高速化した映像"
 
-#: motioneye/static/js/main.js:4574
+#: motioneye/static/js/main.js:4840
 msgid "Forigi ĉiujn"
 msgstr "すべてを削除"
 
-#: motioneye/static/js/main.js:4716
+#: motioneye/static/js/main.js:4982
 msgid "Bildoj prenitaj de "
 msgstr "写真撮影 "
 
-#: motioneye/static/js/main.js:4719
+#: motioneye/static/js/main.js:4985
 msgid "Filmoj registritaj de "
 msgstr "映像撮影 "
 
-#: motioneye/static/js/main.js:4777
+#: motioneye/static/js/main.js:5043
 msgid "drag to move around"
 msgstr "ドラッグで移動できます"
 
-#: motioneye/static/js/main.js:4788
+#: motioneye/static/js/main.js:5054
 msgid "montru ĉi tiun fotilon plenekranan"
 msgstr "このカメラをフルスクリーンで表示"
 
-#: motioneye/static/js/main.js:4789
+#: motioneye/static/js/main.js:5055
 msgid "montri ĉiujn fotilojn"
 msgstr "すべてのカメラを表示"
 
-#: motioneye/static/js/main.js:4790
+#: motioneye/static/js/main.js:5056
 msgid "montru nur ĉi tiun fotilon"
 msgstr "このカメラのみを表示"
 
-#: motioneye/static/js/main.js:4791
+#: motioneye/static/js/main.js:5057
 msgid "malfermaj bildoj retumilo"
 msgstr "画像ブラウザを開く"
 
-#: motioneye/static/js/main.js:4792
+#: motioneye/static/js/main.js:5058
 msgid "malferma videoj retumilo"
 msgstr "ビデオブラウザを開く"
 
-#: motioneye/static/js/main.js:4793
+#: motioneye/static/js/main.js:5059
 msgid "agordi ĉi tiun kameraon"
 msgstr "このカメラを設定"
 
-#: motioneye/static/js/main.js:4809
+#: motioneye/static/js/main.js:5075
 msgid "preni instantaron"
 msgstr "スナップショットを撮影"
 
-#: motioneye/static/js/main.js:4810 motioneye/static/js/main.js:5192
+#: motioneye/static/js/main.js:5076 motioneye/static/js/main.js:5458
 msgid "start a motion event"
 msgstr "モーションイベント開始"
 
-#: motioneye/static/js/main.js:4811 motioneye/static/js/main.js:5198
+#: motioneye/static/js/main.js:5077 motioneye/static/js/main.js:5464
 msgid "pause motion detection"
 msgstr "モーション検出一時停止"
 
-#: motioneye/static/js/main.js:5187
+#: motioneye/static/js/main.js:5453
 msgid "stop the motion event"
 msgstr "モーションイベント停止"
 
-#: motioneye/static/js/main.js:5202
+#: motioneye/static/js/main.js:5468
 msgid "start motion detection"
 msgstr "モーション検出開始"
 
-#: motioneye/static/js/main.js:5327
+#: motioneye/static/js/main.js:5593
 msgid "Vi ankoraŭ ne agordis iun kameraon. Alklaku ĉi tie por aldoni unu ..."
 msgstr "まだ何もカメラを設定していません。こちらをクリックするとカメラを追加することができます..."
 
-#: motioneye/static/js/ui.js:357
+#: motioneye/static/js/ui.js:378
 msgid "enter a valid value"
 msgstr "正しい値を入力してください"
 
-#: motioneye/static/js/ui.js:416
+#: motioneye/static/js/ui.js:437
 msgid "enigu nombron"
 msgstr "数値を入力してください"
 
-#: motioneye/static/js/ui.js:419
+#: motioneye/static/js/ui.js:440
 msgid "enigu entjeran nombron"
 msgstr "整数で数値を入力してください"
 
-#: motioneye/static/js/ui.js:423
+#: motioneye/static/js/ui.js:444
 msgid " inter "
 msgstr " 〜 "
 
-#: motioneye/static/js/ui.js:423
+#: motioneye/static/js/ui.js:444
 msgid " kaj "
 msgstr " および "
 
-#: motioneye/static/js/ui.js:426
+#: motioneye/static/js/ui.js:447
 msgid " pli ol "
 msgstr " 下記以上 "
 
-#: motioneye/static/js/ui.js:431
+#: motioneye/static/js/ui.js:452
 msgid " malpli ol "
 msgstr " 下記以下 "
 
-#: motioneye/static/js/ui.js:475
+#: motioneye/static/js/ui.js:496
 msgid "enigu validan tempon en la sekva formato: HH:MM"
 msgstr "HH:MM 形式で正しい時刻を入力してください"
 
-#: motioneye/static/js/ui.js:484
+#: motioneye/static/js/ui.js:505
 msgid "enigu validan URL (ekz. http://ekzemplo.com:8080/cams/)"
 msgstr "正しい URL を入力してください (例: http://example.com:80/cams/)"
 
-#: motioneye/static/js/ui.js:685
+#: motioneye/static/js/ui.js:706
 msgid "fermi"
 msgstr "閉じる"
 
-#: motioneye/static/js/ui.js:731 motioneye/static/js/ui.js:738
+#: motioneye/static/js/ui.js:752 motioneye/static/js/ui.js:759
 msgid "Ne"
 msgstr "いいえ"
 
-#: motioneye/static/js/ui.js:732 motioneye/static/js/ui.js:739
+#: motioneye/static/js/ui.js:753 motioneye/static/js/ui.js:760
 msgid "Jes"
 msgstr "はい"
 
-#: motioneye/static/js/ui.js:745 motioneye/static/js/ui.js:750
+#: motioneye/static/js/ui.js:766 motioneye/static/js/ui.js:771
 msgid "Bone"
 msgstr "Ok"
