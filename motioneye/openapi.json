@@ -1759,7 +1759,14 @@
             }
           },
           "400": {
-            "$ref": "#/components/responses/NotForThisCamera"
+            "description": "`interval` or `framerate` is not a whole number of 1 or more, or the camera is an MJPEG camera, which has no pictures here.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           },
           "403": {
             "$ref": "#/components/responses/Unauthorized"
@@ -1801,7 +1808,8 @@
             "in": "query",
             "description": "Seconds between the pictures used.",
             "schema": {
-              "type": "integer"
+              "type": "integer",
+              "minimum": 1
             }
           },
           {
@@ -1809,7 +1817,8 @@
             "in": "query",
             "description": "Frames per second of the movie.",
             "schema": {
-              "type": "integer"
+              "type": "integer",
+              "minimum": 1
             }
           },
           {
