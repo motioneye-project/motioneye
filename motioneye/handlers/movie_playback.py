@@ -145,6 +145,10 @@ class MoviePlaybackHandler(StaticFileHandler, BaseHandler):
         return path
 
     def validate_absolute_path(self, root, absolute_path):
+        # as StaticFileHandler does, else opening the file ends with a 500
+        if not os.path.isfile(absolute_path):
+            raise HTTPError(404, 'no such movie')
+
         return absolute_path
 
     def get_content_type(self):
