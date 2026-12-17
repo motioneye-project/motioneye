@@ -46,6 +46,9 @@ def _write_cache_file(tmpfile: str, data: bytes) -> None:
 # support fetching movies with authentication
 class MoviePlaybackHandler(StaticFileHandler, BaseHandler):
     tmpdir: str = gettempdir() + '/MotionEye'
+    # True for a download, False for playback: only a download tells the browser what
+    # to call the file it saves
+    names_the_file: bool = False
 
     @BaseHandler.auth()
     @BaseHandler.peer_allowed()
@@ -76,13 +79,11 @@ class MoviePlaybackHandler(StaticFileHandler, BaseHandler):
 
         logging.debug(f'downloading movie {filename} of camera {camera_id}')
 
-        self.pretty_filename = os.path.basename(filename)
-
         if utils.is_local_motion_camera(camera_config):
-            filename = mediafiles.get_media_path(camera_config, filename)
-            self.pretty_filename = (
-                camera_config['camera_name'] + '_' + self.pretty_filename
+            self.pretty_filename = utils.download_name(
+                camera_config['camera_name'], filename
             )
+            filename = mediafiles.get_media_path(camera_config, filename)
             await StaticFileHandler.get(self, filename, include_body=include_body)
             return
 
@@ -115,6 +116,11 @@ class MoviePlaybackHandler(StaticFileHandler, BaseHandler):
             # cached movie is complete, update the timestamp so it's not flushed
             mtime: float = os.stat(tmpfile).st_mtime
             os.utime(tmpfile, (time(), mtime))
+            if self.names_the_file:
+                self.pretty_filename = await self.remote_download_name(
+                    camera_config, camera_id, filename
+                )
+
             await StaticFileHandler.get(self, tmpfile, include_body=include_body)
             return
 
@@ -149,6 +155,8 @@ class MoviePlaybackHandler(StaticFileHandler, BaseHandler):
 
 
 class MovieDownloadHandler(MoviePlaybackHandler):
+    names_the_file = True
+
     def set_extra_headers(self, filename) -> None:
         if self.get_status() in (200, 304):
             self.set_header(

@@ -401,7 +401,9 @@ class PictureHandler(BaseHandler):
         if utils.is_local_motion_camera(camera_config):
             content = mediafiles.get_media_content(camera_config, filename)
 
-            pretty_filename = camera_config['camera_name'] + '_' + basename(filename)
+            pretty_filename = utils.download_name(
+                camera_config['camera_name'], filename
+            )
             self.set_header('Content-Type', 'image/jpeg')
             self.set_header(
                 'Content-Disposition', 'attachment; filename=' + pretty_filename + ';'
@@ -422,9 +424,9 @@ class PictureHandler(BaseHandler):
                 )
                 return
 
-            pretty_filename = basename(
-                filename
-            )  # no camera name available w/o additional request
+            pretty_filename = await self.remote_download_name(
+                camera_config, camera_id, filename
+            )
             self.set_header('Content-Type', 'image/jpeg')
             self.set_header(
                 'Content-Disposition', 'attachment; filename=' + pretty_filename + ';'

@@ -1418,7 +1418,7 @@
         ],
         "responses": {
           "200": {
-            "description": "The picture.",
+            "description": "The picture, as an attachment. It is named after the camera, the folders and the file, e.g. `Camera1_2026-12-13_10-20-30.jpg` for `2026-12-13/10-20-30.jpg`.",
             "content": {
               "image/jpeg": {
                 "schema": {
@@ -2027,7 +2027,7 @@
         ],
         "responses": {
           "200": {
-            "description": "The movie, as an attachment.",
+            "description": "The movie, as an attachment. It is named after the camera, the folders and the file, e.g. `Camera1_2026-12-13_10-20-30.mp4` for `2026-12-13/10-20-30.mp4`.",
             "content": {
               "video/*": {
                 "schema": {

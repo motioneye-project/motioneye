@@ -164,7 +164,11 @@ class RemoteMediaExtensionTest(RemoteCameraTestCase):
                 client = patch.object(
                     remote, 'AsyncHTTPClient', return_value=SimpleNamespace(fetch=fetch)
                 )
-                with client:
+                # a download also asks the remote for the camera's name
+                name = patch.object(
+                    remote, 'get_camera_name', AsyncMock(return_value='cam')
+                )
+                with client, name:
                     response = self.fetch(
                         url,
                         method=method,
