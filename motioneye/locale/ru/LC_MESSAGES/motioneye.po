@@ -30,76 +30,84 @@ msgstr ""
 msgid "purigado komenciĝis"
 msgstr "очистка запущена"
 
-#: motioneye/config.py:1060
+#: motioneye/config.py:1180
 msgid "Device names are only allowed to contain alphanumerical characters, hyphen -, underscore _, plus +, and space"
 msgstr "Названия устройств могут содержать только буквенно-цифровые символы, дефис -, знак подчеркивания _, плюс + и пробел"
 
-#: motioneye/config.py:1064
+#: motioneye/config.py:1184
 msgid "File names are only allowed to contain alphanumerical characters, parenthesis (), forward slash /, dot ., underscore _, hyphen -, space, and a subset of motion conversion specifiers: %C %Y %m %d %H %M %S %I %p %l %q %v %$"
 msgstr "Имена файлов могут содержать только буквенно-цифровые символы, круглые скобки (), косую черту /, точку ., подчеркивание _, дефис -, пробел и подмножество спецификаторов преобразования движения: %C %Y %m %d %H %M %S %I %p %l %q %v %$"
 
-#: motioneye/config.py:1069
+#: motioneye/config.py:1189
 msgid "Directory names are only allowed to contain alphanumerical characters, space, parenthesis (), forward slash /, dot ., underscore _, and hyphen -"
 msgstr "Имена каталогов могут содержать только буквенно-цифровые символы, пробел, круглые скобки (), косую черту /, точку ., подчеркивание _ и дефис -"
 
-#: motioneye/config.py:1074
+#: motioneye/config.py:1194
 msgid "Email addresses are only allowed to contain alphanumerical characters, underscore _, plus +, dot ., at @, caret ^, tilde ~, angle brackets <>, hyphen -, and may be separated by comma, and space"
 msgstr "Адреса электронной почты могут содержать только буквенно-цифровые символы, подчеркивание _, плюс +, точку ., в @, каретку ^, тильду ~, угловые скобки <>, дефис -, и могут разделяться запятой и пробелом"
 
-#: motioneye/config.py:1079
+#: motioneye/config.py:1199
 msgid "URLs are not allowed to contain caret ^, semicolon ;, or apostrophe '"
 msgstr "URL-адресам не разрешается содержать символ курсора ^, точку с запятой; или апостроф '"
 
-#: motioneye/server.py:234
+#: motioneye/config.py:1203
+msgid "The webhook HTTP method must be one of GET, POST, POSTf, POSTj, POSTt, PUT, PUTf, PUTj, or PUTt"
+msgstr ""
+
+#: motioneye/config.py:1206
+msgid "Telegram topic IDs must be positive integers"
+msgstr ""
+
+#: motioneye/config.py:1219
+msgid "The encryption key must be 32 bytes in base64, as made by \"openssl rand 32 | base64\""
+msgstr ""
+
+#: motioneye/config.py:1682
+msgid "Leave the Telegram topic ID blank to send to General"
+msgstr ""
+
+#: motioneye/server.py:240
 msgid "interrompa signalo ricevita, fermanta …"
 msgstr "Получен сигнал прерывания, закрытие…"
 
-#: motioneye/server.py:276
-msgid "smb-akcioj postulas radikajn privilegiojn"
-msgstr "SMB-шары требуют root-права"
-
-#: motioneye/server.py:283
+#: motioneye/server.py:292
 msgid "bonvolu instali tornado version 3.1 aŭ pli"
 msgstr "пожалуйста, установите tornado версии 3.1 или выше"
 
-#: motioneye/server.py:290
+#: motioneye/server.py:299
 msgid "bonvolu instali jinja2"
 msgstr "пожалуйста, установите jinja2"
 
-#: motioneye/server.py:297
+#: motioneye/server.py:306
 msgid "bonvolu instali pillow aŭ PIL"
 msgstr "пожалуйста, установите pillow или PIL"
 
-#: motioneye/server.py:304
-msgid "bonvolu instali pycurl"
-msgstr "пожалуйста, установите pycurl"
-
-#: motioneye/server.py:426
+#: motioneye/server.py:436
 msgid "saluton! ĉi tio estas motionEye-servilo "
 msgstr "привет! это сервер motionEye "
 
-#: motioneye/server.py:441
+#: motioneye/server.py:451
 #, fuzzy
 msgid "The admin and/or surveillance user has no password assigned. Please login to the web interface to set both passwords."
 msgstr "У администратора и/или пользователя видеонаблюдения не установлен пароль. Войдите в веб-интерфейс, чтобы установить оба пароля."
 
-#: motioneye/server.py:462
+#: motioneye/server.py:472
 msgid "mjpg klienta rubo-kolektanto komenciĝis"
 msgstr "запущен сборщик мусора клиента mjpg"
 
-#: motioneye/server.py:479
+#: motioneye/server.py:489
 msgid "servilo komenciĝis"
 msgstr "сервер запущен"
 
-#: motioneye/server.py:487
+#: motioneye/server.py:497
 msgid "servilo haltis"
 msgstr "сервер остановлен"
 
-#: motioneye/server.py:495
+#: motioneye/server.py:505
 msgid "motion haltis"
 msgstr "motion остановлен"
 
-#: motioneye/server.py:501
+#: motioneye/server.py:511
 msgid "adiaŭ!"
 msgstr "до свидания!"
 
@@ -221,7 +229,7 @@ msgid "la uzantnomo uzata por agordi la sistemon"
 msgstr "Имя пользователя, используемое для настройки системы"
 
 #: motioneye/templates/main.html:116 motioneye/templates/main.html:126
-#: motioneye/templates/main.html:464 motioneye/templates/main.html:651
+#: motioneye/templates/main.html:474 motioneye/templates/main.html:666
 msgid "Pasvorto"
 msgstr "Пароль"
 
@@ -258,1475 +266,1531 @@ msgstr "Показать/спрятать"
 msgid "Auto-generated secret for this motionEye server. Copy this value into the Remote Secret field when adding this server as a remote camera on another motionEye server."
 msgstr "Автоматически сгенерированный секретный ключ этого сервера motionEye. Скопируйте его в поле «Секрет удалённого сервера» при добавлении этого сервера в качестве удалённой камеры на другом сервере motionEye."
 
-#: motioneye/templates/main.html:144
+#: motioneye/templates/main.html:141
+msgid "API Keys"
+msgstr ""
+
+#: motioneye/templates/main.html:142
+msgid "Manage"
+msgstr ""
+
+#: motioneye/templates/main.html:143
+msgid "keys that let scripts and integrations, such as Home Assistant, use the HTTP API without logging in"
+msgstr ""
+
+#: motioneye/templates/main.html:149
 msgid "motionEye Versio"
 msgstr "Версия motionEye"
 
-#: motioneye/templates/main.html:148
+#: motioneye/templates/main.html:153
 msgid "Motion Versio"
 msgstr "Версия Motion"
 
-#: motioneye/templates/main.html:152
+#: motioneye/templates/main.html:157
 msgid "Operaciumo Versio"
 msgstr "Версия ОС"
 
-#: motioneye/templates/main.html:156
+#: motioneye/templates/main.html:161
 msgid "Nutro"
 msgstr "Питание"
 
-#: motioneye/templates/main.html:157
+#: motioneye/templates/main.html:162
 msgid "Fermu"
 msgstr "Завершить работу"
 
-#: motioneye/templates/main.html:158
+#: motioneye/templates/main.html:163
 msgid "malŝaltas la sistemon"
 msgstr "выключает систему"
 
-#: motioneye/templates/main.html:162
+#: motioneye/templates/main.html:167
 msgid "Rekomencu"
 msgstr "Перезагрузка"
 
-#: motioneye/templates/main.html:163
+#: motioneye/templates/main.html:168
 msgid "rekomencas la sistemon"
 msgstr "перезагружает систему"
 
-#: motioneye/templates/main.html:169
+#: motioneye/templates/main.html:174
 msgid "Agordo"
 msgstr "Конфигурация"
 
-#: motioneye/templates/main.html:170
+#: motioneye/templates/main.html:175
 msgid "Sekurkopio"
 msgstr "Сохранить в файл"
 
-#: motioneye/templates/main.html:171
+#: motioneye/templates/main.html:176
 #, fuzzy
 msgid "kreas dosieron kun la nuna agordo por ke vi konservu ĝin surloke"
 msgstr "Создаёт файл с текущей конфигурацией для сохранения на локальном устройстве"
 
-#: motioneye/templates/main.html:175
+#: motioneye/templates/main.html:180
 msgid "Restaŭri"
 msgstr "Восстановление"
 
-#: motioneye/templates/main.html:176
+#: motioneye/templates/main.html:181
 #, fuzzy
 msgid "restarigas la agordon el antaŭe konservita rezerva dosiero"
 msgstr "Восстанавливает конфигурацию из ранее сохраненного файла резервной копии"
 
-#: motioneye/templates/main.html:183
+#: motioneye/templates/main.html:188
 #, fuzzy
 msgid "aktivigu ĉi tion, se vi volas uzi ĉi tiun kameraon"
 msgstr "Включите, если вы хотите использовать эту камеру"
 
-#: motioneye/templates/main.html:184
+#: motioneye/templates/main.html:189
 msgid "Video-Aparato"
 msgstr "Камера"
 
-#: motioneye/templates/main.html:189 motioneye/templates/main.html:564
-#: motioneye/templates/main.html:581
+#: motioneye/templates/main.html:194 motioneye/templates/main.html:579
+#: motioneye/templates/main.html:596
 msgid "Kamerao Nomo"
 msgstr "Имя камеры"
 
-#: motioneye/templates/main.html:190
+#: motioneye/templates/main.html:195
 msgid "kameraa nomo…"
 msgstr "имя камеры…"
 
-#: motioneye/templates/main.html:191
+#: motioneye/templates/main.html:196
 #, fuzzy
 msgid "alias pri ĉi tiu kamera aparato"
 msgstr "Псевдоним для этой камеры"
 
-#: motioneye/templates/main.html:194
+#: motioneye/templates/main.html:199
 msgid "Kamerao ID"
 msgstr "ID камеры"
 
-#: motioneye/templates/main.html:196
+#: motioneye/templates/main.html:201
 #, fuzzy
 msgid "la kamerao identiga numero"
 msgstr "Идентификационный номер камеры"
 
-#: motioneye/templates/main.html:199
+#: motioneye/templates/main.html:204
 msgid "Kamerao aparato"
 msgstr "Местоположение"
 
-#: motioneye/templates/main.html:201
+#: motioneye/templates/main.html:206
 msgid "Eniga aparato (ekz. : /dev/video) or URL (ekz. : rtsp://192.168.1.1/stream)"
 msgstr "Устройство ввода (например: /dev/video) или URL (например: rtsp://192.168.1.1/stream)"
 
-#: motioneye/templates/main.html:204
+#: motioneye/templates/main.html:209
 msgid "Kamerao Tipo"
 msgstr "Тип камеры"
 
-#: motioneye/templates/main.html:208
+#: motioneye/templates/main.html:213
 #, fuzzy
 msgid "Connection"
 msgstr "Подключение"
 
-#: motioneye/templates/main.html:209
+#: motioneye/templates/main.html:214
 #, fuzzy
 msgid "Edit Credentials"
 msgstr "Редактировать"
 
-#: motioneye/templates/main.html:210
+#: motioneye/templates/main.html:215
 #, fuzzy
 msgid "edit the camera URL and credentials"
 msgstr "Изменить URL камеры и учётные данные для доступа"
 
-#: motioneye/templates/main.html:213 motioneye/templates/main.html:434
-#: motioneye/templates/main.html:533 motioneye/templates/main.html:1046
-#: motioneye/templates/main.html:1113 motioneye/templates/main.html:1163
+#: motioneye/templates/main.html:218 motioneye/templates/main.html:444
+#: motioneye/templates/main.html:548 motioneye/templates/main.html:1081
+#: motioneye/templates/main.html:1168 motioneye/templates/main.html:1223
 #, fuzzy
 msgid "Verify certificate"
 msgstr "Проверка сертификата"
 
-#: motioneye/templates/main.html:215
+#: motioneye/templates/main.html:220
 #, fuzzy
 msgid "check the remote motionEye's TLS certificate against the trusted authorities of this system; turn this off only for a remote with a self-signed certificate that you trust; the connection is then still encrypted, but the remote is not authenticated"
 msgstr "проверьте сертификат TLS удаленного движения Eye против законодательных органов этой системы; выключите это только у удаленного с самоподписанным сертификатом, которому вы доверяете; спецификация затем все еще зашифрована, но удаленный не аутентифицирован"
 
-#: motioneye/templates/main.html:218
+#: motioneye/templates/main.html:223
 #, fuzzy
 msgid "Admin-only access"
 msgstr "Доступ только для администратора"
 
-#: motioneye/templates/main.html:220
+#: motioneye/templates/main.html:225
 #, fuzzy
 msgid "If enabled only the admin user can access this camera"
 msgstr "Если включено, доступ к этой камере будет только у администратора"
 
-#: motioneye/templates/main.html:226
+#: motioneye/templates/main.html:231
 msgid "Aŭtomata Brilo"
 msgstr "Автояркость"
 
-#: motioneye/templates/main.html:228
+#: motioneye/templates/main.html:233
 #, fuzzy
 msgid "ebligas aŭtomatan brilon de programaro (rekomendita nur por kameraoj sen aŭtomata brilo)"
 msgstr "Включает программную автояркость (рекомендуется только для камер без автояркости)"
 
-#: motioneye/templates/main.html:234
+#: motioneye/templates/main.html:239
 msgid "Video-rezolucio"
 msgstr "Разрешение видео"
 
-#: motioneye/templates/main.html:239
+#: motioneye/templates/main.html:244
 msgid "la video-rezolucio (pli grandaj valoroj produktas pli bonan kvaliton, sed postulas pli da CPU-potenco, pli granda stokado kaj larĝa de bando)"
 msgstr "Разрешение видео (большие значения обеспечивают лучшее качество, но требуют большей мощности процессора, большего хранилища и пропускной способности)"
 
-#: motioneye/templates/main.html:242
+#: motioneye/templates/main.html:247
 msgid "Larĝeco"
 msgstr "Ширина"
 
-#: motioneye/templates/main.html:244
+#: motioneye/templates/main.html:249
 msgid "enigu kutiman rezolucian larĝon"
 msgstr "Введите пользовательскую ширину разрешения"
 
-#: motioneye/templates/main.html:247
+#: motioneye/templates/main.html:252
 msgid "Alteco"
 msgstr "Высота"
 
-#: motioneye/templates/main.html:249
+#: motioneye/templates/main.html:254
 msgid "enigu kutiman rezolucian altecon"
 msgstr "Введите пользовательскую высоту разрешения"
 
-#: motioneye/templates/main.html:252
+#: motioneye/templates/main.html:257
 msgid "Video-Rotacio"
 msgstr "Поворот видео"
 
-#: motioneye/templates/main.html:261
+#: motioneye/templates/main.html:266
 #, fuzzy
 msgid "uzu ĉi tion por turni la kaptitan bildon, se via kamerao ne estas poziciigita ĝuste"
 msgstr "Используйте эту настройку, чтобы повернуть изображение, если камера установлена неправильно"
 
-#: motioneye/templates/main.html:264
+#: motioneye/templates/main.html:269
 msgid "Kadrofrekvenco"
 msgstr "Частота кадров"
 
-#: motioneye/templates/main.html:266
+#: motioneye/templates/main.html:271
 msgid "agordas la nombron de kadroj kaptitaj de la kamerao ĉiun sekundon (pli altaj valoroj produktas pli mildajn filmetojn sed postulas pli da CPU-potenco, pli grandan stokadon kaj larĝan bandon)"
 msgstr "Устанавливает количество кадров, снимаемых камерой в секунду (более высокие значения обеспечивают более плавное видео, но требуют большей мощности процессора, большего хранилища и пропускной способности)"
 
-#: motioneye/templates/main.html:272
+#: motioneye/templates/main.html:277
 msgid "Privateca masko"
 msgstr "Маска приватности"
 
-#: motioneye/templates/main.html:274
+#: motioneye/templates/main.html:279
 #, fuzzy
 msgid "ebligas maskeradon de bildoj por eviti registradon de iuj bildaj areoj por protekti privatecon"
 msgstr "Позволяет скрыть отдельные области изображения, чтобы они не попадали в запись, например для защиты частной жизни"
 
-#: motioneye/templates/main.html:279 motioneye/templates/main.html:955
+#: motioneye/templates/main.html:284 motioneye/templates/main.html:979
 msgid "Redakti maskon"
 msgstr "Изменить маску"
 
-#: motioneye/templates/main.html:280 motioneye/templates/main.html:956
+#: motioneye/templates/main.html:285 motioneye/templates/main.html:980
 msgid "Konservi maskon"
 msgstr "Сохранить маску"
 
-#: motioneye/templates/main.html:283
+#: motioneye/templates/main.html:288
 #, fuzzy
 msgid "alklaku ĉi tiun butonon por ebligi/malebligi la maskan redaktilon"
 msgstr "Нажмите эту кнопку, чтобы включить/выключить редактор масок"
 
-#: motioneye/templates/main.html:294
+#: motioneye/templates/main.html:292 motioneye/templates/main.html:987
+#, fuzzy
+msgid "Purigi maskon"
+msgstr "Очистить маску"
+
+#: motioneye/templates/main.html:293 motioneye/templates/main.html:988
+msgid "Alklaku ĉi tiun butonon por malplenigi la nunan maskon."
+msgstr "Нажмите эту кнопку, чтобы очистить текущую маску."
+
+#: motioneye/templates/main.html:297 motioneye/templates/main.html:992
+msgid "Invert Mask"
+msgstr ""
+
+#: motioneye/templates/main.html:298 motioneye/templates/main.html:993
+msgid "click this button to invert the current mask: masked areas become free and free areas masked"
+msgstr ""
+
+#: motioneye/templates/main.html:304
 msgid "Ekstraj Elektoj"
 msgstr "Дополнительные параметры"
 
-#: motioneye/templates/main.html:296
+#: motioneye/templates/main.html:306
 msgid "vi povas aldoni iujn ajn pliajn opciojn ĉi tie por la «motion» demono (uzu la «nomo valoro» formaton, unu opcion por linio)"
 msgstr "Вы можете добавить здесь любые дополнительные параметры для демона «motion» (используйте формат «название значение», одна опция на строку)"
 
-#: motioneye/templates/main.html:302
+#: motioneye/templates/main.html:312
 #, fuzzy
 msgid "elektu kie kaj kiel viaj amaskomunikiloj estas konservitaj"
 msgstr "Выберите, где и как хранить медиафайлы"
 
-#: motioneye/templates/main.html:303
+#: motioneye/templates/main.html:313
 msgid "Stokado de dosieroj"
 msgstr "Файловое хранилище"
 
-#: motioneye/templates/main.html:308
+#: motioneye/templates/main.html:318
 msgid "Stokada Aparato"
 msgstr "Накопитель"
 
-#: motioneye/templates/main.html:313
+#: motioneye/templates/main.html:323
 msgid "indikas la stokan aparaton, kie la bildo kaj video-dosieroj estos konservitaj"
 msgstr "Указывает накопитель, на котором будут храниться изображения и видеофайлы"
 
-#: motioneye/templates/main.html:316
+#: motioneye/templates/main.html:326
 msgid "Retservilo"
 msgstr "Веб-сервер"
 
-#: motioneye/templates/main.html:318
+#: motioneye/templates/main.html:328
 msgid "la adreso de la retservilo (IP-adreso aŭ nomo)"
 msgstr "Адрес веб-сервера (IP-адрес или имя хоста)"
 
-#: motioneye/templates/main.html:321
+#: motioneye/templates/main.html:331
 msgid "SMB Protokolo-Versio"
 msgstr "Версия протокола SMB"
 
-#: motioneye/templates/main.html:331
+#: motioneye/templates/main.html:341
 msgid "elektu la SMB-version, kiun vi povas uzi (testu la malsamajn eblojn kaj vidu, kiu funkcias plej bone kun via NAS)"
 msgstr "выбирает версию SMB для использования (протестируйте различные варианты и посмотрите, какая лучше всего работает с вашим NAS)"
 
-#: motioneye/templates/main.html:334
+#: motioneye/templates/main.html:344
 msgid "Kunhava nomo"
 msgstr "Название ресурса"
 
-#: motioneye/templates/main.html:336
+#: motioneye/templates/main.html:346
 msgid "la nomo de la interŝanĝa reto"
 msgstr "Название сетевого ресурса"
 
-#: motioneye/templates/main.html:339 motioneye/templates/main.html:459
-#: motioneye/templates/main.html:646
+#: motioneye/templates/main.html:349 motioneye/templates/main.html:469
+#: motioneye/templates/main.html:661
 msgid "Uzantnomo"
 msgstr "Имя пользователя"
 
-#: motioneye/templates/main.html:341
+#: motioneye/templates/main.html:351
 msgid "la uzantnomo kiu estu provizita kiam vi aliras la reton dosierujon (lasu malplena se neniu uzantnomo estas bezonata)"
 msgstr "имя пользователя, которое должно быть предоставлено при доступе к сетевому ресурсу (оставьте пустым, если имя пользователя не требуется)"
 
-#: motioneye/templates/main.html:344
+#: motioneye/templates/main.html:354
 msgid "Pasvorton"
 msgstr "Пароль ресурса"
 
-#: motioneye/templates/main.html:346
+#: motioneye/templates/main.html:356
 msgid "la pasvorto bezonata de la reto dosierujo (lasi malplena se neniu pasvorto estas bezonata)"
 msgstr "Пароль сетевого ресурса (оставьте пустым, если пароль не требуется)"
 
-#: motioneye/templates/main.html:349
+#: motioneye/templates/main.html:359
 msgid "Radika dosierujo"
 msgstr "Корневая директория"
 
-#: motioneye/templates/main.html:351
+#: motioneye/templates/main.html:361
 msgid "la radika vojo (sur la elektita stokada aparato), kie la dosieroj estos konservitaj"
 msgstr "Корневой путь (на выбранном накопителе), где будут храниться файлы"
 
-#: motioneye/templates/main.html:355
+#: motioneye/templates/main.html:365
 msgid "Testi la reton dosierujon"
 msgstr "Проверить сетевой ресурс"
 
-#: motioneye/templates/main.html:356
+#: motioneye/templates/main.html:366
 msgid "alklaku ĉi tiun butonon por testi la retan kunlokon post kiam vi plenigis la postulatajn detalojn"
 msgstr "Нажмите эту кнопку, чтобы проверить соединение после заполнения необходимых данных"
 
-#: motioneye/templates/main.html:362
+#: motioneye/templates/main.html:372
 msgid "Uzado de Disko"
 msgstr "Использование диска"
 
-#: motioneye/templates/main.html:366
+#: motioneye/templates/main.html:376
 msgid "la uzata/tuta grandeco de la disko, kie loĝas la radika dosierujo"
 msgstr "Используемый/общий размер диска, на котором находится корневой каталог"
 
-#: motioneye/templates/main.html:372
+#: motioneye/templates/main.html:382
 msgid "Alŝutu Mediajn Dosierojn"
 msgstr "Загрузить медиафайлы"
 
-#: motioneye/templates/main.html:374
+#: motioneye/templates/main.html:384
 msgid "aktivigu ĉi tiun opcion, se vi volas, ke viaj amaskomunikiloj estu alŝutitaj al ekstera servo"
 msgstr "Включите, если вы хотите, чтобы ваши медиафайлы были загружены во внешний сервис"
 
-#: motioneye/templates/main.html:377
+#: motioneye/templates/main.html:387
 msgid "Alŝutu Bildojn"
 msgstr "Загрузить изображения"
 
-#: motioneye/templates/main.html:379
+#: motioneye/templates/main.html:389
 msgid "aktivigu ĉi tiun opcion, se vi volas, ke la bildoj elŝutiĝu al ekstera servo"
 msgstr "Включите, если вы хотите, чтобы изображения загружались во внешний сервис"
 
-#: motioneye/templates/main.html:382
+#: motioneye/templates/main.html:392
 msgid "Alŝutu Filmojn"
 msgstr "Загрузить видео"
 
-#: motioneye/templates/main.html:384
+#: motioneye/templates/main.html:394
 #, fuzzy
 msgid "ebligu ĉi tion, se vi volas, ke filmetoj estu alŝutitaj al ekstera servo"
 msgstr "Включите, если вы хотите, чтобы видео были загружены на внешний сервис"
 
-#: motioneye/templates/main.html:387
+#: motioneye/templates/main.html:397
 msgid "Alŝuta Servo"
 msgstr "Сервис загрузки"
 
-#: motioneye/templates/main.html:390
+#: motioneye/templates/main.html:400
 msgid "Servilo FTP"
 msgstr "FTP-сервер"
 
-#: motioneye/templates/main.html:391
+#: motioneye/templates/main.html:401
 msgid "Servilo SFTP"
 msgstr "SFTP-сервер"
 
-#: motioneye/templates/main.html:399
+#: motioneye/templates/main.html:409
 msgid "elektu servon, al kiu la mediadosieroj estu alŝutitaj"
 msgstr "Выберите сервис, на который будут загружены медиафайлы"
 
-#: motioneye/templates/main.html:402
+#: motioneye/templates/main.html:412
 #, fuzzy
 msgid "Use TLS (FTPS)"
 msgstr "Использовать TLS (FTPS)"
 
-#: motioneye/templates/main.html:404
+#: motioneye/templates/main.html:414
 #, fuzzy
 msgid "encrypt the connection with explicit TLS on the normal FTP port (usually 21), the way most servers offer it; implicit TLS on port 990 is not supported"
 msgstr "шифрование спецификации с TLS на обычном FTP Portland, то, как большинство моделей предлагают его; имплицитный TLS на порту 990 не поддерживается"
 
-#: motioneye/templates/main.html:407
+#: motioneye/templates/main.html:417
 msgid "Servila Adreso"
 msgstr "Адрес сервера"
 
-#: motioneye/templates/main.html:409
+#: motioneye/templates/main.html:419
 msgid "la domajna nomo aŭ IP-adreso de la servilo (ekz. ftp.example.com aŭ 192.168.1.3)"
 msgstr "Доменное имя или IP-адрес сервера (например, ftp.example.com или 192.168.1.3)"
 
-#: motioneye/templates/main.html:412
+#: motioneye/templates/main.html:422
 msgid "Servila haveno"
 msgstr "Порт сервера"
 
-#: motioneye/templates/main.html:414
+#: motioneye/templates/main.html:424
 msgid "la haveno por uzi konekti al la servo (lasu ĉi tiun kampon malplena por uzi la defaŭltan valoron)"
 msgstr "Порт, используемый для подключения к службе (оставьте пустым, чтобы использовать значение по умолчанию)"
 
-#: motioneye/templates/main.html:417
+#: motioneye/templates/main.html:427
 msgid "Metodo"
 msgstr "Метод"
 
-#: motioneye/templates/main.html:424
+#: motioneye/templates/main.html:434
 msgid "la HTTP-metodo uzi por alŝuti dosierojn"
 msgstr "Метод HTTP, используемый для загрузки файлов"
 
-#: motioneye/templates/main.html:427
+#: motioneye/templates/main.html:437
 msgid "Finpunkto URL"
 msgstr "URL-адрес конечной точки"
 
-#: motioneye/templates/main.html:429
+#: motioneye/templates/main.html:439
 msgid "La kompleta URL al la alŝuta servila finpunkto:"
 msgstr "Полный URL-адрес конечной точки сервера загрузки:"
 
-#: motioneye/templates/main.html:430
+#: motioneye/templates/main.html:440
 msgid "Por S3: ekz. http://my.minio:9000. Lasu ĝin malplena por AWS!"
 msgstr "Для S3: например, http://my.minio:9000. Оставьте это пустым для AWS!"
 
-#: motioneye/templates/main.html:431
+#: motioneye/templates/main.html:441
 msgid "Por WebDAV: ekz. https://my.cloud/remote.php/dav/files/Me/"
 msgstr "Для WebDAV: например. https://my.cloud/remote.php/dav/files/Me/"
 
-#: motioneye/templates/main.html:436 motioneye/templates/main.html:535
-#: motioneye/templates/main.html:1048 motioneye/templates/main.html:1115
-#: motioneye/templates/main.html:1165
+#: motioneye/templates/main.html:446 motioneye/templates/main.html:550
+#: motioneye/templates/main.html:1083 motioneye/templates/main.html:1170
+#: motioneye/templates/main.html:1225
 #, fuzzy
 msgid "check the server's TLS certificate against the trusted authorities of this system; turn this off only for a server with a self-signed certificate that you trust; the connection is then still encrypted, but the server is not authenticated"
 msgstr "проверьте 'TLS-сертификат против лимитов декларирования этой системы; отключите его только вперед с самоподписанным сертификатом, которому вы доверяете; затем корпоративный все еще зашифрован, но второй не гармонизирован"
 
-#: motioneye/templates/main.html:439
+#: motioneye/templates/main.html:449
 msgid "Loko"
 msgstr "Расположение"
 
-#: motioneye/templates/main.html:441
+#: motioneye/templates/main.html:451
 msgid "la loko (radika vojo) kie amaskomunikiloj devas esti alŝutitaj (ekz. /files/cam1/)"
 msgstr "Расположение (корневой путь), куда следует загружать медиафайлы (например, /files/cam1/)"
 
-#: motioneye/templates/main.html:444
+#: motioneye/templates/main.html:454
 msgid "Inkluzivi Subdosierujojn"
 msgstr "Включить подпапки"
 
-#: motioneye/templates/main.html:446
+#: motioneye/templates/main.html:456
 msgid "Aktivigu tion por elŝuti plurmediajn dosierojn kun siaj subdosierujoj, anstataŭ meti ilin rekte en la radikan lokon"
 msgstr "Включите, чтобы загружать медиафайлы с их подпапками, вместо того, чтобы размещать их непосредственно в корневом каталоге"
 
-#: motioneye/templates/main.html:449
+#: motioneye/templates/main.html:459
 msgid "Purigi la nubon"
 msgstr "Очистить облако"
 
-#: motioneye/templates/main.html:451
+#: motioneye/templates/main.html:461
 msgid "ebligu ĉi tion forigi amaskomunikilaĵojn dosierojn alŝutitajn al la nubo ankaŭ kiam loka amaskomunikilaro estas forigita konforme al la agordo de persistemo de dosieroj. Nuntempe ĉi tiu opcio nur haveblas por gdrivo."
 msgstr "Включите, чтобы удалять файлы, загруженные в облако, при удалении локальных файлов в соответствии с параметром сохранения файлов, в настоящее время эта опция доступна только для gdrive."
 
-#: motioneye/templates/main.html:454
+#: motioneye/templates/main.html:464
 msgid "Forigi Dosierojn Post Alŝuto"
 msgstr "Удалить файлы после загрузки"
 
-#: motioneye/templates/main.html:456
+#: motioneye/templates/main.html:466
 #, fuzzy
 msgid "ebligu ĉi tion por forigi la lokan plurmedian dosieron tuj post kiam ĝi estis sukcese alŝutita al la ekstera servo (utila por liberigi malgrandajn SD-kartojn)"
 msgstr "Включить эту функцию, чтобы удалять локальный медиафайл сразу после его успешной загрузки во внешний сервис (полезно для освобождения места на SD-картах небольшого объёма)"
 
-#: motioneye/templates/main.html:461
+#: motioneye/templates/main.html:471
 msgid "la uzantnomo por la alŝuta servo-konto"
 msgstr "Имя пользователя для учетной записи службы загрузки"
 
-#: motioneye/templates/main.html:466
+#: motioneye/templates/main.html:476
 msgid "la pasvorto por la alŝuta servo-konto"
 msgstr "Пароль для учетной записи службы загрузки"
 
-#: motioneye/templates/main.html:469
+#: motioneye/templates/main.html:479
 msgid "Rajtiga ŝlosilo"
 msgstr "Ключ авторизации"
 
-#: motioneye/templates/main.html:471
+#: motioneye/templates/main.html:481
 #, fuzzy
 msgid "the key used to authenticate with the upload service, usually only needed during setup; for Google, the whole address of the page that cannot be loaded after allowing access"
 msgstr "ключ, используемый для аутентификации с загрузкой сервиса, нужен только во время настройки; для Google, весь адрес страницы, который подходит для загрузки после доступа к глазу"
 
-#: motioneye/templates/main.html:477
+#: motioneye/templates/main.html:487
 msgid "Akiri ŝlosilon"
 msgstr "Получить ключ"
 
-#: motioneye/templates/main.html:480
+#: motioneye/templates/main.html:490
 msgid "alklaku ĉi tie por akiri la ŝlosilan rajtigan servon"
 msgstr "Нажмите здесь, чтобы получить ключ авторизации сервиса"
 
-#: motioneye/templates/main.html:483
+#: motioneye/templates/main.html:493
 msgid "Access Key"
 msgstr "Ключ доступа"
 
-#: motioneye/templates/main.html:485
+#: motioneye/templates/main.html:495
 msgid "The AWS access key used to authenticate with the upload service"
 msgstr "Ключ доступа AWS, используемый для аутентификации в сервисе загрузки"
 
-#: motioneye/templates/main.html:488
+#: motioneye/templates/main.html:498
 msgid "Sekreta Alira Ŝlosilo"
 msgstr "Секретный ключ доступа"
 
-#: motioneye/templates/main.html:490
+#: motioneye/templates/main.html:500
 msgid "la AWS-sekreta alira ŝlosilo uzata por aŭtentiĝi kun la alŝuta servo (kutime bezonata nur dum agordo)"
 msgstr "Секретный ключ доступа AWS, используемый для аутентификации в сервисе загрузки (обычно требуется только во время настройки)"
 
-#: motioneye/templates/main.html:493
+#: motioneye/templates/main.html:503
 msgid "Sitelo"
 msgstr "Bucket"
 
-#: motioneye/templates/main.html:495
+#: motioneye/templates/main.html:505
 msgid "la nomo S3-sitelo por la alŝuta servo (kutime bezonata nur dum agordo)"
 msgstr "Имя S3 Bucket для службы загрузки (обычно требуется только во время настройки)"
 
-#: motioneye/templates/main.html:498
+#: motioneye/templates/main.html:508
 msgid "Encryption key"
 msgstr "Ключ шифрования"
 
-#: motioneye/templates/main.html:499
+#: motioneye/templates/main.html:509
 msgid "optional base64-encoded SSE-C encryption key"
 msgstr "Поддержка ключа шифрования SSE-C"
 
-#: motioneye/templates/main.html:500
+#: motioneye/templates/main.html:510
 #, fuzzy
 msgid "Add an encryption key if you want to use server-side encryption (SSE-C). The key must be a base64-encoded string with a length of 32 bytes. This key will be needed by every client to access the encrypted files. You can generate a key using the following command: openssl rand 32 | base64"
 msgstr "Добавьте ключ шифрования, если хотите использовать шифрование на стороне сервера (SSE-C). Ключ должен быть строкой в кодировке Base64, представляющей 32 байта. Этот ключ потребуется каждому клиенту для доступа к зашифрованным файлам. Создать ключ можно следующей командой: openssl rand 32 | base64"
 
-#: motioneye/templates/main.html:504
+#: motioneye/templates/main.html:514
 msgid "Testi la servon"
 msgstr "Проверить"
 
-#: motioneye/templates/main.html:505
+#: motioneye/templates/main.html:515
 msgid "alklaku ĉi tiun butonon por provi la alŝutan servon post kiam vi plenigis la postulatajn detalojn"
 msgstr "Нажмите, чтобы проверить службу загрузки после заполнения необходимых данных"
 
-#: motioneye/templates/main.html:511
+#: motioneye/templates/main.html:521
 msgid "alvoki URL"
 msgstr "Получить URL"
 
-#: motioneye/templates/main.html:513
+#: motioneye/templates/main.html:523
 msgid "ebligu ĉi tion, se vi volas, ke URL estu petata post kreado de amaskomunikila dosiero"
 msgstr "Включите, если вы хотите, чтобы URL был запрошен после создания медиафайла"
 
-#: motioneye/templates/main.html:516 motioneye/templates/main.html:1096
-#: motioneye/templates/main.html:1146
+#: motioneye/templates/main.html:526 motioneye/templates/main.html:1146
+#: motioneye/templates/main.html:1201
 msgid "Reteja URL"
 msgstr "URL сайта"
 
-#: motioneye/templates/main.html:517
+#: motioneye/templates/main.html:527
 msgid "ekz. http://example.com/notify/"
 msgstr "например. http://example.com/notify/"
 
-#: motioneye/templates/main.html:518
+#: motioneye/templates/main.html:528
 msgid "URL por transdoni kiam moviĝo estas detektita; la sekvaj specialaj ŝparvojoj estas akceptitaj:%Y = jaro,%m = monato,%d = tago,%H = horo,%M = minuto,%S = sekundo,%q = kadro numero,%v = evento numero,%f = dosiera vojo"
 msgstr "URL для передачи при обнаружении движения; допустимы следующие специальные сокращения: %Y = год, %m = месяц, %d = день, %H = час, %M = минута, %S = секунда, %q = номер кадра, %v = номер события, %f = путь к файлу"
 
-#: motioneye/templates/main.html:521 motioneye/templates/main.html:1101
-#: motioneye/templates/main.html:1151
+#: motioneye/templates/main.html:531 motioneye/templates/main.html:1151
+#: motioneye/templates/main.html:1206
 msgid "Metodo HTTP"
 msgstr "HTTP метод"
 
-#: motioneye/templates/main.html:530
+#: motioneye/templates/main.html:545
 #, fuzzy
 msgid "la HTTP-metodo por uzi kiam vi petas retan hoko-URL (la donitaj URL-koditaj parametroj fakte estos transdonitaj kiel indikite ĉi tie)"
 msgstr "HTTP-метод для обращения к URL веб-хука (параметры, закодированные для передачи в URL, будут передаваться указанным здесь способом)"
 
-#: motioneye/templates/main.html:541
+#: motioneye/templates/main.html:556
 msgid "Kuri Komando"
 msgstr "Выполнить команду"
 
-#: motioneye/templates/main.html:543
+#: motioneye/templates/main.html:558
 msgid "ebligu ĉi tion, se vi volas ekzekuti komandon post kiam media dosiero estas kreita"
 msgstr "Включите, если вы хотите выполнить команду после создания медиа-файла"
 
-#: motioneye/templates/main.html:546
+#: motioneye/templates/main.html:561
 msgid "Ordono"
 msgstr "Команда"
 
-#: motioneye/templates/main.html:547
+#: motioneye/templates/main.html:562
 msgid "ordono…"
 msgstr "Команда…"
 
-#: motioneye/templates/main.html:548
+#: motioneye/templates/main.html:563
 msgid "Komando por esti plenumita post la kreo de plurmedia dosiero. Pluraj komandoj povas esti apartigitaj per punktoknomo; ne uzu punktoknomo en komandojn; la sekvaj specialaj tokensoj estas akceptitaj: %Y = jaro, %m = monato, %d = tago, %H = horo, %M = minuto, %S = sekundo, %q = kadra numero , %v = okaza numero, %f = dosiera vojo"
 msgstr "Команда, которая будет выполнена после создания мультимедийного файла. Несколько команд могут быть разделены точкой с запятой; не используйте точку с запятой в командах; принимаются следующие спецтокены: %Y = год, %m = месяц, %d = день, %H = час, %M = минута, %S = секунда, %q = номер кадра, %v = номер события, %f = путь к файлу"
 
-#: motioneye/templates/main.html:555
+#: motioneye/templates/main.html:570
 #, fuzzy
 msgid "elektu kiajn informojn montras sur la kaptitaj kadroj"
 msgstr "Выберите, какая информация отображается на захваченных кадрах"
 
-#: motioneye/templates/main.html:556
+#: motioneye/templates/main.html:571
 msgid "Teksto Superkovrita"
 msgstr "Наложение текста"
 
-#: motioneye/templates/main.html:561
+#: motioneye/templates/main.html:576
 msgid "Maldekstra Teksto"
 msgstr "Текст слева"
 
-#: motioneye/templates/main.html:565 motioneye/templates/main.html:582
+#: motioneye/templates/main.html:580 motioneye/templates/main.html:597
 msgid "Tempostampo"
 msgstr "Время"
 
-#: motioneye/templates/main.html:566 motioneye/templates/main.html:583
+#: motioneye/templates/main.html:581 motioneye/templates/main.html:598
 msgid "Propra Teksto"
 msgstr "Свой текст"
 
-#: motioneye/templates/main.html:567 motioneye/templates/main.html:584
-#: motioneye/templates/main.html:638
+#: motioneye/templates/main.html:582 motioneye/templates/main.html:599
+#: motioneye/templates/main.html:653
 msgid "Malebligita"
 msgstr "Отключено"
 
-#: motioneye/templates/main.html:570
+#: motioneye/templates/main.html:585
 msgid "Fiksas la tekston montritan sur la filmoj kaj bildoj, sur la malsupra maldekstra angulo"
 msgstr "Устанавливает текст, отображаемый на видео и фотографиях, в левом нижнем углу"
 
-#: motioneye/templates/main.html:574 motioneye/templates/main.html:591
+#: motioneye/templates/main.html:589 motioneye/templates/main.html:606
 msgid "propra teksto…"
 msgstr "Свой текст…"
 
-#: motioneye/templates/main.html:575
+#: motioneye/templates/main.html:590
 msgid "Difinas kutimon maldekstran tekston; la sekvaj specialaj tokensoj estas akceptitaj:%Y = jaro,%m = monato,%d = tago,%H = horo,%M = minuto,%S = sekundo,%q = kadro numero,%v = evento numero,%T = HH:MM:SS, \\n = nova linio"
 msgstr "Определяет пользовательский текст слева; принимаются следующие спецтокены: %Y = год, %m = месяц, %d = день, %H = час, %M = минута, %S = секунда, %q = номер кадра, %v = номер события, %T = HH:MM:SS, \\n = новая строка"
 
-#: motioneye/templates/main.html:578
+#: motioneye/templates/main.html:593
 msgid "Dekstra Teksto"
 msgstr "Текст справа"
 
-#: motioneye/templates/main.html:587
+#: motioneye/templates/main.html:602
 msgid "Fiksas la tekston montritan sur la filmoj kaj bildoj, sur la malsupra dekstra angulo"
 msgstr "Устанавливает текст, отображаемый на видео и фотографиях, в правом нижнем углу"
 
-#: motioneye/templates/main.html:592
+#: motioneye/templates/main.html:607
 msgid "Difinas kutimon dekstran tekston; la sekvaj specialaj tokensoj estas akceptitaj:%Y = jaro,%m = monato,%d = tago,%H = horo,%M = minuto,%S = sekundo,%q = kadro numero,%v = evento numero,%T = HH:MM:SS, \\n = nova linio"
 msgstr "Устанавливает пользовательский текст справа; принимаются следующие спецтокены: %Y = год, %m = месяц, %d = день, %H = час, %M = минута, %S = секунда, %q = номер кадра, %v = номер события, %T = ЧЧ: ММ: СС, \\n = новая строка"
 
-#: motioneye/templates/main.html:595
+#: motioneye/templates/main.html:610
 msgid "Teksta Skalo"
 msgstr "Размер текста"
 
-#: motioneye/templates/main.html:597
+#: motioneye/templates/main.html:612
 msgid "Difinas la grandecon de la superkovrita teksto"
 msgstr "Устанавливает размер наложенного текста"
 
-#: motioneye/templates/main.html:604
+#: motioneye/templates/main.html:619
 msgid "Ebligu ĉi tion, se vi volas videofluon por ĉi tiu fotilo"
 msgstr "Включите, если вы хотите потоковое видео для этой камеры"
 
-#: motioneye/templates/main.html:605
+#: motioneye/templates/main.html:620
 msgid "Videofluo"
 msgstr "Видеопоток"
 
-#: motioneye/templates/main.html:610
+#: motioneye/templates/main.html:625
 msgid "Framo frekvencon"
 msgstr "Частота кадров"
 
-#: motioneye/templates/main.html:612
+#: motioneye/templates/main.html:627
 msgid "Fiksas la nombron de kadroj transdonitaj ĉiun sekundon en la viva fluo."
 msgstr "Устанавливает количество кадров, передаваемых в секунду в прямом эфире."
 
-#: motioneye/templates/main.html:615
+#: motioneye/templates/main.html:630
 msgid "Flua Kvalito"
 msgstr "Качество потока"
 
-#: motioneye/templates/main.html:617
+#: motioneye/templates/main.html:632
 #, fuzzy
 msgid "Agordas la vivan fluan kvaliton (pli altaj valoroj produktas pli bonan videokvaliton sed postulas pli da larĝa bando)."
 msgstr "Настраивает качество потока (более высокие значения обеспечивают лучшее качество видео, но требуют большей пропускной способности)."
 
-#: motioneye/templates/main.html:620
+#: motioneye/templates/main.html:635
 msgid "Bilda Redimensionado"
 msgstr "Изменение размера изображения"
 
-#: motioneye/templates/main.html:622
+#: motioneye/templates/main.html:637
 #, fuzzy
 msgid "Kiam ĉi tio estas enŝaltita, la bildoj estas regrandigitaj antaŭ ol ili estas senditaj al la retumilo (malebligu dum funkciado sur malrapida CPU)."
 msgstr "Когда включено, изменяются размеры изображения до их отправки в браузер (отключите при работе на медленном процессоре)."
 
-#: motioneye/templates/main.html:625
+#: motioneye/templates/main.html:640
 msgid "Flua rezolucio"
 msgstr "Разрешение потока"
 
-#: motioneye/templates/main.html:627
+#: motioneye/templates/main.html:642
 #, fuzzy
 msgid "la rezolucio donita kiel procento de la rezolucio de la video-aparato (pli altaj valoroj produktas pli bonan videan kvaliton sed postulas pli da larĝa de bando)"
 msgstr "Разрешение указывается в процентах от разрешения видеоустройства (более высокие значения обеспечивают лучшее качество видео, но требуют большей пропускной способности)"
 
-#: motioneye/templates/main.html:630
+#: motioneye/templates/main.html:645
 msgid "Flua haveno"
 msgstr "Порт потока"
 
-#: motioneye/templates/main.html:632
+#: motioneye/templates/main.html:647
 msgid "starigas la TCP-havenon, sur kiu aŭskultas la ret-servila ret-servo"
 msgstr "Устанавливает порт TCP, который слушает веб-сервер"
 
-#: motioneye/templates/main.html:635
+#: motioneye/templates/main.html:650
 msgid "Aŭtentiga reĝimo"
 msgstr "Режим аутентификации"
 
-#: motioneye/templates/main.html:643
+#: motioneye/templates/main.html:658
 msgid "la aŭtentiga metodo uzata de la rivereto (elektu 'Bazic' anstataŭ 'Digest' se vi renkontas problemojn kun triaj programoj)"
 msgstr "Метод аутентификации, используемый потоком (выберите «Basic» вместо «Digest», если у вас возникли проблемы со сторонними программами)"
 
-#: motioneye/templates/main.html:648
+#: motioneye/templates/main.html:663
 #, fuzzy
 msgid "username used for video streaming authentication. When Admin-only access is enabled, use credentials different from the Surveillance user."
 msgstr "имя пользователя, используемое для аутентификации потокового видео. При включении доступа только в Admin используйте учетные данные, отличные от пользователя Surveillance."
 
-#: motioneye/templates/main.html:653
+#: motioneye/templates/main.html:668
 msgid "password used for video streaming authentication. When Admin-only access is enabled, use credentials different from the Surveillance user."
 msgstr "Пароль для доступа к видеопотоку. Если включён параметр «Доступ только для администратора», используйте логин и пароль, отличающиеся от учётных данных пользователя видеонаблюдения."
 
-#: motioneye/templates/main.html:656
+#: motioneye/templates/main.html:671
 msgid "Movado-Optimigo"
 msgstr "Оптимизация движения"
 
-#: motioneye/templates/main.html:658
+#: motioneye/templates/main.html:673
 #, fuzzy
 msgid "ebligu ĉi tion, se vi volas pli malaltan kadran indicon por la livera fluo kiam neniu movo estas detektita"
 msgstr "Включите эту опцию, если вы хотите более низкую частоту кадров для потока, когда движение не обнаружено"
 
-#: motioneye/templates/main.html:664
+#: motioneye/templates/main.html:679
 msgid "Utilaj URLoj"
 msgstr "Полезные URL"
 
-#: motioneye/templates/main.html:667
+#: motioneye/templates/main.html:682
 msgid "Instantara URL"
 msgstr "URL снимка"
 
-#: motioneye/templates/main.html:670
+#: motioneye/templates/main.html:685
 msgid "URL kiu provizas JPEG-bildon kun la plej freŝa kaptaĵo de la kamerao"
 msgstr "URL, предоставляющий изображение в формате JPEG последнего снимка камеры"
 
-#: motioneye/templates/main.html:676
+#: motioneye/templates/main.html:691
 msgid "Flua URL"
 msgstr "URL потока"
 
-#: motioneye/templates/main.html:679
+#: motioneye/templates/main.html:694
 msgid "URL kiu provizas MJPEG-fluon de la kamerao"
 msgstr "URL, который обеспечивает поток MJPEG с камеры"
 
-#: motioneye/templates/main.html:685
+#: motioneye/templates/main.html:700
 #, fuzzy
 msgid "Enigita URL"
 msgstr "URL для встраивания"
 
-#: motioneye/templates/main.html:688
+#: motioneye/templates/main.html:703
 msgid "URL kiu provizas minimuman HTML-dokumenton enhavantan la kameraan kadron, preta por esti enigita"
 msgstr "URL-адрес, предоставляющий минимальный HTML-документ, содержащий камеру, готовый для встраивания"
 
-#: motioneye/templates/main.html:695
+#: motioneye/templates/main.html:709
+msgid "Remote motionEye UI"
+msgstr ""
+
+#: motioneye/templates/main.html:712
+msgid "opens the user interface of the motionEye that this camera belongs to"
+msgstr ""
+
+#: motioneye/templates/main.html:719
 #, fuzzy
 msgid "Ebligu ĉi tion, se vi volas kapti statika bildojn."
 msgstr "Включите, если вы хотите снимать статические изображения."
 
-#: motioneye/templates/main.html:696
+#: motioneye/templates/main.html:720
 msgid "Kaptitaj Bildoj"
 msgstr "Изображения"
 
-#: motioneye/templates/main.html:701
+#: motioneye/templates/main.html:725
 msgid "Nomo Bildo-Dosiero"
 msgstr "Имя файла"
 
-#: motioneye/templates/main.html:702 motioneye/templates/main.html:768
+#: motioneye/templates/main.html:726 motioneye/templates/main.html:792
 msgid "dosiernomo ŝablono…"
 msgstr "Шаблон имени файла…"
 
-#: motioneye/templates/main.html:703
+#: motioneye/templates/main.html:727
 msgid "Difinas la nomon ŝablonon por bilddosieroj (JPEG); la sekvaj specialaj tokensoj estas akceptitaj:%Y = jaro,%m = monato,%d = tago,%H = horo,%M = minuto,%S = sekundo,%q = kadro numero,%v = evento numero, / = subdosierujo."
 msgstr "Устанавливает шаблон имени для файлов JPEG; принимаются следующие специальные токены: %Y = год, %m = месяц, %d = день, %H = час, %M = минута, %S = секунда, %q = номер кадра, %v = номер события, / = подкаталог."
 
-#: motioneye/templates/main.html:706
+#: motioneye/templates/main.html:730
 msgid "Bildkvalito"
 msgstr "Качество изображения"
 
-#: motioneye/templates/main.html:708
+#: motioneye/templates/main.html:732
 msgid "agordas la JPEG-bildkvaliton (pli altaj valoroj produktas pli bonan bildan kvaliton sed postulas pli da stokado)"
 msgstr "Устанавливает качество изображения JPEG (более высокие значения дают лучшее качество изображения, но требуют больше памяти)"
 
-#: motioneye/templates/main.html:711
+#: motioneye/templates/main.html:735
 msgid "Kaptila reĝimo"
 msgstr "Режим захвата"
 
-#: motioneye/templates/main.html:714 motioneye/templates/main.html:831
+#: motioneye/templates/main.html:738 motioneye/templates/main.html:855
 #, fuzzy
 msgid "Moviĝa deĉenigo"
 msgstr "При обнаружении движения"
 
-#: motioneye/templates/main.html:715
+#: motioneye/templates/main.html:739
 msgid "Moviĝa deĉenigo (Unu bildo)"
 msgstr "При обнаружении движения (одно изображение)"
 
-#: motioneye/templates/main.html:716
+#: motioneye/templates/main.html:740
 #, fuzzy
 msgid "Intertempe"
 msgstr "Периодические снимки"
 
-#: motioneye/templates/main.html:717
+#: motioneye/templates/main.html:741
 msgid "Ĉiuj bildoj"
 msgstr "Все кадры"
 
-#: motioneye/templates/main.html:718
+#: motioneye/templates/main.html:742
 #, fuzzy
 msgid "Mane"
 msgstr "Вручную"
 
-#: motioneye/templates/main.html:721
+#: motioneye/templates/main.html:745
 msgid "Difinas la kapta reĝimon:"
 msgstr "Определяет режим захвата:"
 
-#: motioneye/templates/main.html:722
+#: motioneye/templates/main.html:746
 #, fuzzy
 msgid "Moviĝa deĉenigo = bildo kaptita ĉiufoje kiam moviĝo estas detektita,"
 msgstr "При обнаружении движения = изображение, полученное при каждом обнаружении движения,"
 
-#: motioneye/templates/main.html:723
+#: motioneye/templates/main.html:747
 #, fuzzy
 msgid "Intertempe = bildo kaptita ĉiun x sekundojn,"
 msgstr "Периодические снимки = изображение, снятое каждые х секунд,"
 
-#: motioneye/templates/main.html:724
+#: motioneye/templates/main.html:748
 #, fuzzy
 msgid "Ĉiuj bildoj = konservas ĉiun kadron en bildodosiero,"
 msgstr "Все кадры = сохраняет каждый кадр в отдельный файл изображения,"
 
-#: motioneye/templates/main.html:725
+#: motioneye/templates/main.html:749
 msgid "Mane = mana kapto kun dediĉita butono."
 msgstr "Вручную = создание снимков вручную с помощью кнопки снимка."
 
-#: motioneye/templates/main.html:728
+#: motioneye/templates/main.html:752
 #, fuzzy
 msgid "Interkapto-Intervalo"
 msgstr "Интервал между снимками"
 
-#: motioneye/templates/main.html:729 motioneye/templates/main.html:839
-#: motioneye/templates/main.html:911 motioneye/templates/main.html:1052
+#: motioneye/templates/main.html:753 motioneye/templates/main.html:863
+#: motioneye/templates/main.html:935 motioneye/templates/main.html:1087
 #: motioneye/utils/dtconv.py:152 motioneye/utils/dtconv.py:155
 #, fuzzy
 msgid "sekundoj"
 msgstr "секунды"
 
-#: motioneye/templates/main.html:730
+#: motioneye/templates/main.html:754
 msgid "agordas la intervalon (en sekundoj) por la kaptiloj"
 msgstr "Устанавливает интервал (в секундах) для снимков"
 
-#: motioneye/templates/main.html:733
+#: motioneye/templates/main.html:757
 #, fuzzy
 msgid "Konservi bildojn"
 msgstr "Сохранять изображения"
 
-#: motioneye/templates/main.html:736 motioneye/templates/main.html:846
+#: motioneye/templates/main.html:760 motioneye/templates/main.html:870
 #, fuzzy
 msgid "Dum unu tago"
 msgstr "Один день"
 
-#: motioneye/templates/main.html:737 motioneye/templates/main.html:847
+#: motioneye/templates/main.html:761 motioneye/templates/main.html:871
 msgid "Dum unu semajno"
 msgstr "Неделю"
 
-#: motioneye/templates/main.html:738 motioneye/templates/main.html:848
+#: motioneye/templates/main.html:762 motioneye/templates/main.html:872
 #, fuzzy
 msgid "Dum unu monato"
 msgstr "Месяц"
 
-#: motioneye/templates/main.html:739 motioneye/templates/main.html:849
+#: motioneye/templates/main.html:763 motioneye/templates/main.html:873
 #, fuzzy
 msgid "Dum unu jaro"
 msgstr "Один год"
 
-#: motioneye/templates/main.html:740 motioneye/templates/main.html:850
+#: motioneye/templates/main.html:764 motioneye/templates/main.html:874
 #, fuzzy
 msgid "Porĉiame"
 msgstr "Бессрочно"
 
-#: motioneye/templates/main.html:741 motioneye/templates/main.html:851
+#: motioneye/templates/main.html:765 motioneye/templates/main.html:875
 #, fuzzy
 msgid "Propra"
 msgstr "Свое значение"
 
-#: motioneye/templates/main.html:744
+#: motioneye/templates/main.html:768
 #, fuzzy
 msgid "Bildoj pli aĝaj ol la difinita daŭro estas aŭtomate forigitaj por liberigi stokadan spacon."
 msgstr "Изображения старше указанного срока автоматически удаляются, чтобы освободить место в хранилище."
 
-#: motioneye/templates/main.html:747
+#: motioneye/templates/main.html:771
 #, fuzzy
 msgid "Bildaj Vivdaŭro"
 msgstr "Срок хранения снимков"
 
-#: motioneye/templates/main.html:749
+#: motioneye/templates/main.html:773
 msgid "Difinas la nombron da tagoj post kiuj la bildoj estos forigitaj aŭtomate."
 msgstr "Определяет количество дней, по истечении которых изображения будут автоматически удаляться."
 
-#: motioneye/templates/main.html:752
+#: motioneye/templates/main.html:776
 #, fuzzy
 msgid "Ebligu manaj kaptoj"
 msgstr "Включить ручное создание снимков"
 
-#: motioneye/templates/main.html:754
+#: motioneye/templates/main.html:778
 #, fuzzy
 msgid "Kiam ĉi tio estas enŝaltita, butono sur la kameraa kadro permesos al vi permane preni kaptojn."
 msgstr "Если эта функция включена, на изображении с камеры появится кнопка для создания снимков вручную."
 
-#: motioneye/templates/main.html:761
+#: motioneye/templates/main.html:785
 #, fuzzy
 msgid "ebligu ĉi tion, se vi volas registri filmojn"
 msgstr "Включите эту функцию, если хотите записывать видео"
 
-#: motioneye/templates/main.html:762
+#: motioneye/templates/main.html:786
 msgid "Filmoj"
 msgstr "Видео"
 
-#: motioneye/templates/main.html:767
+#: motioneye/templates/main.html:791
 msgid "Filma Dosiernomo"
 msgstr "Имя файла"
 
-#: motioneye/templates/main.html:769
+#: motioneye/templates/main.html:793
 #, fuzzy
 msgid "Difinas la nomon ŝablonon por por la filmdosieroj; la sekvaj specialaj tokensoj estas akceptitaj:%Y = jaro,%m = monato,%d = tago,%H = horo,%M = minuto,%S = sekundo,%q = kadro numero,%v = evento numero, / = subdosierujo."
 msgstr "Задаёт шаблон имён видеофайлов. Поддерживаются следующие специальные обозначения: %Y — год, %m — месяц, %d — день, %H — час, %M — минута, %S — секунда, %q — номер кадра, %v — номер события, / — создание подпапки."
 
-#: motioneye/templates/main.html:772
+#: motioneye/templates/main.html:796
 #, fuzzy
 msgid "Rekta kopia filmeto"
 msgstr "Передача видео без обработки"
 
-#: motioneye/templates/main.html:774
+#: motioneye/templates/main.html:798
 #, fuzzy
 msgid "Kreu filmojn rekte de la kamerao. Ĉi tiu opcio devus redukti CPU-uzadon sed pliigi memorpostulojn. Neniu bilda prilaborado estas farita, do tekstoj interkovras, privatecaj maskoj ktp. ne estos sur la rezulta video."
 msgstr "Создаёт видеофайлы непосредственно из видеопотока камеры. Этот параметр снижает нагрузку на процессор, но увеличивает потребление оперативной памяти. Изображение не обрабатывается, поэтому текстовые наложения, маски приватности и другие элементы обработки не попадут в итоговое видео."
 
-#: motioneye/templates/main.html:777
+#: motioneye/templates/main.html:801
 msgid "Filmformato"
 msgstr "Формат видео"
 
-#: motioneye/templates/main.html:820
+#: motioneye/templates/main.html:844
 #, fuzzy
 msgid "Agordas la filmdosieron; ne ĉiuj formatoj garantias funkcii en ĉiuj sistemoj; se vi dubas, testu ĉiun formaton kaj elektu tiun, kiu plej bone funkcias per via filmetilo."
 msgstr "Задаёт формат видеофайлов. Не все форматы гарантированно работают во всех системах. Если сомневаетесь, проверьте каждый формат и выберите тот, который лучше всего воспроизводится в вашем видеоплеере."
 
-#: motioneye/templates/main.html:823
+#: motioneye/templates/main.html:847
 msgid "Filma Kvalito"
 msgstr "Качество видео"
 
-#: motioneye/templates/main.html:825
+#: motioneye/templates/main.html:849
 msgid "Agordas la MPEG-video-kvaliton (pli altaj valoroj produktas pli bonan videokvaliton sed postulas pli da stokado)."
 msgstr "Устанавливает качество видео MPEG (более высокие значения дают лучшее качество видео, но требуют больше памяти)."
 
-#: motioneye/templates/main.html:828
+#: motioneye/templates/main.html:852
 msgid "Rekorda reĝimo"
 msgstr "Режим записи"
 
-#: motioneye/templates/main.html:832
+#: motioneye/templates/main.html:856
 msgid "Kontinua registrado"
 msgstr "Непрерывная запись"
 
-#: motioneye/templates/main.html:835
+#: motioneye/templates/main.html:859
 #, fuzzy
 msgid "Agordas la registradreĝimon: Moviĝa deĉenigo = nova filmo kreita kiam ajn moviĝo estas detektita, Kontinua Registrado = unu granda filma dosiero."
 msgstr "Задаёт режим записи: «При обнаружении движения» — при обнаружении движения создаётся новый видеофайл; «Непрерывная запись» — запись ведётся в один большой видеофайл."
 
-#: motioneye/templates/main.html:838
+#: motioneye/templates/main.html:862
 msgid "Maksimuma filma daŭro"
 msgstr "Максимальная продолжительность видео"
 
-#: motioneye/templates/main.html:840
+#: motioneye/templates/main.html:864
 #, fuzzy
 msgid "Agordas la maksimuman longon de filmoj en sekundoj; se la movada evento daŭras pli longe, nova filmdosiero estas kreita; uzu 0 por senlima longo."
 msgstr "Задаёт максимальную продолжительность видеозаписи в секундах. Если событие с движением длится дольше, создаётся новый видеофайл. Укажите 0, чтобы не ограничивать продолжительность записи."
 
-#: motioneye/templates/main.html:843
+#: motioneye/templates/main.html:867
 #, fuzzy
 msgid "Konservi filmojn"
 msgstr "Сохранять видео"
 
-#: motioneye/templates/main.html:854
+#: motioneye/templates/main.html:878
 #, fuzzy
 msgid "Filmoj pli aĝaj ol la difinita daŭro estas aŭtomate forigitaj por liberigi stokadon."
 msgstr "Видеозаписи старше указанного срока автоматически удаляются, чтобы освободить место в хранилище."
 
-#: motioneye/templates/main.html:857
+#: motioneye/templates/main.html:881
 msgid "Filmoj Vivdaŭro"
 msgstr "Срок хранения"
 
-#: motioneye/templates/main.html:858 motioneye/utils/dtconv.py:131
+#: motioneye/templates/main.html:882 motioneye/utils/dtconv.py:131
 msgid "tagoj"
 msgstr "дней"
 
-#: motioneye/templates/main.html:859
+#: motioneye/templates/main.html:883
 #, fuzzy
 msgid "Agordas la nombron da tagoj post kiuj la filmoj estos forigitaj aŭtomate."
 msgstr "Задаёт количество дней, по истечении которых видеозаписи будут автоматически удалены."
 
-#: motioneye/templates/main.html:866
+#: motioneye/templates/main.html:890
 #, fuzzy
 msgid "Aktivigu ĉi tion, por uzi kaj agordi la mekanismon por detekti movadon."
 msgstr "Включите эту функцию, чтобы использовать и настраивать механизм обнаружения движения."
 
-#: motioneye/templates/main.html:867
+#: motioneye/templates/main.html:891
 msgid "Movado-Detekto"
 msgstr "Обнаружение движения"
 
-#: motioneye/templates/main.html:872
-#, fuzzy
-msgid "Kadra ŝanĝo sojlo"
-msgstr "Порог изменения кадра"
-
-#: motioneye/templates/main.html:874
-#, fuzzy
-msgid "Indikas la minimuman procenton de la bildo, kiu devas ŝanĝi inter du pluaj kadroj por detekti movadon (pli malgrandaj valoroj donas pli sentivan detekton, sed inklinas al falsaj pozitivoj)."
-msgstr "Задаёт минимальную долю изображения в процентах, которая должна измениться между двумя последовательными кадрами, чтобы было обнаружено движение. (чем меньше значение, тем чувствительнее обнаружение, но тем выше вероятность ложных срабатываний)."
-
-#: motioneye/templates/main.html:877
-msgid "Maksimuma ŝanĝo sojlo"
-msgstr "Максимальный порог изменения"
-
-#: motioneye/templates/main.html:879
-#, fuzzy
-msgid "Starigas la nombron da rastrumeroj ŝanĝitaj inter kadroj super kiuj movo ne plu ekigas (0 malŝaltas la limon)."
-msgstr "Задаёт максимальное количество пикселей, которые могут измениться между кадрами, при котором обнаружение движения ещё срабатывает. (значение 0 отключает ограничение)."
-
-#: motioneye/templates/main.html:882
+#: motioneye/templates/main.html:896
 msgid "Aŭtomata sojla agordo"
 msgstr "Автоматическая настройка порога"
 
-#: motioneye/templates/main.html:884
+#: motioneye/templates/main.html:898
 #, fuzzy
 msgid "Ebligu tion aŭtomate ĝustigi la sojlon."
 msgstr "Включите эту функцию, чтобы автоматически регулировать порог обнаружения движения."
 
-#: motioneye/templates/main.html:887
+#: motioneye/templates/main.html:901
+#, fuzzy
+msgid "Kadra ŝanĝo sojlo"
+msgstr "Порог изменения кадра"
+
+#: motioneye/templates/main.html:903
+#, fuzzy
+msgid "Indikas la minimuman procenton de la bildo, kiu devas ŝanĝi inter du pluaj kadroj por detekti movadon (pli malgrandaj valoroj donas pli sentivan detekton, sed inklinas al falsaj pozitivoj)."
+msgstr "Задаёт минимальную долю изображения в процентах, которая должна измениться между двумя последовательными кадрами, чтобы было обнаружено движение. (чем меньше значение, тем чувствительнее обнаружение, но тем выше вероятность ложных срабатываний)."
+
+#: motioneye/templates/main.html:906
+msgid "Maksimuma ŝanĝo sojlo"
+msgstr "Максимальный порог изменения"
+
+#: motioneye/templates/main.html:908
+#, fuzzy
+msgid "Starigas la nombron da rastrumeroj ŝanĝitaj inter kadroj super kiuj movo ne plu ekigas (0 malŝaltas la limon)."
+msgstr "Задаёт максимальное количество пикселей, которые могут измениться между кадрами, при котором обнаружение движения ещё срабатывает. (значение 0 отключает ограничение)."
+
+#: motioneye/templates/main.html:911
 msgid "Aŭtomata bruo-detekto"
 msgstr "Автоматическое обнаружение шума"
 
-#: motioneye/templates/main.html:889
+#: motioneye/templates/main.html:913
 #, fuzzy
 msgid "Ebligu tion por aŭtomate ĝustigi la nivelon de bruo."
 msgstr "Включите эту функцию, чтобы автоматически регулировать уровень шума."
 
-#: motioneye/templates/main.html:892
+#: motioneye/templates/main.html:916
 msgid "Bruo-nivelo"
 msgstr "Уровень шума"
 
-#: motioneye/templates/main.html:894
+#: motioneye/templates/main.html:918
 #, fuzzy
 msgid "Permane agordas la bruan nivelon al fiksita valoro."
 msgstr "Позволяет вручную задать фиксированный уровень шума."
 
-#: motioneye/templates/main.html:897
+#: motioneye/templates/main.html:921
 #, fuzzy
 msgid "Detekto de lumaj ŝanĝoj"
 msgstr "Обнаружение изменений освещения"
 
-#: motioneye/templates/main.html:899
+#: motioneye/templates/main.html:923
 #, fuzzy
 msgid "Difinas la procenton de la bildo, kiu bezonas ŝanĝi, por ke la evento estu traktata kiel subita luma ŝanĝo anstataŭ moviĝo (0% malebligas la funkcion)."
 msgstr "Задаёт процент изображения, который должен измениться, чтобы событие считалось резким изменением освещения, а не движением. (значение 0% отключает эту функцию)."
 
-#: motioneye/templates/main.html:902
+#: motioneye/templates/main.html:926
 #, fuzzy
 msgid "Makula filtrilo"
 msgstr "Фильтр удаления пятен"
 
-#: motioneye/templates/main.html:904
+#: motioneye/templates/main.html:928
 #, fuzzy
 msgid "Ebligu tion apliki makulan filtrilon al kadroj antaŭ ol detekti movadon."
 msgstr "Включите эту функцию, чтобы применять фильтр удаления пятен к кадрам перед обнаружением движения."
 
-#: motioneye/templates/main.html:910
+#: motioneye/templates/main.html:934
 #, fuzzy
 msgid "Senmovada daŭro"
 msgstr "Интервал без движения"
 
-#: motioneye/templates/main.html:912
+#: motioneye/templates/main.html:936
 #, fuzzy
 msgid "Agordas la nombron da sekundoj da silento (t.e. neniu moviĝo), kiuj markas la finon de movada okazaĵo."
 msgstr "Задаёт количество секунд без движения, по истечении которых событие движения считается завершённым."
 
-#: motioneye/templates/main.html:915
+#: motioneye/templates/main.html:939
 #, fuzzy
 msgid "Kaptita Antaŭe"
 msgstr "Кадры до события"
 
-#: motioneye/templates/main.html:916 motioneye/templates/main.html:921
-#: motioneye/templates/main.html:926
+#: motioneye/templates/main.html:940 motioneye/templates/main.html:945
+#: motioneye/templates/main.html:950
 msgid "kadroj"
 msgstr "кадров"
 
-#: motioneye/templates/main.html:917
+#: motioneye/templates/main.html:941
 #, fuzzy
 msgid "Starigas la nombron de kadroj kaptitaj (kaj inkluzivitaj en la filmo) antaŭ ol moviĝokazaĵo estas detektita."
 msgstr "Задаёт количество кадров, которые будут захвачены и включены в видеозапись до обнаружения движения."
 
-#: motioneye/templates/main.html:920
+#: motioneye/templates/main.html:944
 #, fuzzy
 msgid "Kaptita Post"
 msgstr "Кадры после события"
 
-#: motioneye/templates/main.html:922
+#: motioneye/templates/main.html:946
 #, fuzzy
 msgid "Starigas la nombron de kadroj kaptotaj (kaj inkluzivitaj en la filmo) post la fino de movada evento."
 msgstr "Задаёт количество кадров, которые будут захвачены и включены в видеозапись после завершения события движения."
 
-#: motioneye/templates/main.html:925
+#: motioneye/templates/main.html:949
 #, fuzzy
 msgid "Minimumaj movaj kadroj"
 msgstr "Минимум кадров движения"
 
-#: motioneye/templates/main.html:927
+#: motioneye/templates/main.html:951
 #, fuzzy
 msgid "Fiksas la minimuman nombron da pluaj movaj kadroj necesaj por komenci moviĝan eventon."
 msgstr "Задаёт минимальное количество последовательных кадров с движением, необходимое для начала события."
 
-#: motioneye/templates/main.html:933
+#: motioneye/templates/main.html:957
 msgid "Masko"
 msgstr "Маска"
 
-#: motioneye/templates/main.html:935
+#: motioneye/templates/main.html:959
 #, fuzzy
 msgid "Ebligas bildigan maskeradon por pli selektema kaj preciza moviĝo-detekto."
 msgstr "Включает маскирование изображения для более точного и избирательного обнаружения движения."
 
-#: motioneye/templates/main.html:938
+#: motioneye/templates/main.html:962
 msgid "Tipo de masko"
 msgstr "Тип маски"
 
-#: motioneye/templates/main.html:941
+#: motioneye/templates/main.html:965
 #, fuzzy
 msgid "Inteligenta"
 msgstr "Умная"
 
-#: motioneye/templates/main.html:942
+#: motioneye/templates/main.html:966
 #, fuzzy
 msgid "Redaktebla"
 msgstr "Пользовательская"
 
-#: motioneye/templates/main.html:945
+#: motioneye/templates/main.html:969
 #, fuzzy
 msgid "La Inteligenta opcio aŭtomate detektas regionojn per regula movado kaj dinamike kreas internan maskon, dum la Redaktebla opcio permesas permane konstrui ĝin mem."
 msgstr "В режиме «Умная» программа автоматически обнаруживает области с регулярным движением и динамически формирует внутреннюю маску. В режиме «Пользовательская» маску можно создать вручную."
 
-#: motioneye/templates/main.html:948
+#: motioneye/templates/main.html:972
 #, fuzzy
 msgid "Inteligenta-maska Malrapideco"
 msgstr "Инерционность умной маски"
 
-#: motioneye/templates/main.html:950
+#: motioneye/templates/main.html:974
 #, fuzzy
 msgid "Pli altaj valoroj donas pli daŭran maskon kun pli malrapida konstruprocezo."
 msgstr "Чем выше значение, тем дольше сохраняется умная маска и тем медленнее она формируется."
 
-#: motioneye/templates/main.html:959
+#: motioneye/templates/main.html:983
 msgid "Alklaku ĉi tiun butonon por ebligi/malebligi la maskan redaktilon."
 msgstr "Нажмите эту кнопку, чтобы включить или выключить редактор маски."
 
-#: motioneye/templates/main.html:963
-#, fuzzy
-msgid "Purigi maskon"
-msgstr "Очистить маску"
-
-#: motioneye/templates/main.html:964
-msgid "Alklaku ĉi tiun butonon por malplenigi la nunan maskon."
-msgstr "Нажмите эту кнопку, чтобы очистить текущую маску."
-
-#: motioneye/templates/main.html:970
+#: motioneye/templates/main.html:999
 #, fuzzy
 msgid "Montri Kadro-Ŝanĝojn"
 msgstr "Показывать изменения кадра"
 
-#: motioneye/templates/main.html:972
+#: motioneye/templates/main.html:1001
 #, fuzzy
 msgid "Se ĉi tio estas aktiva, la bilda ŝanĝojn (nombro de pikseloj kaj la modifita areo) estas montritaj en la video; provizore ebligigu ĉi tion por ĝustigi agordojn de moviĝo-detekto."
 msgstr "Если эта функция включена, на видео отображаются изменения между кадрами: количество изменившихся пикселей и область изображения, в которой произошли изменения. Временно включите эту функцию, чтобы настроить параметры обнаружения движения."
 
-#: motioneye/templates/main.html:975
+#: motioneye/templates/main.html:1004
 #, fuzzy
 msgid "Krei debug media files"
 msgstr "Создавать отладочные медиа-файлы"
 
-#: motioneye/templates/main.html:977
+#: motioneye/templates/main.html:1006
 #, fuzzy
 msgid "Kiam ebligite, kreas specialajn filmojn kaj bildojn, kiuj helpas elpurigi problemojn de moviĝo-detekto."
 msgstr "При включении этой функции создаются специальные видеофайлы и изображения, помогающие выявлять и устранять проблемы с обнаружением движения."
 
-#: motioneye/templates/main.html:980
+#: motioneye/templates/main.html:1009
 #, fuzzy
 msgid "Manual motion event button"
 msgstr "Кнопка запуска"
 
-#: motioneye/templates/main.html:982
+#: motioneye/templates/main.html:1011
 #, fuzzy
 msgid "If enabled, an action button is added to the camera frame, which allows to start and end a manual motion event. This can be used to manually create motion-triggered recordings, and test the motion notification pipeline."
 msgstr "Если включена, кнопка действия состоит в том, чтобы добавить к раме камеры, которая будет начинать и заканчивать ручное событие движения. Это может быть использовано для ручного создания выбора движения и тестирования движения, чтобы отметить трубопровод."
 
-#: motioneye/templates/main.html:985
+#: motioneye/templates/main.html:1014
 #, fuzzy
 msgid "Motion detection toggle button"
 msgstr "Кнопка движения"
 
-#: motioneye/templates/main.html:987
+#: motioneye/templates/main.html:1016
 #, fuzzy
 msgid "If enabled, an action button is added to the camera frame, which allows to temporarily pause and reactivate motion detection. Saving settings, adding/removing cameras, and restarting motionEye resets the state."
 msgstr "Если включена, кнопка действия состоит в том, чтобы добавить к кадру камеры, поэтому вы можете выбрать картинку движения. Спасательная комната, содержание/перенос расписания, и перезагрузка движенияЭйе смещает государство."
 
-#: motioneye/templates/main.html:993
+#: motioneye/templates/main.html:1022
 #, fuzzy
 msgid "Ebligu tion se vi volas esti sciigita kiam moviĝo estas detektita."
 msgstr "Включите эту функцию, если хотите получать уведомления об обнаружении движения."
 
-#: motioneye/templates/main.html:994
+#: motioneye/templates/main.html:1023
 msgid "Moviĝaj sciigoj"
 msgstr "Уведомления о движении"
 
-#: motioneye/templates/main.html:1006
+#: motioneye/templates/main.html:1035
 msgid "Sendi retpoŝton"
 msgstr "Отправить письмо"
 
-#: motioneye/templates/main.html:1008
+#: motioneye/templates/main.html:1037
 msgid "Aktivigu ĉi tiun opcion, se vi volas ricevi retpoŝton ĉiufoje kiam moviĝokazaĵo estas detektita."
 msgstr "Активируйте эту опцию, если вы хотите получать электронную почту каждый раз, когда обнаруживается инцидент движения."
 
-#: motioneye/templates/main.html:1011
+#: motioneye/templates/main.html:1040
 msgid "Retpoŝtadresoj"
 msgstr "Адреса электронной почты"
 
-#: motioneye/templates/main.html:1012
+#: motioneye/templates/main.html:1041
 msgid "retpoŝtadresoj…"
 msgstr "адрес электронной почты …"
 
-#: motioneye/templates/main.html:1013
+#: motioneye/templates/main.html:1042
 msgid "Retpoŝtadresoj (apartigitaj per komo) aldonitaj ĉi tie ricevos sciigojn kiam ajn moviĝokazaĵo estas detektita."
 msgstr "Адреса электронной почты (разделенные запятыми), добавленные здесь, будут получать уведомления при каждом обнаружении движения."
 
-#: motioneye/templates/main.html:1016
+#: motioneye/templates/main.html:1045
 msgid "Servilo SMTP"
 msgstr "SMTP-сервер"
 
-#: motioneye/templates/main.html:1017
+#: motioneye/templates/main.html:1046
 msgid "ekz. smtp.gmail.com"
 msgstr "например. smtp.gmail.com"
 
-#: motioneye/templates/main.html:1018
+#: motioneye/templates/main.html:1047
 msgid "Enigu la hostname aŭ IP-adreson de via SMTP-servilo (por uzado de Gmail smtp.gmail.com)."
 msgstr "Введите имя хоста или IP-адрес вашего SMTP-сервера (для использования Gmail smtp.gmail.com)."
 
-#: motioneye/templates/main.html:1021
+#: motioneye/templates/main.html:1050
 msgid "SMTP Haveno"
 msgstr "Порт SMTP"
 
-#: motioneye/templates/main.html:1022
+#: motioneye/templates/main.html:1051
 msgid "ekz. 587"
 msgstr "587"
 
-#: motioneye/templates/main.html:1023
-msgid "Eniru la havenon uzatan de via SMTP-servilo (kutime 465 por ne-TLS-ligoj kaj 587 por TLS-ligoj)."
-msgstr "Введите порт, используемый вашим SMTP-сервером (обычно 465 для соединений без TLS и 587 для соединений TLS)."
+#: motioneye/templates/main.html:1052
+msgid "the port of your SMTP server: usually 465 for TLS, 587 for STARTTLS, and 25 without encryption; e.g. Gmail accepts 465 with TLS and 587 with STARTTLS"
+msgstr ""
 
-#: motioneye/templates/main.html:1026
+#: motioneye/templates/main.html:1055
 msgid "SMTP-Konto"
 msgstr "Учетная запись SMTP"
 
-#: motioneye/templates/main.html:1027
+#: motioneye/templates/main.html:1056
 msgid "konto@gmail.com…"
 msgstr "account@gmail.com…"
 
-#: motioneye/templates/main.html:1028
+#: motioneye/templates/main.html:1057
 msgid "Enigu vian SMTPan konton (kutime via retpoŝta adreso)."
 msgstr "Введите вашу учетную запись SMTP (обычно ваш адрес электронной почты)."
 
-#: motioneye/templates/main.html:1031
+#: motioneye/templates/main.html:1060
 msgid "SMTP Pasvorto"
 msgstr "Пароль SMTP"
 
-#: motioneye/templates/main.html:1033
-msgid "Enigu vian SMTPan pasvorton (por Gmail uzu vian Google-pasvorton aŭ app-specifan generitan pasvorton)."
-msgstr "Введите свой пароль SMTP (для Gmail используйте свой пароль Google или пароль, созданный приложением)."
+#: motioneye/templates/main.html:1062
+msgid "your SMTP account password; for Gmail, use an app password from your Google account, as Gmail refuses the account password itself"
+msgstr ""
 
-#: motioneye/templates/main.html:1036
+#: motioneye/templates/main.html:1065
 msgid "De adreso"
 msgstr "С адреса"
 
-#: motioneye/templates/main.html:1037
+#: motioneye/templates/main.html:1066
 msgid "retpoŝta adreso…"
 msgstr "Адрес электронной почты …"
 
-#: motioneye/templates/main.html:1038
+#: motioneye/templates/main.html:1067
 msgid "Agordi kutimon De adreso, se via SMTP-servo postulas unu (la unua destina retpoŝta adreso estos uzata se lasita malplena)."
 msgstr "Установка пользовательского адреса «От», если он требуется для вашей службы SMTP (будет использоваться первый адрес электронной почты назначения, если оставить его пустым)."
 
-#: motioneye/templates/main.html:1041
-msgid "Uzi TLS"
-msgstr "Используйте TLS"
+#: motioneye/templates/main.html:1070
+msgid "Encryption"
+msgstr ""
 
-#: motioneye/templates/main.html:1043
-msgid "Ebligu tion, se via SMTP-servilo postulas TLS (Gmail bezonas ĉi tion por ebligi)."
-msgstr "Включите это, если ваш SMTP-сервер требует TLS (Gmail требует, чтобы это было включено)."
+#: motioneye/templates/main.html:1073
+msgid "none"
+msgstr ""
 
-#: motioneye/templates/main.html:1051
+#: motioneye/templates/main.html:1078
+msgid "how the connection to your SMTP server is encrypted: TLS encrypts it from the start (usually port 465), STARTTLS connects unencrypted and then switches to encryption (usually port 587); choose what your provider names"
+msgstr ""
+
+#: motioneye/templates/main.html:1086
 msgid "Aldonitaj bildoj tempo-intervalo"
 msgstr "Добавлен интервал времени картинок"
 
-#: motioneye/templates/main.html:1053
+#: motioneye/templates/main.html:1088
 #, fuzzy
 msgid "Difinas la tempo-serĉan intervalon por uzi dum kreado de retpoŝtaj ligiloj (pli altaj valoroj generas retpoŝtojn kun pli da bildoj koste de pliigita prokrasta sciigo); agordi al 0 por malebligi aldonitabildojn; vi ankaŭ devas rajtigi «Kaptitaj bildoj» por ke ĉi tio funkciu."
 msgstr "Задаёт интервал поиска снимков для включения во вложения электронных писем. Чем выше значение, тем больше снимков будет приложено к письму, но тем дольше будет задержка перед отправкой уведомления. Значение 0 отключает вложение снимков. Для работы этой функции также необходимо включить параметр «Статичные изображения» (Still Images)."
 
-#: motioneye/templates/main.html:1057
+#: motioneye/templates/main.html:1092
 msgid "Testi retpoŝto"
 msgstr "Тестовое письмо"
 
-#: motioneye/templates/main.html:1058
+#: motioneye/templates/main.html:1093
 msgid "Alklaku ĉi tiun butonon por testi retpoŝtajn sciigojn post kiam vi plenigis la postulatajn detalojn."
 msgstr "Нажмите на эту кнопку, чтобы протестировать уведомления по электронной почте после того, как вы заполните необходимые данные."
 
-#: motioneye/templates/main.html:1064
+#: motioneye/templates/main.html:1099
 msgid "Sendu Telegraman Sciigon"
 msgstr "Отправить уведомление в Telegram"
 
-#: motioneye/templates/main.html:1066
+#: motioneye/templates/main.html:1101
 #, fuzzy
 msgid "ebligu tion se vi volas ricevi telegraman mesaĝon kiam ajn moviĝa evento estas detektita"
 msgstr "Включите эту функцию, если хотите получать сообщения в Telegram при каждом обнаружении движения."
 
-#: motioneye/templates/main.html:1069
+#: motioneye/templates/main.html:1104
 msgid "HTTP API ĵetono"
 msgstr "Токен HTTP API"
 
-#: motioneye/templates/main.html:1070
+#: motioneye/templates/main.html:1105
 msgid "Ekzemplo: 93847672:AACdSn843hsjJsh32bSmdN3sHsh2bsh0xRs_32dbcr1W"
 msgstr "Пример: 93847672: AACdSn843hsjJsh32bSmdN3sHsh2bsh0xRs_32dbcr1W"
 
-#: motioneye/templates/main.html:1071
+#: motioneye/templates/main.html:1106
 #, fuzzy
 msgid "Kreante la telegram-bot-babilejon, vi ricevos API-ĵetonon, kiun vi devas enigi ĉi tie. Alklaku la API-butonon sube por paŝo-post-paŝa gvidilo pri kiel akiri vian API-ĵetonon. Ankaŭ nepre babili kun via lastatempe kreita «bot» post kiam via ŝlosilo estas generita, por certigi, ke vi ricevas mesaĝojn."
 msgstr "Создайте Telegram-бота и скопируйте полученный API-токен в это поле. Нажмите кнопку «API» ниже, чтобы открыть пошаговую инструкцию по созданию бота и получению токена. После этого откройте чат с ботом в Telegram и нажмите «Запустить», чтобы он мог отправлять вам уведомления."
 
-#: motioneye/templates/main.html:1074
+#: motioneye/templates/main.html:1109
 msgid "Babileja ID"
 msgstr "ID чата"
 
-#: motioneye/templates/main.html:1075
+#: motioneye/templates/main.html:1110
 msgid "Ekzemplo: 938272312"
 msgstr "Пример: 938272312"
 
-#: motioneye/templates/main.html:1076
+#: motioneye/templates/main.html:1111
 msgid "Kreu novan babilejon al id_chatbot (@id_chatbot) kaj elektu starti. La babilejo redonos la necesan numeron por ĉi tiu kampo."
 msgstr "Создайте новый чат с id_chatbot (@id_chatbot) и выберите начало. Чат вернет необходимое число для этого поля."
 
-#: motioneye/templates/main.html:1079
+#: motioneye/templates/main.html:1114
+msgid "Topic ID (optional)"
+msgstr ""
+
+#: motioneye/templates/main.html:1116
+msgid "Leave blank for General or for chats without topics. For another topic, copy its link from the topic list and enter the last number (for example, 42 in t.me/c/123456789/42)."
+msgstr ""
+
+#: motioneye/templates/main.html:1119
 #, fuzzy
 msgid "Alkroĉitaj Bildoj Tempo"
 msgstr "Интервал снимков"
 
-#: motioneye/templates/main.html:1081
+#: motioneye/templates/main.html:1121
 #, fuzzy
 msgid "difinas la bildan serĉtempan intervalon por krei telegramajn aldonojn (pli altaj valoroj generas pli da bildoj koste de pliigita sciiga prokrasto); agordi al 0 por malebligi bildajn aldonaĵojn; vi devas ankaŭ ebligi Senmovajn Bildojn por ke ĉi tio funkciu; vi volos ludi per ĉi tiu numero ĝis bildo estos sendita. Bona komenca numero estas 30 se vi agordas senmovajn bildojn al unu bildmoviĝo ekigita. Por norma movado ekigita, starigu ĉi tion multe pli malalte."
 msgstr "Задаёт интервал поиска снимков для прикрепления к сообщениям в Telegram. Чем выше значение, тем больше снимков будет приложено, но тем дольше придётся ждать уведомления. Укажите 0, чтобы отключить отправку снимков во вложениях. Для работы этой функции также необходимо включить параметр «Статичные изображения» (Still Images). Подберите подходящее значение, при котором снимки будут отправляться. Если для параметра «Статичные изображения» выбран режим «Одно изображение при обнаружении движения», начните со значения 30. Для стандартного режима срабатывания по движению установите значительно меньшее значение."
 
-#: motioneye/templates/main.html:1084
+#: motioneye/templates/main.html:1124
+msgid "Send the text first"
+msgstr ""
+
+#: motioneye/templates/main.html:1126
+msgid "send the message as soon as motion is detected, and the pictures afterwards as replies to it; otherwise the whole notification waits for the pictures"
+msgstr ""
+
+#: motioneye/templates/main.html:1129
+msgid "Send Movies"
+msgstr ""
+
+#: motioneye/templates/main.html:1131
+msgid "send each movie when its recording ends, as a video of at most 50 MB, the most a bot can send; larger movies are not sent"
+msgstr ""
+
+#: motioneye/templates/main.html:1134
 msgid "API-Informoj"
 msgstr "Про API"
 
-#: motioneye/templates/main.html:1085
+#: motioneye/templates/main.html:1135
 msgid "Testo"
 msgstr "Тест"
 
-#: motioneye/templates/main.html:1091 motioneye/templates/main.html:1141
+#: motioneye/templates/main.html:1141 motioneye/templates/main.html:1196
 msgid "Alvoki URL"
 msgstr "Вызвать URL"
 
-#: motioneye/templates/main.html:1093
+#: motioneye/templates/main.html:1143
 msgid "Ebligu ĉi tion, se vi volas, ke URL estu petata kiam ajn moviĝokazaĵo estas detektita."
 msgstr "Включите этот параметр, если вы хотите, чтобы URL запрашивался при обнаружении события движения."
 
-#: motioneye/templates/main.html:1097
+#: motioneye/templates/main.html:1147
 #, fuzzy
 msgid "ekz. http://ekzemplo.com/sciigi/"
 msgstr "например. http://example.com/notify/"
 
-#: motioneye/templates/main.html:1098
+#: motioneye/templates/main.html:1148
 msgid "URL por esti petita kiam moviĝo estas detektita; la sekvaj specialaj ŝparvojoj estas akceptitaj: %Y = jaro, %m = monato, %d = tago, %H = horo, %M = minuto, %S = sekundo, %q = kadro-numero, %v = okaza numero"
 msgstr "URL-адрес, запрашиваемый при обнаружении движения; принимаются следующие специальные сочетания клавиш: %Y = год, %m = месяц, %d = день, %H = час, %M = минута, %S = секунда, %q = номер кадра , %v = номер события"
 
-#: motioneye/templates/main.html:1110 motioneye/templates/main.html:1160
+#: motioneye/templates/main.html:1165 motioneye/templates/main.html:1220
 msgid "La HTTP-metodo por uzi kiam vi petas URL (la donitaj URL-parametroj estos transdonitaj kiel indikite ĉi tie)."
 msgstr "Метод HTTP, используемый при запросе URL (данные параметры URL будут доставлены, как указано здесь)."
 
-#: motioneye/templates/main.html:1121 motioneye/templates/main.html:1171
+#: motioneye/templates/main.html:1176 motioneye/templates/main.html:1231
 msgid "Lanĉi komando"
 msgstr "Выполнить команду"
 
-#: motioneye/templates/main.html:1123
+#: motioneye/templates/main.html:1178
 msgid "Ebligu ĉi tion, se vi volas lanĉi komandon ĉiufoje kiam moviĝokazaĵo estas detektita."
 msgstr "Включите этот параметр, если вы хотите запускать команду каждый раз, когда обнаруживается событие движения."
 
-#: motioneye/templates/main.html:1126 motioneye/templates/main.html:1176
+#: motioneye/templates/main.html:1181 motioneye/templates/main.html:1236
 msgid "Komando"
 msgstr "Команда"
 
-#: motioneye/templates/main.html:1127 motioneye/templates/main.html:1177
+#: motioneye/templates/main.html:1182 motioneye/templates/main.html:1237
 msgid "komando…"
 msgstr "Команда…"
 
-#: motioneye/templates/main.html:1128
+#: motioneye/templates/main.html:1183
 msgid "Komando por esti lanĉa kiam moviĝo estas detektita; multnombraj komandoj povas esti apartigitaj per dupunkto; ne uzu punktokomojn per komandoj; la sekvaj specialaj tokensoj estas akceptitaj: %Y = jaro, %m = monato, %d = tago, %H = horo, %M = minuto, %S = sekundo, %q = kadro-numero, %v = okaza numero"
 msgstr "Команда запускается при обнаружении движения; несколько команд могут быть разделены двоеточием; не используйте точки с запятой с командами; принимаются следующие специальные токены: %Y = год, %m = месяц, %d = день, %H = час, %M = минута, %S = секунда, %q = номер кадра , %v = номер события"
 
-#: motioneye/templates/main.html:1173
+#: motioneye/templates/main.html:1233
 msgid "Ebligu ĉi tion, se vi volas lanĉi komandon ĉiufoje kiam movada evento finiĝos."
 msgstr "Включите это, если вы хотите запускать команду каждый раз, когда заканчивается событие перемещения."
 
-#: motioneye/templates/main.html:1178
+#: motioneye/templates/main.html:1238
 msgid "Komando por esti lanĉa kiam moviĝokazaĵo finiĝas; multnombraj komandoj povas esti apartigitaj per dupunkto; ne uzu punktokompojn per komandoj; la sekvaj specialaj tokensoj estas akceptitaj: %Y = jaro, %m = monato, %d = dato, %H = horo, %M = minuto, %S = sekundo, %q = kadra nombro."
 msgstr "Команда запускается по окончании события движения; несколько команд могут быть разделены двоеточием; не используйте точка ком с командами; принимаются следующие специальные токены: %Y = год, %m = месяц, %d = дата, %H = час, %M = минута, %S = секунда, %q = номер кадра."
 
-#: motioneye/templates/main.html:1185
+#: motioneye/templates/main.html:1245
 msgid "Ebligu ĉi tion, se vi volas difini ĉiusemajnan horaron por detekto de moviĝo."
 msgstr "Включите это, если вы хотите установить еженедельное расписание для обнаружения движения."
 
-#: motioneye/templates/main.html:1186
+#: motioneye/templates/main.html:1246
 msgid "Laboranta horaro"
 msgstr "Расписание работы"
 
-#: motioneye/templates/main.html:1191
+#: motioneye/templates/main.html:1251
 msgid "Lundo"
 msgstr "понедельник"
 
-#: motioneye/templates/main.html:1194 motioneye/templates/main.html:1203
-#: motioneye/templates/main.html:1212 motioneye/templates/main.html:1221
-#: motioneye/templates/main.html:1230 motioneye/templates/main.html:1239
-#: motioneye/templates/main.html:1248
+#: motioneye/templates/main.html:1254 motioneye/templates/main.html:1263
+#: motioneye/templates/main.html:1272 motioneye/templates/main.html:1281
+#: motioneye/templates/main.html:1290 motioneye/templates/main.html:1299
+#: motioneye/templates/main.html:1308
 msgid "de"
 msgstr "с"
 
-#: motioneye/templates/main.html:1195 motioneye/templates/main.html:1204
-#: motioneye/templates/main.html:1213 motioneye/templates/main.html:1222
-#: motioneye/templates/main.html:1231 motioneye/templates/main.html:1240
-#: motioneye/templates/main.html:1249
+#: motioneye/templates/main.html:1255 motioneye/templates/main.html:1264
+#: motioneye/templates/main.html:1273 motioneye/templates/main.html:1282
+#: motioneye/templates/main.html:1291 motioneye/templates/main.html:1300
+#: motioneye/templates/main.html:1309
 msgid "ĝis"
 msgstr "до"
 
-#: motioneye/templates/main.html:1197
+#: motioneye/templates/main.html:1257
 msgid "Fiksas la labortagan tempintervalon por lundoj."
 msgstr "Устанавливает диапазон рабочего дня по понедельникам."
 
-#: motioneye/templates/main.html:1200
+#: motioneye/templates/main.html:1260
 msgid "Mardo"
 msgstr "вторник"
 
-#: motioneye/templates/main.html:1206
+#: motioneye/templates/main.html:1266
 msgid "Fiksas la labortagan tempintervalon por mardoj."
 msgstr "Устанавливает диапазон рабочего дня для вторника."
 
-#: motioneye/templates/main.html:1209
+#: motioneye/templates/main.html:1269
 msgid "Merkredo"
 msgstr "среда"
 
-#: motioneye/templates/main.html:1215
+#: motioneye/templates/main.html:1275
 msgid "Fiksas la labortagan tempintervalon por merkredoj."
 msgstr "Устанавливает диапазон рабочего дня для среды."
 
-#: motioneye/templates/main.html:1218
+#: motioneye/templates/main.html:1278
 msgid "Ĵaŭdo"
 msgstr "четверг"
 
-#: motioneye/templates/main.html:1224
+#: motioneye/templates/main.html:1284
 msgid "Fiksas la labortagan tempintervalon por ĵaŭdoj."
 msgstr "Устанавливает диапазон рабочего дня для четвергов."
 
-#: motioneye/templates/main.html:1227
+#: motioneye/templates/main.html:1287
 msgid "Vendredo"
 msgstr "пятница"
 
-#: motioneye/templates/main.html:1233
+#: motioneye/templates/main.html:1293
 msgid "Fiksas la labortagan tempintervalon por vendredoj."
 msgstr "Устанавливает диапазон рабочего дня для пятницы."
 
-#: motioneye/templates/main.html:1236
+#: motioneye/templates/main.html:1296
 msgid "Sabato"
 msgstr "суббота"
 
-#: motioneye/templates/main.html:1242
+#: motioneye/templates/main.html:1302
 msgid "Fiksas la labortagan tempintervalon por sabatoj."
 msgstr "Устанавливает диапазон рабочего дня для субботы."
 
-#: motioneye/templates/main.html:1245
+#: motioneye/templates/main.html:1305
 msgid "Dimanĉo"
 msgstr "воскресенье"
 
-#: motioneye/templates/main.html:1251
+#: motioneye/templates/main.html:1311
 msgid "Fiksas la labortagan tempintervalon por dimanĉoj."
 msgstr "Устанавливает диапазон рабочего дня для воскресенья."
 
-#: motioneye/templates/main.html:1254
+#: motioneye/templates/main.html:1314
 msgid "Detekti movadon"
 msgstr "Обнаружить движение"
 
-#: motioneye/templates/main.html:1257
+#: motioneye/templates/main.html:1317
 msgid "Dum laborista horaro"
 msgstr "В рабочее время"
 
-#: motioneye/templates/main.html:1258
+#: motioneye/templates/main.html:1318
 msgid "Ekster laborista horaro"
 msgstr "Вне рабочего времени"
 
-#: motioneye/templates/main.html:1261
+#: motioneye/templates/main.html:1321
 msgid "Difinas, ĉu moviĝodetekto devas esti aktiva dum aŭ ekster la laborista horaro."
 msgstr "Определяет, должно ли обнаружение движения быть активным в течение или вне рабочего времени."
 

@@ -27,83 +27,91 @@ msgstr ""
 msgid "purigado komenciĝis"
 msgstr "Ο καθαρισμός έχει αρχίσει"
 
-#: motioneye/config.py:1060
+#: motioneye/config.py:1180
 #, fuzzy
 msgid "Device names are only allowed to contain alphanumerical characters, hyphen -, underscore _, plus +, and space"
 msgstr "Τα ονόματα συσκευών επιτρέπεται να περιέχουν μόνο αλφαριθμητικούς χαρακτήρες, παύλα -, κάτω παύλα _, σύμβολο συν + και κενό διάστημα"
 
-#: motioneye/config.py:1064
+#: motioneye/config.py:1184
 #, fuzzy
 msgid "File names are only allowed to contain alphanumerical characters, parenthesis (), forward slash /, dot ., underscore _, hyphen -, space, and a subset of motion conversion specifiers: %C %Y %m %d %H %M %S %I %p %l %q %v %$"
 msgstr "Τα αρχεία είναι ισοδύναμα μόνο με αλφαριθμικούς χαρακτήρες, γονιότοπους (), προς τα εμπρός/, π.χ., υπογράμμιση, υστερία -, χωροταξικό και υποσύνολο χαρακτηριστικών κίνησης κατά %C %Y %m %d %H %M %S %I %p %l %q %v %$"
 
-#: motioneye/config.py:1069
+#: motioneye/config.py:1189
 #, fuzzy
 msgid "Directory names are only allowed to contain alphanumerical characters, space, parenthesis (), forward slash /, dot ., underscore _, and hyphen -"
 msgstr "Τα ονόματα του Διευθυντή είναι ισοδύναμα μόνο με αλφααριθμικούς χαρακτήρες, χωρικά, γονισέ (), προς τα εμπρός/, dot., υπογραμμίζει και υστερεί –"
 
-#: motioneye/config.py:1074
+#: motioneye/config.py:1194
 #, fuzzy
 msgid "Email addresses are only allowed to contain alphanumerical characters, underscore _, plus +, dot ., at @, caret ^, tilde ~, angle brackets <>, hyphen -, and may be separated by comma, and space"
 msgstr "Το πρωτόκολλο ηλεκτρονικού ταχυδρομείου είναι μόνο ένας οδηγός για τους άλφααριθμικούς χαρακτήρες, υπογραμμίζει, συν +, dot., στο @, φροντιστές , κεραμίδι ~, Αγγλικά nouns <>, hyphen - και μπορεί να είναι ένα πρόστιμο από την comma, και χωροφοβικά"
 
-#: motioneye/config.py:1079
+#: motioneye/config.py:1199
 #, fuzzy
 msgid "URLs are not allowed to contain caret ^, semicolon ;, or apostrophe '"
 msgstr "Τα URLs δεν είναι γνωστά ως \"Complier\" , ημιcolon, ή αποτροπία «««"
 
-#: motioneye/server.py:234
+#: motioneye/config.py:1203
+msgid "The webhook HTTP method must be one of GET, POST, POSTf, POSTj, POSTt, PUT, PUTf, PUTj, or PUTt"
+msgstr ""
+
+#: motioneye/config.py:1206
+msgid "Telegram topic IDs must be positive integers"
+msgstr ""
+
+#: motioneye/config.py:1219
+msgid "The encryption key must be 32 bytes in base64, as made by \"openssl rand 32 | base64\""
+msgstr ""
+
+#: motioneye/config.py:1682
+msgid "Leave the Telegram topic ID blank to send to General"
+msgstr ""
+
+#: motioneye/server.py:240
 #, fuzzy
 msgid "interrompa signalo ricevita, fermanta …"
 msgstr "Ένα σήμα διακοπής που ελήφθη, κλείνοντας …"
 
-#: motioneye/server.py:276
-msgid "smb-akcioj postulas radikajn privilegiojn"
-msgstr "Οι μετοχές της SMB απαιτούν προνόμια root"
-
-#: motioneye/server.py:283
+#: motioneye/server.py:292
 msgid "bonvolu instali tornado version 3.1 aŭ pli"
 msgstr "Εγκαταστήστε το Tornado Version 3.1 ή περισσότερο"
 
-#: motioneye/server.py:290
+#: motioneye/server.py:299
 msgid "bonvolu instali jinja2"
 msgstr "Εγκαταστήστε το Jinja2"
 
-#: motioneye/server.py:297
+#: motioneye/server.py:306
 msgid "bonvolu instali pillow aŭ PIL"
 msgstr "Εγκαταστήστε μαξιλάρι ή pil"
 
-#: motioneye/server.py:304
-msgid "bonvolu instali pycurl"
-msgstr "Εγκαταστήστε το Pycurl"
-
-#: motioneye/server.py:426
+#: motioneye/server.py:436
 #, fuzzy
 msgid "saluton! ĉi tio estas motionEye-servilo "
 msgstr "Γειά σου! Αυτός είναι ένας διακομιστής motionEye "
 
-#: motioneye/server.py:441
+#: motioneye/server.py:451
 #, fuzzy
 msgid "The admin and/or surveillance user has no password assigned. Please login to the web interface to set both passwords."
 msgstr "Ο διαχειριστής ή/και τα Windows δεν έχουν χρήστη. Παρακαλούμε συνδεθείτε στο web interface για να ρυθμίσετε και τους δύο κωδικούς πρόσβασης."
 
-#: motioneye/server.py:462
+#: motioneye/server.py:472
 msgid "mjpg klienta rubo-kolektanto komenciĝis"
 msgstr "Ο συλλέκτης απορριμμάτων πελατών MJPG ξεκίνησε"
 
-#: motioneye/server.py:479
+#: motioneye/server.py:489
 msgid "servilo komenciĝis"
 msgstr "Ο διακομιστής έχει αρχίσει"
 
-#: motioneye/server.py:487
+#: motioneye/server.py:497
 msgid "servilo haltis"
 msgstr "Ο διακομιστής σταμάτησε"
 
-#: motioneye/server.py:495
+#: motioneye/server.py:505
 msgid "motion haltis"
 msgstr "Η πρόταση σταμάτησε"
 
-#: motioneye/server.py:501
+#: motioneye/server.py:511
 msgid "adiaŭ!"
 msgstr "Αντιο σας!"
 
@@ -218,7 +226,7 @@ msgid "la uzantnomo uzata por agordi la sistemon"
 msgstr "Το όνομα χρήστη χρησιμοποιείται για τον καθορισμό του συστήματος"
 
 #: motioneye/templates/main.html:116 motioneye/templates/main.html:126
-#: motioneye/templates/main.html:464 motioneye/templates/main.html:651
+#: motioneye/templates/main.html:474 motioneye/templates/main.html:666
 msgid "Pasvorto"
 msgstr "Κωδικός Πρόσβασης"
 
@@ -253,1401 +261,1457 @@ msgstr "Show/hide"
 msgid "Auto-generated secret for this motionEye server. Copy this value into the Remote Secret field when adding this server as a remote camera on another motionEye server."
 msgstr "Auto-generated μυστικό για αυτό το κινούμενο Eye. αντιγράψτε αυτή την τιμή στο Remote Secret πεδίο, όταν συνεισφέρετε αυτό ως μια απομακρυσμένη κάμερα σε άλλα μοντέλα κίνησηςEye."
 
-#: motioneye/templates/main.html:144
+#: motioneye/templates/main.html:141
+msgid "API Keys"
+msgstr ""
+
+#: motioneye/templates/main.html:142
+msgid "Manage"
+msgstr ""
+
+#: motioneye/templates/main.html:143
+msgid "keys that let scripts and integrations, such as Home Assistant, use the HTTP API without logging in"
+msgstr ""
+
+#: motioneye/templates/main.html:149
 msgid "motionEye Versio"
 msgstr "Εκδοχή Motioneye"
 
-#: motioneye/templates/main.html:148
+#: motioneye/templates/main.html:153
 msgid "Motion Versio"
 msgstr "Εκδοχή κίνησης"
 
-#: motioneye/templates/main.html:152
+#: motioneye/templates/main.html:157
 msgid "Operaciumo Versio"
 msgstr "Έκδοση λειτουργικού συστήματος"
 
-#: motioneye/templates/main.html:156
+#: motioneye/templates/main.html:161
 msgid "Nutro"
 msgstr "Θρέψη"
 
-#: motioneye/templates/main.html:157
+#: motioneye/templates/main.html:162
 msgid "Fermu"
 msgstr "Κλείσε"
 
-#: motioneye/templates/main.html:158
+#: motioneye/templates/main.html:163
 msgid "malŝaltas la sistemon"
 msgstr "Απενεργοποιεί το σύστημα"
 
-#: motioneye/templates/main.html:162
+#: motioneye/templates/main.html:167
 msgid "Rekomencu"
 msgstr "Επανεκκινώ"
 
-#: motioneye/templates/main.html:163
+#: motioneye/templates/main.html:168
 msgid "rekomencas la sistemon"
 msgstr "επαναλάβετε το σύστημα"
 
-#: motioneye/templates/main.html:169
+#: motioneye/templates/main.html:174
 msgid "Agordo"
 msgstr "Διαμόρφωση"
 
-#: motioneye/templates/main.html:170
+#: motioneye/templates/main.html:175
 msgid "Sekurkopio"
 msgstr "Αντιγράφων ασφαλείας"
 
-#: motioneye/templates/main.html:171
+#: motioneye/templates/main.html:176
 msgid "kreas dosieron kun la nuna agordo por ke vi konservu ĝin surloke"
 msgstr "δημιουργεί ένα αρχείο με την τρέχουσα διαμόρφωση για να το αποθηκεύσετε επί τόπου"
 
-#: motioneye/templates/main.html:175
+#: motioneye/templates/main.html:180
 msgid "Restaŭri"
 msgstr "Επαναφέρω"
 
-#: motioneye/templates/main.html:176
+#: motioneye/templates/main.html:181
 msgid "restarigas la agordon el antaŭe konservita rezerva dosiero"
 msgstr "Επαναφέρετε τη ρύθμιση από ένα αρχείο αντιγράφων ασφαλείας που έχει αποθηκευτεί προηγουμένως"
 
-#: motioneye/templates/main.html:183
+#: motioneye/templates/main.html:188
 msgid "aktivigu ĉi tion, se vi volas uzi ĉi tiun kameraon"
 msgstr "Ενεργοποιήστε αυτό εάν θέλετε να χρησιμοποιήσετε αυτήν την κάμερα"
 
-#: motioneye/templates/main.html:184
+#: motioneye/templates/main.html:189
 msgid "Video-Aparato"
 msgstr "Βιντεοκασέτα"
 
-#: motioneye/templates/main.html:189 motioneye/templates/main.html:564
-#: motioneye/templates/main.html:581
+#: motioneye/templates/main.html:194 motioneye/templates/main.html:579
+#: motioneye/templates/main.html:596
 msgid "Kamerao Nomo"
 msgstr "Όνομα κάμερας"
 
-#: motioneye/templates/main.html:190
+#: motioneye/templates/main.html:195
 msgid "kameraa nomo…"
 msgstr "Όνομα κάμερας…"
 
-#: motioneye/templates/main.html:191
+#: motioneye/templates/main.html:196
 msgid "alias pri ĉi tiu kamera aparato"
 msgstr "Αλυσίδωμα για αυτήν τη συσκευή κάμερας"
 
-#: motioneye/templates/main.html:194
+#: motioneye/templates/main.html:199
 msgid "Kamerao ID"
 msgstr "Ταυτότητα κάμερας"
 
-#: motioneye/templates/main.html:196
+#: motioneye/templates/main.html:201
 msgid "la kamerao identiga numero"
 msgstr "ο αριθμός αναγνώρισης της κάμερας"
 
-#: motioneye/templates/main.html:199
+#: motioneye/templates/main.html:204
 msgid "Kamerao aparato"
 msgstr "Κάμερα"
 
-#: motioneye/templates/main.html:201
+#: motioneye/templates/main.html:206
 msgid "Eniga aparato (ekz. : /dev/video) or URL (ekz. : rtsp://192.168.1.1/stream)"
 msgstr "Συσκευή εισόδου (π.χ./dev/video) ή URL (π.χ: rtsp: //192.168.1.1/stream)"
 
-#: motioneye/templates/main.html:204
+#: motioneye/templates/main.html:209
 msgid "Kamerao Tipo"
 msgstr "Τύπος κάμερας"
 
-#: motioneye/templates/main.html:208
+#: motioneye/templates/main.html:213
 #, fuzzy
 msgid "Connection"
 msgstr "Σύνδεση σύνδεσης σύνδεσης"
 
-#: motioneye/templates/main.html:209
+#: motioneye/templates/main.html:214
 #, fuzzy
 msgid "Edit Credentials"
 msgstr "Επεξεργασία Credentials"
 
-#: motioneye/templates/main.html:210
+#: motioneye/templates/main.html:215
 #, fuzzy
 msgid "edit the camera URL and credentials"
 msgstr "επεξεργάστηκε το URL της κάμερας και τα διαπιστευτήρια"
 
-#: motioneye/templates/main.html:213 motioneye/templates/main.html:434
-#: motioneye/templates/main.html:533 motioneye/templates/main.html:1046
-#: motioneye/templates/main.html:1113 motioneye/templates/main.html:1163
+#: motioneye/templates/main.html:218 motioneye/templates/main.html:444
+#: motioneye/templates/main.html:548 motioneye/templates/main.html:1081
+#: motioneye/templates/main.html:1168 motioneye/templates/main.html:1223
 #, fuzzy
 msgid "Verify certificate"
 msgstr "Εφαρμογή πιστοποιητικού"
 
-#: motioneye/templates/main.html:215
+#: motioneye/templates/main.html:220
 #, fuzzy
 msgid "check the remote motionEye's TLS certificate against the trusted authorities of this system; turn this off only for a remote with a self-signed certificate that you trust; the connection is then still encrypted, but the remote is not authenticated"
 msgstr "ελέγξτε το πιστοποιητικό TLS της απομακρυσμένης κίνησης του Eye κατά των νομοθετικών αρχών αυτού του συστήματος· απενεργοποιήστε αυτό μόνο μακριά από ένα απομακρυσμένο με ένα πιστοποιητικό αυτοαπογραφής που εμπιστεύεστε· η προδιαγραφή εξακολουθεί να κρυπτογραφείται, αλλά το απομακρυσμένο δεν είναι αυθεντικό"
 
-#: motioneye/templates/main.html:218
+#: motioneye/templates/main.html:223
 #, fuzzy
 msgid "Admin-only access"
 msgstr "Μόνο πρόσβαση"
 
-#: motioneye/templates/main.html:220
+#: motioneye/templates/main.html:225
 #, fuzzy
 msgid "If enabled only the admin user can access this camera"
 msgstr "Εάν μόνο ο χρήστης θαυμασμού μπορεί να έχει πρόσβαση σε αυτή την κάμερα"
 
-#: motioneye/templates/main.html:226
+#: motioneye/templates/main.html:231
 msgid "Aŭtomata Brilo"
 msgstr "Αυτόματη φωτεινότητα"
 
-#: motioneye/templates/main.html:228
+#: motioneye/templates/main.html:233
 msgid "ebligas aŭtomatan brilon de programaro (rekomendita nur por kameraoj sen aŭtomata brilo)"
 msgstr "επιτρέπει την αυτόματη φωτεινότητα λογισμικού (συνιστάται μόνο για κάμερες χωρίς αυτόματη φωτεινότητα)"
 
-#: motioneye/templates/main.html:234
+#: motioneye/templates/main.html:239
 msgid "Video-rezolucio"
 msgstr "Ανάλυση βίντεο"
 
-#: motioneye/templates/main.html:239
+#: motioneye/templates/main.html:244
 msgid "la video-rezolucio (pli grandaj valoroj produktas pli bonan kvaliton, sed postulas pli da CPU-potenco, pli granda stokado kaj larĝa de bando)"
 msgstr "Η ανάλυση βίντεο (μεγαλύτερες τιμές παράγουν καλύτερη ποιότητα, αλλά απαιτεί περισσότερη ισχύ CPU, μεγαλύτερη αποθήκευση και εύρος ζώνης)"
 
-#: motioneye/templates/main.html:242
+#: motioneye/templates/main.html:247
 msgid "Larĝeco"
 msgstr "Πλάτος"
 
-#: motioneye/templates/main.html:244
+#: motioneye/templates/main.html:249
 msgid "enigu kutiman rezolucian larĝon"
 msgstr "Εισαγάγετε το πλάτος προσαρμοσμένης ανάλυσης"
 
-#: motioneye/templates/main.html:247
+#: motioneye/templates/main.html:252
 msgid "Alteco"
 msgstr "Υψος"
 
-#: motioneye/templates/main.html:249
+#: motioneye/templates/main.html:254
 msgid "enigu kutiman rezolucian altecon"
 msgstr "Εισαγάγετε ένα κανονικό ύψος ανάλυσης"
 
-#: motioneye/templates/main.html:252
+#: motioneye/templates/main.html:257
 msgid "Video-Rotacio"
 msgstr "Περιστροφή βίντεο"
 
-#: motioneye/templates/main.html:261
+#: motioneye/templates/main.html:266
 msgid "uzu ĉi tion por turni la kaptitan bildon, se via kamerao ne estas poziciigita ĝuste"
 msgstr "Χρησιμοποιήστε αυτό για να γυρίσετε τη συλληφθείσα εικόνα εάν η κάμερά σας δεν είναι σωστά τοποθετημένη"
 
-#: motioneye/templates/main.html:264
+#: motioneye/templates/main.html:269
 msgid "Kadrofrekvenco"
 msgstr "Συχνότητα πλαισίου"
 
-#: motioneye/templates/main.html:266
+#: motioneye/templates/main.html:271
 msgid "agordas la nombron de kadroj kaptitaj de la kamerao ĉiun sekundon (pli altaj valoroj produktas pli mildajn filmetojn sed postulas pli da CPU-potenco, pli grandan stokadon kaj larĝan bandon)"
 msgstr "μειώνει τον αριθμό των πλαισίων που συλλαμβάνονται από την κάμερα κάθε δευτερόλεπτο (υψηλότερες τιμές παράγουν ομαλότερα βίντεο αλλά απαιτεί περισσότερη ισχύ CPU, μεγαλύτερη αποθήκευση και ευρεία ζώνη)"
 
-#: motioneye/templates/main.html:272
+#: motioneye/templates/main.html:277
 msgid "Privateca masko"
 msgstr "Μάσκα απορρήτου"
 
-#: motioneye/templates/main.html:274
+#: motioneye/templates/main.html:279
 msgid "ebligas maskeradon de bildoj por eviti registradon de iuj bildaj areoj por protekti privatecon"
 msgstr "επιτρέπει τη μεταμφίεση των εικόνων για να αποφευχθεί η καταγραφή οποιωνδήποτε περιοχών εικόνας για την προστασία της ιδιωτικής ζωής"
 
-#: motioneye/templates/main.html:279 motioneye/templates/main.html:955
+#: motioneye/templates/main.html:284 motioneye/templates/main.html:979
 msgid "Redakti maskon"
 msgstr "Επεξεργασία μάσκας"
 
-#: motioneye/templates/main.html:280 motioneye/templates/main.html:956
+#: motioneye/templates/main.html:285 motioneye/templates/main.html:980
 msgid "Konservi maskon"
 msgstr "Για να διατηρήσετε μια μάσκα"
 
-#: motioneye/templates/main.html:283
+#: motioneye/templates/main.html:288
 msgid "alklaku ĉi tiun butonon por ebligi/malebligi la maskan redaktilon"
 msgstr "Κάντε κλικ σε αυτό το κουμπί για να ενεργοποιήσετε/απενεργοποιήσετε τον επεξεργαστή μάσκας"
 
-#: motioneye/templates/main.html:294
+#: motioneye/templates/main.html:292 motioneye/templates/main.html:987
+msgid "Purigi maskon"
+msgstr "Καθαρίστε μια μάσκα"
+
+#: motioneye/templates/main.html:293 motioneye/templates/main.html:988
+msgid "Alklaku ĉi tiun butonon por malplenigi la nunan maskon."
+msgstr "Κάντε κλικ σε αυτό το κουμπί για να αδειάσετε την τρέχουσα μάσκα."
+
+#: motioneye/templates/main.html:297 motioneye/templates/main.html:992
+msgid "Invert Mask"
+msgstr ""
+
+#: motioneye/templates/main.html:298 motioneye/templates/main.html:993
+msgid "click this button to invert the current mask: masked areas become free and free areas masked"
+msgstr ""
+
+#: motioneye/templates/main.html:304
 msgid "Ekstraj Elektoj"
 msgstr "Επιπλέον επιλογές"
 
-#: motioneye/templates/main.html:296
+#: motioneye/templates/main.html:306
 msgid "vi povas aldoni iujn ajn pliajn opciojn ĉi tie por la «motion» demono (uzu la «nomo valoro» formaton, unu opcion por linio)"
 msgstr "Μπορείτε να προσθέσετε τυχόν πρόσθετες επιλογές εδώ για τον δαίμονα \"Motion\" (χρησιμοποιήστε τη μορφή \"Όνομα τιμής\", μία επιλογή ανά γραμμή)"
 
-#: motioneye/templates/main.html:302
+#: motioneye/templates/main.html:312
 msgid "elektu kie kaj kiel viaj amaskomunikiloj estas konservitaj"
 msgstr "Επιλέξτε πού και πώς αποθηκεύονται τα μέσα σας"
 
-#: motioneye/templates/main.html:303
+#: motioneye/templates/main.html:313
 msgid "Stokado de dosieroj"
 msgstr "Αποθήκευση αρχείων"
 
-#: motioneye/templates/main.html:308
+#: motioneye/templates/main.html:318
 msgid "Stokada Aparato"
 msgstr "Συσκευή αποθήκευσης"
 
-#: motioneye/templates/main.html:313
+#: motioneye/templates/main.html:323
 msgid "indikas la stokan aparaton, kie la bildo kaj video-dosieroj estos konservitaj"
 msgstr "υποδεικνύει τη συσκευή αποθήκευσης όπου θα αποθηκευτούν τα αρχεία εικόνας και βίντεο"
 
-#: motioneye/templates/main.html:316
+#: motioneye/templates/main.html:326
 msgid "Retservilo"
 msgstr "Διακομιστής ιστού"
 
-#: motioneye/templates/main.html:318
+#: motioneye/templates/main.html:328
 msgid "la adreso de la retservilo (IP-adreso aŭ nomo)"
 msgstr "Η διεύθυνση του διακομιστή ιστού (διεύθυνση IP ή όνομα)"
 
-#: motioneye/templates/main.html:321
+#: motioneye/templates/main.html:331
 msgid "SMB Protokolo-Versio"
 msgstr "Έκδοση πρωτοκόλλου SMB"
 
-#: motioneye/templates/main.html:331
+#: motioneye/templates/main.html:341
 msgid "elektu la SMB-version, kiun vi povas uzi (testu la malsamajn eblojn kaj vidu, kiu funkcias plej bone kun via NAS)"
 msgstr "Επιλέξτε την έκδοση SMB που μπορείτε να χρησιμοποιήσετε (δοκιμάστε τις διάφορες επιλογές και δείτε ποια λειτουργεί καλύτερα με το NAS σας)"
 
-#: motioneye/templates/main.html:334
+#: motioneye/templates/main.html:344
 msgid "Kunhava nomo"
 msgstr "Ένα κοινό όνομα"
 
-#: motioneye/templates/main.html:336
+#: motioneye/templates/main.html:346
 msgid "la nomo de la interŝanĝa reto"
 msgstr "το όνομα του δικτύου ανταλλαγής"
 
-#: motioneye/templates/main.html:339 motioneye/templates/main.html:459
-#: motioneye/templates/main.html:646
+#: motioneye/templates/main.html:349 motioneye/templates/main.html:469
+#: motioneye/templates/main.html:661
 msgid "Uzantnomo"
 msgstr "Όνομα Χρήστη"
 
-#: motioneye/templates/main.html:341
+#: motioneye/templates/main.html:351
 msgid "la uzantnomo kiu estu provizita kiam vi aliras la reton dosierujon (lasu malplena se neniu uzantnomo estas bezonata)"
 msgstr "Το όνομα χρήστη που παρέχεται όταν έχετε πρόσβαση στον κατάλογο δικτύου (αφήστε άδειο εάν δεν απαιτείται όνομα χρήστη)"
 
-#: motioneye/templates/main.html:344
+#: motioneye/templates/main.html:354
 msgid "Pasvorton"
 msgstr "Κωδικός πρόσβασης"
 
-#: motioneye/templates/main.html:346
+#: motioneye/templates/main.html:356
 msgid "la pasvorto bezonata de la reto dosierujo (lasi malplena se neniu pasvorto estas bezonata)"
 msgstr "Ο κωδικός πρόσβασης που απαιτείται από τον κατάλογο δικτύου (αφήστε άδειο εάν δεν απαιτείται κωδικός πρόσβασης)"
 
-#: motioneye/templates/main.html:349
+#: motioneye/templates/main.html:359
 msgid "Radika dosierujo"
 msgstr "Ριζικός κατάλογος"
 
-#: motioneye/templates/main.html:351
+#: motioneye/templates/main.html:361
 msgid "la radika vojo (sur la elektita stokada aparato), kie la dosieroj estos konservitaj"
 msgstr "Η διαδρομή ρίζας (στην επιλεγμένη συσκευή αποθήκευσης) όπου θα αποθηκευτούν τα αρχεία"
 
-#: motioneye/templates/main.html:355
+#: motioneye/templates/main.html:365
 msgid "Testi la reton dosierujon"
 msgstr "Δοκιμάστε το φάκελο δικτύου"
 
-#: motioneye/templates/main.html:356
+#: motioneye/templates/main.html:366
 msgid "alklaku ĉi tiun butonon por testi la retan kunlokon post kiam vi plenigis la postulatajn detalojn"
 msgstr "Κάντε κλικ σε αυτό το κουμπί για να ελέγξετε την ηλεκτρονική συνάντηση μετά από να συμπληρώσετε τις απαιτούμενες λεπτομέρειες"
 
-#: motioneye/templates/main.html:362
+#: motioneye/templates/main.html:372
 msgid "Uzado de Disko"
 msgstr "Χρησιμοποιώντας δίσκο"
 
-#: motioneye/templates/main.html:366
+#: motioneye/templates/main.html:376
 msgid "la uzata/tuta grandeco de la disko, kie loĝas la radika dosierujo"
 msgstr "το χρησιμοποιημένο/συνολικό μέγεθος του δίσκου όπου ζει ο ριζικός κατάλογος"
 
-#: motioneye/templates/main.html:372
+#: motioneye/templates/main.html:382
 msgid "Alŝutu Mediajn Dosierojn"
 msgstr "Μεταφορτώστε τα περιβαλλοντικά αρχεία"
 
-#: motioneye/templates/main.html:374
+#: motioneye/templates/main.html:384
 msgid "aktivigu ĉi tiun opcion, se vi volas, ke viaj amaskomunikiloj estu alŝutitaj al ekstera servo"
 msgstr "Ενεργοποιήστε αυτήν την επιλογή εάν θέλετε να μεταφορτωθούν τα μέσα σας σε εξωτερική υπηρεσία"
 
-#: motioneye/templates/main.html:377
+#: motioneye/templates/main.html:387
 msgid "Alŝutu Bildojn"
 msgstr "Ανεβάστε φωτογραφίες"
 
-#: motioneye/templates/main.html:379
+#: motioneye/templates/main.html:389
 msgid "aktivigu ĉi tiun opcion, se vi volas, ke la bildoj elŝutiĝu al ekstera servo"
 msgstr "Ενεργοποιήστε αυτήν την επιλογή εάν θέλετε οι εικόνες να κατεβάσουν σε εξωτερική υπηρεσία"
 
-#: motioneye/templates/main.html:382
+#: motioneye/templates/main.html:392
 msgid "Alŝutu Filmojn"
 msgstr "Μεταφορτώστε ταινίες"
 
-#: motioneye/templates/main.html:384
+#: motioneye/templates/main.html:394
 msgid "ebligu ĉi tion, se vi volas, ke filmetoj estu alŝutitaj al ekstera servo"
 msgstr "Ενεργοποιήστε αυτό εάν θέλετε να μεταφορτωθούν βίντεο σε εξωτερική υπηρεσία"
 
-#: motioneye/templates/main.html:387
+#: motioneye/templates/main.html:397
 msgid "Alŝuta Servo"
 msgstr "Μεταφόρτωση υπηρεσίας"
 
-#: motioneye/templates/main.html:390
+#: motioneye/templates/main.html:400
 msgid "Servilo FTP"
 msgstr "Διακομιστής FTP"
 
-#: motioneye/templates/main.html:391
+#: motioneye/templates/main.html:401
 msgid "Servilo SFTP"
 msgstr "Διακομιστής SFTP"
 
-#: motioneye/templates/main.html:399
+#: motioneye/templates/main.html:409
 msgid "elektu servon, al kiu la mediadosieroj estu alŝutitaj"
 msgstr "Επιλέξτε μια υπηρεσία στην οποία πρέπει να μεταφορτωθούν τα αρχεία πολυμέσων"
 
-#: motioneye/templates/main.html:402
+#: motioneye/templates/main.html:412
 #, fuzzy
 msgid "Use TLS (FTPS)"
 msgstr "Χρησιμοποιήστε TLS (FTPS)"
 
-#: motioneye/templates/main.html:404
+#: motioneye/templates/main.html:414
 #, fuzzy
 msgid "encrypt the connection with explicit TLS on the normal FTP port (usually 21), the way most servers offer it; implicit TLS on port 990 is not supported"
 msgstr "η κρυπτογράφηση της προδιαγραφής με την TLS στο κανονικό FTP Πόρτλαντ, ο τρόπος με τον οποίο τα περισσότερα μοντέλα προσφέρουν τη δική της, η σιωπηρή TLS στο λιμάνι 990 δεν υποστηρίζεται"
 
-#: motioneye/templates/main.html:407
+#: motioneye/templates/main.html:417
 msgid "Servila Adreso"
 msgstr "Διεύθυνση διακομιστή"
 
-#: motioneye/templates/main.html:409
+#: motioneye/templates/main.html:419
 msgid "la domajna nomo aŭ IP-adreso de la servilo (ekz. ftp.example.com aŭ 192.168.1.3)"
 msgstr "Το όνομα τομέα ή τη διεύθυνση IP του διακομιστή (π.χ. ftp.example.com ή 192.168.1.3)"
 
-#: motioneye/templates/main.html:412
+#: motioneye/templates/main.html:422
 msgid "Servila haveno"
 msgstr "Θύρα διακομιστή"
 
-#: motioneye/templates/main.html:414
+#: motioneye/templates/main.html:424
 msgid "la haveno por uzi konekti al la servo (lasu ĉi tiun kampon malplena por uzi la defaŭltan valoron)"
 msgstr "Η θύρα που θα χρησιμοποιηθεί για σύνδεση με την υπηρεσία (αφήστε αυτό το πεδίο κενό για να χρησιμοποιήσετε την προεπιλεγμένη τιμή)"
 
-#: motioneye/templates/main.html:417
+#: motioneye/templates/main.html:427
 msgid "Metodo"
 msgstr "Μέθοδος"
 
-#: motioneye/templates/main.html:424
+#: motioneye/templates/main.html:434
 msgid "la HTTP-metodo uzi por alŝuti dosierojn"
 msgstr "Η μέθοδος HTTP που θα χρησιμοποιηθεί για τη μεταφόρτωση αρχείων"
 
-#: motioneye/templates/main.html:427
+#: motioneye/templates/main.html:437
 msgid "Finpunkto URL"
 msgstr "URL τελικού σημείου"
 
-#: motioneye/templates/main.html:429
+#: motioneye/templates/main.html:439
 msgid "La kompleta URL al la alŝuta servila finpunkto:"
 msgstr "Η πλήρης διεύθυνση URL στο τελικό σημείο μεταφόρτωσης του διακομιστή μεταφόρτωσης:"
 
-#: motioneye/templates/main.html:430
+#: motioneye/templates/main.html:440
 msgid "Por S3: ekz. http://my.minio:9000. Lasu ĝin malplena por AWS!"
 msgstr "Για S3: π.χ. http: //my.minio: 9000. Αφήστε το άδειο για το AWS!"
 
-#: motioneye/templates/main.html:431
+#: motioneye/templates/main.html:441
 msgid "Por WebDAV: ekz. https://my.cloud/remote.php/dav/files/Me/"
 msgstr "Για το WebDAV: π.χ. https://my.cloud/remote.php/dav/files/me/"
 
-#: motioneye/templates/main.html:436 motioneye/templates/main.html:535
-#: motioneye/templates/main.html:1048 motioneye/templates/main.html:1115
-#: motioneye/templates/main.html:1165
+#: motioneye/templates/main.html:446 motioneye/templates/main.html:550
+#: motioneye/templates/main.html:1083 motioneye/templates/main.html:1170
+#: motioneye/templates/main.html:1225
 #, fuzzy
 msgid "check the server's TLS certificate against the trusted authorities of this system; turn this off only for a server with a self-signed certificate that you trust; the connection is then still encrypted, but the server is not authenticated"
 msgstr "ελέγξτε το πιστοποιητικό TLS έναντι των ορίων δήλωσης αυτού του συστήματος· γυρίστε αυτό το ένα μακριά μόνο με ένα αυτοαποκαλούμενο πιστοποιητικό που εμπιστεύεστε· η εταιρεία εξακολουθεί να κρυπτογραφείται, αλλά το δεύτερο δεν είναι αρμονοποιημένο"
 
-#: motioneye/templates/main.html:439
+#: motioneye/templates/main.html:449
 msgid "Loko"
 msgstr "Θέση"
 
-#: motioneye/templates/main.html:441
+#: motioneye/templates/main.html:451
 msgid "la loko (radika vojo) kie amaskomunikiloj devas esti alŝutitaj (ekz. /files/cam1/)"
 msgstr "Το μέρος (διαδρομή ρίζας) όπου πρέπει να μεταφορτωθούν τα μέσα (π.χ. αρχεία/cam1/)"
 
-#: motioneye/templates/main.html:444
+#: motioneye/templates/main.html:454
 msgid "Inkluzivi Subdosierujojn"
 msgstr "Συμπεριλάβετε υποκαταλόγους"
 
-#: motioneye/templates/main.html:446
+#: motioneye/templates/main.html:456
 msgid "Aktivigu tion por elŝuti plurmediajn dosierojn kun siaj subdosierujoj, anstataŭ meti ilin rekte en la radikan lokon"
 msgstr "Ενεργοποιήστε αυτό για να κατεβάσετε αρχεία πολυμέσων με τους υποκαταλόγους τους, αντί να τα τοποθετήσετε απευθείας στη θέση ρίζας"
 
-#: motioneye/templates/main.html:449
+#: motioneye/templates/main.html:459
 msgid "Purigi la nubon"
 msgstr "Για να καθαρίσετε το σύννεφο"
 
-#: motioneye/templates/main.html:451
+#: motioneye/templates/main.html:461
 #, fuzzy
 msgid "ebligu ĉi tion forigi amaskomunikilaĵojn dosierojn alŝutitajn al la nubo ankaŭ kiam loka amaskomunikilaro estas forigita konforme al la agordo de persistemo de dosieroj. Nuntempe ĉi tiu opcio nur haveblas por gdrivo."
 msgstr "Ενεργοποιήστε αυτό για να διαγράψετε τα αρχεία πολυμέσων που μεταφορτώνονται στο σύννεφο επίσης όταν διαγράφονται τοπικά μέσα σύμφωνα με τη διαμόρφωση του προσδιορισμού αρχείων. Επί του παρόντος, αυτή η επιλογή είναι διαθέσιμη μόνο για το Google Drive."
 
-#: motioneye/templates/main.html:454
+#: motioneye/templates/main.html:464
 #, fuzzy
 msgid "Forigi Dosierojn Post Alŝuto"
 msgstr "Αφαιρέστε αρχεία Μετά την ανάρτηση"
 
-#: motioneye/templates/main.html:456
+#: motioneye/templates/main.html:466
 #, fuzzy
 msgid "ebligu ĉi tion por forigi la lokan plurmedian dosieron tuj post kiam ĝi estis sukcese alŝutita al la ekstera servo (utila por liberigi malgrandajn SD-kartojn)"
 msgstr "εφαρμόστε αυτό για να αφαιρέσετε το τοπικό συνοπτικό αρχείο αμέσως μετά την επιτυχή ανάρτηση στην εξωτερική υπηρεσία (εκτός από την κυκλοφορία μικρών καρτών SD)"
 
-#: motioneye/templates/main.html:461
+#: motioneye/templates/main.html:471
 msgid "la uzantnomo por la alŝuta servo-konto"
 msgstr "Το όνομα χρήστη για τον λογαριασμό υπηρεσίας μεταφόρτωσης"
 
-#: motioneye/templates/main.html:466
+#: motioneye/templates/main.html:476
 msgid "la pasvorto por la alŝuta servo-konto"
 msgstr "Ο κωδικός πρόσβασης για τον λογαριασμό υπηρεσίας μεταφόρτωσης"
 
-#: motioneye/templates/main.html:469
+#: motioneye/templates/main.html:479
 msgid "Rajtiga ŝlosilo"
 msgstr "Κλειδί εξουσιοδότησης"
 
-#: motioneye/templates/main.html:471
+#: motioneye/templates/main.html:481
 #, fuzzy
 msgid "the key used to authenticate with the upload service, usually only needed during setup; for Google, the whole address of the page that cannot be loaded after allowing access"
 msgstr "το κλειδί που χρησιμοποιείται για να πιστοποιηθεί με το upload υπηρεσιών, που απαιτείται μόνο κατά τη διάρκεια μιας εγκατάστασης, για την Google, ολόκληρη η διεύθυνση της σελίδας που ταιριάζει να φορτωθεί μετά την πρόσβαση στα μάτια"
 
-#: motioneye/templates/main.html:477
+#: motioneye/templates/main.html:487
 msgid "Akiri ŝlosilon"
 msgstr "Λάβετε ένα κλειδί"
 
-#: motioneye/templates/main.html:480
+#: motioneye/templates/main.html:490
 msgid "alklaku ĉi tie por akiri la ŝlosilan rajtigan servon"
 msgstr "Κάντε κλικ εδώ για να λάβετε την υπηρεσία εξουσιοδότησης κλειδιών"
 
-#: motioneye/templates/main.html:483
+#: motioneye/templates/main.html:493
 msgid "Access Key"
 msgstr "Κλειδί πρόσβασης"
 
-#: motioneye/templates/main.html:485
+#: motioneye/templates/main.html:495
 msgid "The AWS access key used to authenticate with the upload service"
 msgstr "Το πλήκτρο πρόσβασης AWS που χρησιμοποιείται για τον έλεγχο ταυτότητας με την υπηρεσία μεταφόρτωσης"
 
-#: motioneye/templates/main.html:488
+#: motioneye/templates/main.html:498
 msgid "Sekreta Alira Ŝlosilo"
 msgstr "Μυστικό κλειδί πρόσβασης"
 
-#: motioneye/templates/main.html:490
+#: motioneye/templates/main.html:500
 msgid "la AWS-sekreta alira ŝlosilo uzata por aŭtentiĝi kun la alŝuta servo (kutime bezonata nur dum agordo)"
 msgstr "Το κλειδί AWS Secret Access που χρησιμοποιείται για τον έλεγχο ταυτότητας με την υπηρεσία μεταφόρτωσης (συνήθως απαιτείται μόνο κατά τη διάρκεια της διαμόρφωσης)"
 
-#: motioneye/templates/main.html:493
+#: motioneye/templates/main.html:503
 msgid "Sitelo"
 msgstr "Κάδος"
 
-#: motioneye/templates/main.html:495
+#: motioneye/templates/main.html:505
 msgid "la nomo S3-sitelo por la alŝuta servo (kutime bezonata nur dum agordo)"
 msgstr "Το όνομα S3 Selle για την υπηρεσία μεταφόρτωσης (συνήθως απαιτείται μόνο κατά τη διάρκεια της διαμόρφωσης)"
 
-#: motioneye/templates/main.html:498
+#: motioneye/templates/main.html:508
 #, fuzzy
 msgid "Encryption key"
 msgstr "Κρυπτογράφηση κλειδί"
 
-#: motioneye/templates/main.html:499
+#: motioneye/templates/main.html:509
 #, fuzzy
 msgid "optional base64-encoded SSE-C encryption key"
 msgstr "υποστήριξη κλειδί κρυπτογράφησης SSE-C"
 
-#: motioneye/templates/main.html:500
+#: motioneye/templates/main.html:510
 #, fuzzy
 msgid "Add an encryption key if you want to use server-side encryption (SSE-C). The key must be a base64-encoded string with a length of 32 bytes. This key will be needed by every client to access the encrypted files. You can generate a key using the following command: openssl rand 32 | base64"
 msgstr "Προσθέστε ένα κλειδί κρυπτογράφησης εάν θέλετε να χρησιμοποιήσετε μια κρυπτογράφηση υποστήριξης (SSE-C). Το κλειδί πρέπει να είναι μια βάση 64-added με ένα βήμα 32 bytes. Αυτό το κλειδί θα χρειαστεί από κάθε πελάτη να έχει πρόσβαση στα κρυπτογραφημένα αρχεία. Μπορείτε να εμπιστευτείτε ένα κλειδί χρησιμοποιώντας την απόφαση: ένα συνολικό όριο 32 | βασικό64"
 
-#: motioneye/templates/main.html:504
+#: motioneye/templates/main.html:514
 msgid "Testi la servon"
 msgstr "Δοκιμάστε την υπηρεσία"
 
-#: motioneye/templates/main.html:505
+#: motioneye/templates/main.html:515
 msgid "alklaku ĉi tiun butonon por provi la alŝutan servon post kiam vi plenigis la postulatajn detalojn"
 msgstr "Κάντε κλικ σε αυτό το κουμπί για να δοκιμάσετε την υπηρεσία μεταφόρτωσης αφού έχετε συμπληρώσει τις απαιτούμενες λεπτομέρειες"
 
-#: motioneye/templates/main.html:511
+#: motioneye/templates/main.html:521
 msgid "alvoki URL"
 msgstr "Καλέστε τη διεύθυνση URL"
 
-#: motioneye/templates/main.html:513
+#: motioneye/templates/main.html:523
 msgid "ebligu ĉi tion, se vi volas, ke URL estu petata post kreado de amaskomunikila dosiero"
 msgstr "Ενεργοποιήστε αυτό εάν θέλετε να ζητηθεί η διεύθυνση URL μετά τη δημιουργία ενός αρχείου πολυμέσων"
 
-#: motioneye/templates/main.html:516 motioneye/templates/main.html:1096
-#: motioneye/templates/main.html:1146
+#: motioneye/templates/main.html:526 motioneye/templates/main.html:1146
+#: motioneye/templates/main.html:1201
 msgid "Reteja URL"
 msgstr "Διεύθυνση Ιστοσελίδας"
 
-#: motioneye/templates/main.html:517
+#: motioneye/templates/main.html:527
 msgid "ekz. http://example.com/notify/"
 msgstr "π.χ. http://example.com/notify/"
 
-#: motioneye/templates/main.html:518
+#: motioneye/templates/main.html:528
 msgid "URL por transdoni kiam moviĝo estas detektita; la sekvaj specialaj ŝparvojoj estas akceptitaj:%Y = jaro,%m = monato,%d = tago,%H = horo,%M = minuto,%S = sekundo,%q = kadro numero,%v = evento numero,%f = dosiera vojo"
 msgstr "URL για μεταφορά όταν εντοπίζεται η κίνηση. Οι ακόλουθες ειδικές συντομεύσεις γίνονται αποδεκτές: %Y = έτος, %M = Month, %d = ημέρα, %H = ώρα, %M = Minute, %S = Second, %q = αριθμός πλαισίου, %v = αριθμός συμβάντος, %f = τρόπος αρχείου"
 
-#: motioneye/templates/main.html:521 motioneye/templates/main.html:1101
-#: motioneye/templates/main.html:1151
+#: motioneye/templates/main.html:531 motioneye/templates/main.html:1151
+#: motioneye/templates/main.html:1206
 msgid "Metodo HTTP"
 msgstr "Μέθοδος HTTP"
 
-#: motioneye/templates/main.html:530
+#: motioneye/templates/main.html:545
 msgid "la HTTP-metodo por uzi kiam vi petas retan hoko-URL (la donitaj URL-koditaj parametroj fakte estos transdonitaj kiel indikite ĉi tie)"
 msgstr "Η μέθοδος HTTP που πρέπει να χρησιμοποιήσετε όταν υποβάλλετε αίτηση για ένα online αγκίστρες (οι δεδομένες κωδικοποιημένες παράμετροι URL θα παραδοθούν στην πραγματικότητα όπως υποδεικνύεται εδώ)"
 
-#: motioneye/templates/main.html:541
+#: motioneye/templates/main.html:556
 msgid "Kuri Komando"
 msgstr "Εκτέλεση εντολής"
 
-#: motioneye/templates/main.html:543
+#: motioneye/templates/main.html:558
 msgid "ebligu ĉi tion, se vi volas ekzekuti komandon post kiam media dosiero estas kreita"
 msgstr "Ενεργοποιήστε αυτό εάν θέλετε να εκτελέσετε μια εντολή μετά τη δημιουργία ενός περιβαλλοντικού αρχείου"
 
-#: motioneye/templates/main.html:546
+#: motioneye/templates/main.html:561
 msgid "Ordono"
 msgstr "Σειρά"
 
-#: motioneye/templates/main.html:547
+#: motioneye/templates/main.html:562
 msgid "ordono…"
 msgstr "Σειρά…"
 
-#: motioneye/templates/main.html:548
+#: motioneye/templates/main.html:563
 msgid "Komando por esti plenumita post la kreo de plurmedia dosiero. Pluraj komandoj povas esti apartigitaj per punktoknomo; ne uzu punktoknomo en komandojn; la sekvaj specialaj tokensoj estas akceptitaj: %Y = jaro, %m = monato, %d = tago, %H = horo, %M = minuto, %S = sekundo, %q = kadra numero , %v = okaza numero, %f = dosiera vojo"
 msgstr "Εντολή που θα επιτευχθεί μετά τη δημιουργία ενός αρχείου πολυμέσων. Αρκετές εντολές μπορούν να διαχωριστούν με ένα όνομα σημείου. Μην χρησιμοποιείτε ένα όνομα σημείου σε εντολές. Τα ακόλουθα ειδικά μάρκες γίνονται αποδεκτά: %Y = έτος, %M = Month, %d = ημέρα, %H = ώρα, %M = Minute, %S = Second, %q = αριθμός πλαισίου, %v = περιστασιακός αριθμός, %f = τρόπος αρχείου"
 
-#: motioneye/templates/main.html:555
+#: motioneye/templates/main.html:570
 msgid "elektu kiajn informojn montras sur la kaptitaj kadroj"
 msgstr "Επιλέξτε ποιες πληροφορίες εμφανίζονται στα παγιδευμένα πλαίσια"
 
-#: motioneye/templates/main.html:556
+#: motioneye/templates/main.html:571
 msgid "Teksto Superkovrita"
 msgstr "Επικάλυψη κειμένου"
 
-#: motioneye/templates/main.html:561
+#: motioneye/templates/main.html:576
 msgid "Maldekstra Teksto"
 msgstr "Αριστερό κείμενο"
 
-#: motioneye/templates/main.html:565 motioneye/templates/main.html:582
+#: motioneye/templates/main.html:580 motioneye/templates/main.html:597
 msgid "Tempostampo"
 msgstr "Σφραγίδα χρόνου"
 
-#: motioneye/templates/main.html:566 motioneye/templates/main.html:583
+#: motioneye/templates/main.html:581 motioneye/templates/main.html:598
 msgid "Propra Teksto"
 msgstr "Προσαρμοσμένο κείμενο"
 
-#: motioneye/templates/main.html:567 motioneye/templates/main.html:584
-#: motioneye/templates/main.html:638
+#: motioneye/templates/main.html:582 motioneye/templates/main.html:599
+#: motioneye/templates/main.html:653
 msgid "Malebligita"
 msgstr "άτομα με ειδικές ανάγκες"
 
-#: motioneye/templates/main.html:570
+#: motioneye/templates/main.html:585
 msgid "Fiksas la tekston montritan sur la filmoj kaj bildoj, sur la malsupra maldekstra angulo"
 msgstr "Ορίστε το κείμενο που εμφανίζεται στις ταινίες και τις εικόνες, στην κάτω αριστερή γωνία"
 
-#: motioneye/templates/main.html:574 motioneye/templates/main.html:591
+#: motioneye/templates/main.html:589 motioneye/templates/main.html:606
 msgid "propra teksto…"
 msgstr "Προσαρμοσμένο κείμενο…"
 
-#: motioneye/templates/main.html:575
+#: motioneye/templates/main.html:590
 #, fuzzy
 msgid "Difinas kutimon maldekstran tekston; la sekvaj specialaj tokensoj estas akceptitaj:%Y = jaro,%m = monato,%d = tago,%H = horo,%M = minuto,%S = sekundo,%q = kadro numero,%v = evento numero,%T = HH:MM:SS, \\n = nova linio"
 msgstr "Ορίζει μια προσαρμογή για κείμενο ευθυγραμμισμένο αριστερά. Γίνονται αποδεκτά τα ακόλουθα ειδικά σύμβολα: %Y = έτος, %m = μήνας, %d = ημέρα, %H = ώρα, %M = λεπτό, %S = δευτερόλεπτο, %q = αριθμός καρέ, %v = αριθμός συμβάντος, %T = HH:MM:SS, \\n = νέα γραμμή"
 
-#: motioneye/templates/main.html:578
+#: motioneye/templates/main.html:593
 msgid "Dekstra Teksto"
 msgstr "Σωστό κείμενο"
 
-#: motioneye/templates/main.html:587
+#: motioneye/templates/main.html:602
 msgid "Fiksas la tekston montritan sur la filmoj kaj bildoj, sur la malsupra dekstra angulo"
 msgstr "Ορίζει το κείμενο που εμφανίζεται στις ταινίες και τις εικόνες, στην κάτω δεξιά γωνία"
 
-#: motioneye/templates/main.html:592
+#: motioneye/templates/main.html:607
 #, fuzzy
 msgid "Difinas kutimon dekstran tekston; la sekvaj specialaj tokensoj estas akceptitaj:%Y = jaro,%m = monato,%d = tago,%H = horo,%M = minuto,%S = sekundo,%q = kadro numero,%v = evento numero,%T = HH:MM:SS, \\n = nova linio"
 msgstr "Καθορίζει τη μορφή του κειμένου στα δεξιά. Γίνονται αποδεκτά τα ακόλουθα ειδικά σύμβολα: %Y = έτος, %m = μήνας, %d = ημέρα, %H = ώρα, %M = λεπτό, %S = δευτερόλεπτο, %q = αριθμός καρέ, %v = αριθμός συμβάντος, %T = HH:MM:SS, \\n = νέα γραμμή"
 
-#: motioneye/templates/main.html:595
+#: motioneye/templates/main.html:610
 msgid "Teksta Skalo"
 msgstr "Κλίμακα κειμένου"
 
-#: motioneye/templates/main.html:597
+#: motioneye/templates/main.html:612
 msgid "Difinas la grandecon de la superkovrita teksto"
 msgstr "Ορίζει το μέγεθος του επικαλυπτόμενου κειμένου"
 
-#: motioneye/templates/main.html:604
+#: motioneye/templates/main.html:619
 msgid "Ebligu ĉi tion, se vi volas videofluon por ĉi tiu fotilo"
 msgstr "Ενεργοποιήστε αυτό εάν θέλετε μια ροή βίντεο για αυτήν την κάμερα"
 
-#: motioneye/templates/main.html:605
+#: motioneye/templates/main.html:620
 msgid "Videofluo"
 msgstr "Φύλακας βίντεο"
 
-#: motioneye/templates/main.html:610
+#: motioneye/templates/main.html:625
 msgid "Framo frekvencon"
 msgstr "Συχνότητα πλαισίου"
 
-#: motioneye/templates/main.html:612
+#: motioneye/templates/main.html:627
 msgid "Fiksas la nombron de kadroj transdonitaj ĉiun sekundon en la viva fluo."
 msgstr "Διορθώστε τον αριθμό των πλαισίων που παρέχονται κάθε δευτερόλεπτο στη ζωντανή ροή."
 
-#: motioneye/templates/main.html:615
+#: motioneye/templates/main.html:630
 msgid "Flua Kvalito"
 msgstr "Ευέλικτη ποιότητα"
 
-#: motioneye/templates/main.html:617
+#: motioneye/templates/main.html:632
 msgid "Agordas la vivan fluan kvaliton (pli altaj valoroj produktas pli bonan videokvaliton sed postulas pli da larĝa bando)."
 msgstr "Τελωνεία Η ποιότητα ζωντανής ροής (υψηλότερες τιμές παράγουν καλύτερη ποιότητα βίντεο αλλά απαιτεί περισσότερη ευρυζωνική σύνδεση)."
 
-#: motioneye/templates/main.html:620
+#: motioneye/templates/main.html:635
 msgid "Bilda Redimensionado"
 msgstr "Επαναμισθίωση εικόνας"
 
-#: motioneye/templates/main.html:622
+#: motioneye/templates/main.html:637
 msgid "Kiam ĉi tio estas enŝaltita, la bildoj estas regrandigitaj antaŭ ol ili estas senditaj al la retumilo (malebligu dum funkciado sur malrapida CPU)."
 msgstr "Όταν αυτό είναι ενεργοποιημένο, οι εικόνες αλλάζουν το μέγεθος πριν αποσταλούν στο πρόγραμμα περιήγησης (αποτρέψτε ενώ τρέχετε σε αργή CPU)."
 
-#: motioneye/templates/main.html:625
+#: motioneye/templates/main.html:640
 msgid "Flua rezolucio"
 msgstr "Ευέλικτη ανάλυση"
 
-#: motioneye/templates/main.html:627
+#: motioneye/templates/main.html:642
 msgid "la rezolucio donita kiel procento de la rezolucio de la video-aparato (pli altaj valoroj produktas pli bonan videan kvaliton sed postulas pli da larĝa de bando)"
 msgstr "Η ανάλυση που δίνεται ως ποσοστό της ανάλυσης της συσκευής βίντεο (υψηλότερες τιμές παράγουν καλύτερη ποιότητα βίντεο αλλά απαιτεί περισσότερο εύρος ζώνης)"
 
-#: motioneye/templates/main.html:630
+#: motioneye/templates/main.html:645
 msgid "Flua haveno"
 msgstr "Λιμάνι άπταξης"
 
-#: motioneye/templates/main.html:632
+#: motioneye/templates/main.html:647
 msgid "starigas la TCP-havenon, sur kiu aŭskultas la ret-servila ret-servo"
 msgstr "Ρυθμίστε τη θύρα TCP στην οποία ακούει ο διακομιστής ιστού"
 
-#: motioneye/templates/main.html:635
+#: motioneye/templates/main.html:650
 msgid "Aŭtentiga reĝimo"
 msgstr "Λειτουργία ελέγχου ταυτότητας"
 
-#: motioneye/templates/main.html:643
+#: motioneye/templates/main.html:658
 msgid "la aŭtentiga metodo uzata de la rivereto (elektu 'Bazic' anstataŭ 'Digest' se vi renkontas problemojn kun triaj programoj)"
 msgstr "Η μέθοδος ελέγχου ταυτότητας που χρησιμοποιείται από το ρεύμα (επιλέξτε «βασικό» αντί για «Digest» εάν αντιμετωπίζετε προβλήματα με τα τρίτα προγράμματα -μέρους)"
 
-#: motioneye/templates/main.html:648
+#: motioneye/templates/main.html:663
 #, fuzzy
 msgid "username used for video streaming authentication. When Admin-only access is enabled, use credentials different from the Surveillance user."
 msgstr "το όνομα χρήστη χρησιμοποιείται για την πιστοποίηση ροής βίντεο. Όταν παρέχεται πρόσβαση μόνο σε διαχείριση, χρησιμοποιήστε διαπιστευτήρια διαφορετικά από τον χρήστη επιτήρησης."
 
-#: motioneye/templates/main.html:653
+#: motioneye/templates/main.html:668
 #, fuzzy
 msgid "password used for video streaming authentication. When Admin-only access is enabled, use credentials different from the Surveillance user."
 msgstr "το τηλέφωνο χρησιμοποιείται για streaming βίντεο. Όταν παρέχεται πρόσβαση μόνο σε διαχείριση, χρησιμοποιήστε διαπιστευτήρια διαφορετικά από τον χρήστη επιτήρησης."
 
-#: motioneye/templates/main.html:656
+#: motioneye/templates/main.html:671
 msgid "Movado-Optimigo"
 msgstr "Βελτιστοποίηση κίνησης"
 
-#: motioneye/templates/main.html:658
+#: motioneye/templates/main.html:673
 msgid "ebligu ĉi tion, se vi volas pli malaltan kadran indicon por la livera fluo kiam neniu movo estas detektita"
 msgstr "Ενεργοποιήστε αυτό εάν θέλετε χαμηλότερο ρυθμό καρέ για τη ροή παράδοσης όταν δεν ανιχνεύεται καμία κίνηση"
 
-#: motioneye/templates/main.html:664
+#: motioneye/templates/main.html:679
 msgid "Utilaj URLoj"
 msgstr "Χρήσιμες διευθύνσεις URL"
 
-#: motioneye/templates/main.html:667
+#: motioneye/templates/main.html:682
 msgid "Instantara URL"
 msgstr "Άμεση διεύθυνση URL"
 
-#: motioneye/templates/main.html:670
+#: motioneye/templates/main.html:685
 msgid "URL kiu provizas JPEG-bildon kun la plej freŝa kaptaĵo de la kamerao"
 msgstr "URL που παρέχει εικόνα JPEG με την πιο πρόσφατη αλίευση της κάμερας"
 
-#: motioneye/templates/main.html:676
+#: motioneye/templates/main.html:691
 msgid "Flua URL"
 msgstr "Ευέλικτη διεύθυνση URL"
 
-#: motioneye/templates/main.html:679
+#: motioneye/templates/main.html:694
 msgid "URL kiu provizas MJPEG-fluon de la kamerao"
 msgstr "URL που παρέχει ροή MJPEG από την κάμερα"
 
-#: motioneye/templates/main.html:685
+#: motioneye/templates/main.html:700
 msgid "Enigita URL"
 msgstr "Ενσωματωμένη διεύθυνση URL"
 
-#: motioneye/templates/main.html:688
+#: motioneye/templates/main.html:703
 msgid "URL kiu provizas minimuman HTML-dokumenton enhavantan la kameraan kadron, preta por esti enigita"
 msgstr "URL που παρέχει ένα ελάχιστο έγγραφο HTML που περιέχει το πλαίσιο της κάμερας, έτοιμο για ενσωμάτωση"
 
-#: motioneye/templates/main.html:695
+#: motioneye/templates/main.html:709
+msgid "Remote motionEye UI"
+msgstr ""
+
+#: motioneye/templates/main.html:712
+msgid "opens the user interface of the motionEye that this camera belongs to"
+msgstr ""
+
+#: motioneye/templates/main.html:719
 msgid "Ebligu ĉi tion, se vi volas kapti statika bildojn."
 msgstr "Ενεργοποιήστε αυτό εάν θέλετε να πιάσετε στατικές εικόνες."
 
-#: motioneye/templates/main.html:696
+#: motioneye/templates/main.html:720
 msgid "Kaptitaj Bildoj"
 msgstr "Αιχμαλωτισμένες εικόνες"
 
-#: motioneye/templates/main.html:701
+#: motioneye/templates/main.html:725
 msgid "Nomo Bildo-Dosiero"
 msgstr "Όνομα αρχείου εικόνας"
 
-#: motioneye/templates/main.html:702 motioneye/templates/main.html:768
+#: motioneye/templates/main.html:726 motioneye/templates/main.html:792
 msgid "dosiernomo ŝablono…"
 msgstr "Πρότυπο Όνομα αρχείου…"
 
-#: motioneye/templates/main.html:703
+#: motioneye/templates/main.html:727
 #, fuzzy
 msgid "Difinas la nomon ŝablonon por bilddosieroj (JPEG); la sekvaj specialaj tokensoj estas akceptitaj:%Y = jaro,%m = monato,%d = tago,%H = horo,%M = minuto,%S = sekundo,%q = kadro numero,%v = evento numero, / = subdosierujo."
 msgstr "ορίζει το πρότυπο ονόματος για τα αρχεία εικόνας (JPEG). Γίνονται αποδεκτά τα ακόλουθα ειδικά σύμβολα: %Y = έτος, %m = μήνας, %d = ημέρα, %H = ώρα, %M = λεπτό, %S = δευτερόλεπτο, %q = αριθμός καρέ, %v = αριθμός συμβάντος, / = υποφάκελος."
 
-#: motioneye/templates/main.html:706
+#: motioneye/templates/main.html:730
 msgid "Bildkvalito"
 msgstr "Ποιότητα εικόνας"
 
-#: motioneye/templates/main.html:708
+#: motioneye/templates/main.html:732
 msgid "agordas la JPEG-bildkvaliton (pli altaj valoroj produktas pli bonan bildan kvaliton sed postulas pli da stokado)"
 msgstr "Τοποθετεί την ποιότητα της εικόνας JPEG (υψηλότερες τιμές παράγουν καλύτερη ποιότητα εικόνας αλλά απαιτεί περισσότερη αποθήκευση)"
 
-#: motioneye/templates/main.html:711
+#: motioneye/templates/main.html:735
 msgid "Kaptila reĝimo"
 msgstr "Λειτουργία παγίδευσης"
 
-#: motioneye/templates/main.html:714 motioneye/templates/main.html:831
+#: motioneye/templates/main.html:738 motioneye/templates/main.html:855
 msgid "Moviĝa deĉenigo"
 msgstr "Μετακίνηση ενεργοποίησης"
 
-#: motioneye/templates/main.html:715
+#: motioneye/templates/main.html:739
 msgid "Moviĝa deĉenigo (Unu bildo)"
 msgstr "Μετακίνηση ενεργοποίησης (μία εικόνα)"
 
-#: motioneye/templates/main.html:716
+#: motioneye/templates/main.html:740
 msgid "Intertempe"
 msgstr "Εν τω μεταξύ"
 
-#: motioneye/templates/main.html:717
+#: motioneye/templates/main.html:741
 msgid "Ĉiuj bildoj"
 msgstr "Όλες οι εικόνες"
 
-#: motioneye/templates/main.html:718
+#: motioneye/templates/main.html:742
 msgid "Mane"
 msgstr "Με το χέρι"
 
-#: motioneye/templates/main.html:721
+#: motioneye/templates/main.html:745
 msgid "Difinas la kapta reĝimon:"
 msgstr "Ορίζει τη λειτουργία Catch:"
 
-#: motioneye/templates/main.html:722
+#: motioneye/templates/main.html:746
 msgid "Moviĝa deĉenigo = bildo kaptita ĉiufoje kiam moviĝo estas detektita,"
 msgstr "Trigger Motion = Εικόνα που συλλαμβάνεται κάθε φορά που ανιχνεύεται,"
 
-#: motioneye/templates/main.html:723
+#: motioneye/templates/main.html:747
 msgid "Intertempe = bildo kaptita ĉiun x sekundojn,"
 msgstr "Εν τω μεταξύ = η εικόνα που αλιεύεται κάθε x δευτερόλεπτα,"
 
-#: motioneye/templates/main.html:724
+#: motioneye/templates/main.html:748
 msgid "Ĉiuj bildoj = konservas ĉiun kadron en bildodosiero,"
 msgstr "Όλες οι εικόνες = κρατήστε κάθε πλαίσιο σε ένα αρχείο εικόνας,"
 
-#: motioneye/templates/main.html:725
+#: motioneye/templates/main.html:749
 msgid "Mane = mana kapto kun dediĉita butono."
 msgstr "Mane = Χειροκίνητη σύλληψη με ένα ειδικό κουμπί."
 
-#: motioneye/templates/main.html:728
+#: motioneye/templates/main.html:752
 msgid "Interkapto-Intervalo"
 msgstr "Διάστημα παρακολούθησης"
 
-#: motioneye/templates/main.html:729 motioneye/templates/main.html:839
-#: motioneye/templates/main.html:911 motioneye/templates/main.html:1052
+#: motioneye/templates/main.html:753 motioneye/templates/main.html:863
+#: motioneye/templates/main.html:935 motioneye/templates/main.html:1087
 #: motioneye/utils/dtconv.py:152 motioneye/utils/dtconv.py:155
 msgid "sekundoj"
 msgstr "δευτερόλεπτα"
 
-#: motioneye/templates/main.html:730
+#: motioneye/templates/main.html:754
 msgid "agordas la intervalon (en sekundoj) por la kaptiloj"
 msgstr "Ρυθμίστε το εύρος (σε δευτερόλεπτα) για τις παγίδες"
 
-#: motioneye/templates/main.html:733
+#: motioneye/templates/main.html:757
 msgid "Konservi bildojn"
 msgstr "Για να κρατήσετε φωτογραφίες"
 
-#: motioneye/templates/main.html:736 motioneye/templates/main.html:846
+#: motioneye/templates/main.html:760 motioneye/templates/main.html:870
 msgid "Dum unu tago"
 msgstr "Για μια μερα"
 
-#: motioneye/templates/main.html:737 motioneye/templates/main.html:847
+#: motioneye/templates/main.html:761 motioneye/templates/main.html:871
 msgid "Dum unu semajno"
 msgstr "Για μια εβδομάδα"
 
-#: motioneye/templates/main.html:738 motioneye/templates/main.html:848
+#: motioneye/templates/main.html:762 motioneye/templates/main.html:872
 msgid "Dum unu monato"
 msgstr "Για ένα μήνα"
 
-#: motioneye/templates/main.html:739 motioneye/templates/main.html:849
+#: motioneye/templates/main.html:763 motioneye/templates/main.html:873
 msgid "Dum unu jaro"
 msgstr "Για ενα χρονο"
 
-#: motioneye/templates/main.html:740 motioneye/templates/main.html:850
+#: motioneye/templates/main.html:764 motioneye/templates/main.html:874
 msgid "Porĉiame"
 msgstr "Για πάντα"
 
-#: motioneye/templates/main.html:741 motioneye/templates/main.html:851
+#: motioneye/templates/main.html:765 motioneye/templates/main.html:875
 msgid "Propra"
 msgstr "Προσαρμοσμένες"
 
-#: motioneye/templates/main.html:744
+#: motioneye/templates/main.html:768
 msgid "Bildoj pli aĝaj ol la difinita daŭro estas aŭtomate forigitaj por liberigi stokadan spacon."
 msgstr "Οι εικόνες παλαιότερες από την καθορισμένη διάρκεια απομακρύνονται αυτόματα για να απελευθερώσουν χώρο αποθήκευσης."
 
-#: motioneye/templates/main.html:747
+#: motioneye/templates/main.html:771
 msgid "Bildaj Vivdaŭro"
 msgstr "Διάρκεια ζωής"
 
-#: motioneye/templates/main.html:749
+#: motioneye/templates/main.html:773
 msgid "Difinas la nombron da tagoj post kiuj la bildoj estos forigitaj aŭtomate."
 msgstr "Ορίζει τον αριθμό των ημερών μετά τις οποίες οι εικόνες θα διαγραφούν αυτόματα."
 
-#: motioneye/templates/main.html:752
+#: motioneye/templates/main.html:776
 msgid "Ebligu manaj kaptoj"
 msgstr "Ενεργοποιήστε την αλιευμάτων Mana"
 
-#: motioneye/templates/main.html:754
+#: motioneye/templates/main.html:778
 msgid "Kiam ĉi tio estas enŝaltita, butono sur la kameraa kadro permesos al vi permane preni kaptojn."
 msgstr "Όταν αυτό είναι ενεργοποιημένο, ένα κουμπί στο πλαίσιο της κάμερας θα σας επιτρέψει να λαμβάνετε με μη αυτόματο τρόπο τις συλλήψεις."
 
-#: motioneye/templates/main.html:761
+#: motioneye/templates/main.html:785
 msgid "ebligu ĉi tion, se vi volas registri filmojn"
 msgstr "Ενεργοποιήστε αυτό εάν θέλετε να καταγράψετε ταινίες"
 
-#: motioneye/templates/main.html:762
+#: motioneye/templates/main.html:786
 msgid "Filmoj"
 msgstr "Κινηματογράφος"
 
-#: motioneye/templates/main.html:767
+#: motioneye/templates/main.html:791
 #, fuzzy
 msgid "Filma Dosiernomo"
 msgstr "Όνομα αρχείου"
 
-#: motioneye/templates/main.html:769
+#: motioneye/templates/main.html:793
 msgid "Difinas la nomon ŝablonon por por la filmdosieroj; la sekvaj specialaj tokensoj estas akceptitaj:%Y = jaro,%m = monato,%d = tago,%H = horo,%M = minuto,%S = sekundo,%q = kadro numero,%v = evento numero, / = subdosierujo."
 msgstr "Ορίζει το πρότυπο ονομασίας για τα αρχεία ταινιών. Τα ακόλουθα ειδικά μάρκες γίνονται αποδεκτά: %Y = έτος, %M = Month, %d = ημέρα, %H = ώρα, %M = Minute, %S = Second, %q = αριθμός πλαισίου, %v = Αριθμός συμβάντος, / = Υποδιάγραμμα."
 
-#: motioneye/templates/main.html:772
+#: motioneye/templates/main.html:796
 msgid "Rekta kopia filmeto"
 msgstr "Άμεση αντίγραφο βίντεο"
 
-#: motioneye/templates/main.html:774
+#: motioneye/templates/main.html:798
 msgid "Kreu filmojn rekte de la kamerao. Ĉi tiu opcio devus redukti CPU-uzadon sed pliigi memorpostulojn. Neniu bilda prilaborado estas farita, do tekstoj interkovras, privatecaj maskoj ktp. ne estos sur la rezulta video."
 msgstr "Δημιουργήστε ταινίες απευθείας από την κάμερα. Αυτή η επιλογή θα πρέπει να μειώσει τη χρήση της CPU αλλά να αυξήσει τις απαιτήσεις μνήμης. Δεν γίνεται η επεξεργασία εικόνας, επομένως τα κείμενα επικαλύπτονται, μάσκες ιδιωτικού απορρήτου κ.λπ. δεν θα είναι στο βίντεο που προέκυψε."
 
-#: motioneye/templates/main.html:777
+#: motioneye/templates/main.html:801
 msgid "Filmformato"
 msgstr "Μορφή ταινίας"
 
-#: motioneye/templates/main.html:820
+#: motioneye/templates/main.html:844
 msgid "Agordas la filmdosieron; ne ĉiuj formatoj garantias funkcii en ĉiuj sistemoj; se vi dubas, testu ĉiun formaton kaj elektu tiun, kiu plej bone funkcias per via filmetilo."
 msgstr "Μειώνει το αρχείο ταινίας. Όχι όλες οι μορφές εγγυώνται την εργασία σε όλα τα συστήματα. Εάν αμφιβάλλετε, δοκιμάστε κάθε μορφή και επιλέξτε αυτό που λειτουργεί καλύτερα με το βίντεό σας."
 
-#: motioneye/templates/main.html:823
+#: motioneye/templates/main.html:847
 msgid "Filma Kvalito"
 msgstr "Ποιότητα ταινίας"
 
-#: motioneye/templates/main.html:825
+#: motioneye/templates/main.html:849
 msgid "Agordas la MPEG-video-kvaliton (pli altaj valoroj produktas pli bonan videokvaliton sed postulas pli da stokado)."
 msgstr "Τελωνεία Η ποιότητα βίντεο MPEG (υψηλότερες τιμές παράγουν καλύτερη ποιότητα βίντεο αλλά απαιτεί περισσότερη αποθήκευση)."
 
-#: motioneye/templates/main.html:828
+#: motioneye/templates/main.html:852
 msgid "Rekorda reĝimo"
 msgstr "Λειτουργία εγγραφής"
 
-#: motioneye/templates/main.html:832
+#: motioneye/templates/main.html:856
 msgid "Kontinua registrado"
 msgstr "Συνεχής ηχογράφηση"
 
-#: motioneye/templates/main.html:835
+#: motioneye/templates/main.html:859
 msgid "Agordas la registradreĝimon: Moviĝa deĉenigo = nova filmo kreita kiam ajn moviĝo estas detektita, Kontinua Registrado = unu granda filma dosiero."
 msgstr "Προσαρμογή της λειτουργίας εγγραφής: Κίνηση Trigger = Μια νέα ταινία που δημιουργείται κάθε φορά που εντοπίζεται η κίνηση, συνεχής εγγραφή = ένα μεγάλο αρχείο ταινιών."
 
-#: motioneye/templates/main.html:838
+#: motioneye/templates/main.html:862
 msgid "Maksimuma filma daŭro"
 msgstr "Μέγιστη διάρκεια ταινίας"
 
-#: motioneye/templates/main.html:840
+#: motioneye/templates/main.html:864
 msgid "Agordas la maksimuman longon de filmoj en sekundoj; se la movada evento daŭras pli longe, nova filmdosiero estas kreita; uzu 0 por senlima longo."
 msgstr "Μειώνει το μέγιστο μήκος ταινιών σε δευτερόλεπτα. Εάν το συμβάν κίνησης διαρκεί περισσότερο, δημιουργείται ένα νέο αρχείο ταινιών. Χρησιμοποιήστε 0 για απεριόριστο μήκος."
 
-#: motioneye/templates/main.html:843
+#: motioneye/templates/main.html:867
 msgid "Konservi filmojn"
 msgstr "Για να διατηρήσετε ταινίες"
 
-#: motioneye/templates/main.html:854
+#: motioneye/templates/main.html:878
 msgid "Filmoj pli aĝaj ol la difinita daŭro estas aŭtomate forigitaj por liberigi stokadon."
 msgstr "Οι ταινίες παλαιότερες από την καθορισμένη διάρκεια απομακρύνονται αυτόματα για την απελευθέρωση της αποθήκευσης."
 
-#: motioneye/templates/main.html:857
+#: motioneye/templates/main.html:881
 msgid "Filmoj Vivdaŭro"
 msgstr "Ταινίες Lifetime"
 
-#: motioneye/templates/main.html:858 motioneye/utils/dtconv.py:131
+#: motioneye/templates/main.html:882 motioneye/utils/dtconv.py:131
 msgid "tagoj"
 msgstr "ημέρες"
 
-#: motioneye/templates/main.html:859
+#: motioneye/templates/main.html:883
 msgid "Agordas la nombron da tagoj post kiuj la filmoj estos forigitaj aŭtomate."
 msgstr "Ορίστε τον αριθμό των ημερών μετά από τις οποίες οι ταινίες θα αφαιρεθούν αυτόματα."
 
-#: motioneye/templates/main.html:866
+#: motioneye/templates/main.html:890
 msgid "Aktivigu ĉi tion, por uzi kaj agordi la mekanismon por detekti movadon."
 msgstr "Ενεργοποιήστε αυτό, για να χρησιμοποιήσετε και να ρυθμίσετε τη συσκευή για να ανιχνεύσετε την κίνηση."
 
-#: motioneye/templates/main.html:867
+#: motioneye/templates/main.html:891
 msgid "Movado-Detekto"
 msgstr "Ανίχνευση κίνησης"
 
-#: motioneye/templates/main.html:872
-msgid "Kadra ŝanĝo sojlo"
-msgstr "Κατώφλι αλλαγής πλαισίου"
-
-#: motioneye/templates/main.html:874
-msgid "Indikas la minimuman procenton de la bildo, kiu devas ŝanĝi inter du pluaj kadroj por detekti movadon (pli malgrandaj valoroj donas pli sentivan detekton, sed inklinas al falsaj pozitivoj)."
-msgstr "Υποδεικνύει το ελάχιστο ποσοστό της εικόνας, το οποίο πρέπει να μεταβαίνει μεταξύ δύο περαιτέρω πλαισίων για την ανίχνευση της κίνησης (οι μικρότερες τιμές δίνουν πιο ευαίσθητη ανίχνευση, αλλά τείνουν σε ψευδώς θετικά)."
-
-#: motioneye/templates/main.html:877
-msgid "Maksimuma ŝanĝo sojlo"
-msgstr "Μέγιστο όριο αλλαγής"
-
-#: motioneye/templates/main.html:879
-msgid "Starigas la nombron da rastrumeroj ŝanĝitaj inter kadroj super kiuj movo ne plu ekigas (0 malŝaltas la limon)."
-msgstr "Ορίζει τον αριθμό των εικονοστοιχείων που τροποποιούνται μεταξύ των πλαισίων πάνω από τα οποία η κίνηση δεν ενεργοποιείται πλέον (0 απενεργοποιεί το όριο)."
-
-#: motioneye/templates/main.html:882
+#: motioneye/templates/main.html:896
 msgid "Aŭtomata sojla agordo"
 msgstr "Αυτόματη διαμόρφωση κατωφλίου"
 
-#: motioneye/templates/main.html:884
+#: motioneye/templates/main.html:898
 msgid "Ebligu tion aŭtomate ĝustigi la sojlon."
 msgstr "Ενεργοποιήστε αυτό να ρυθμίσετε αυτόματα το κατώφλι."
 
-#: motioneye/templates/main.html:887
+#: motioneye/templates/main.html:901
+msgid "Kadra ŝanĝo sojlo"
+msgstr "Κατώφλι αλλαγής πλαισίου"
+
+#: motioneye/templates/main.html:903
+msgid "Indikas la minimuman procenton de la bildo, kiu devas ŝanĝi inter du pluaj kadroj por detekti movadon (pli malgrandaj valoroj donas pli sentivan detekton, sed inklinas al falsaj pozitivoj)."
+msgstr "Υποδεικνύει το ελάχιστο ποσοστό της εικόνας, το οποίο πρέπει να μεταβαίνει μεταξύ δύο περαιτέρω πλαισίων για την ανίχνευση της κίνησης (οι μικρότερες τιμές δίνουν πιο ευαίσθητη ανίχνευση, αλλά τείνουν σε ψευδώς θετικά)."
+
+#: motioneye/templates/main.html:906
+msgid "Maksimuma ŝanĝo sojlo"
+msgstr "Μέγιστο όριο αλλαγής"
+
+#: motioneye/templates/main.html:908
+msgid "Starigas la nombron da rastrumeroj ŝanĝitaj inter kadroj super kiuj movo ne plu ekigas (0 malŝaltas la limon)."
+msgstr "Ορίζει τον αριθμό των εικονοστοιχείων που τροποποιούνται μεταξύ των πλαισίων πάνω από τα οποία η κίνηση δεν ενεργοποιείται πλέον (0 απενεργοποιεί το όριο)."
+
+#: motioneye/templates/main.html:911
 msgid "Aŭtomata bruo-detekto"
 msgstr "Αυτόματη ανίχνευση θορύβου"
 
-#: motioneye/templates/main.html:889
+#: motioneye/templates/main.html:913
 msgid "Ebligu tion por aŭtomate ĝustigi la nivelon de bruo."
 msgstr "Ενεργοποιήστε αυτό να ρυθμίσετε αυτόματα το επίπεδο θορύβου."
 
-#: motioneye/templates/main.html:892
+#: motioneye/templates/main.html:916
 msgid "Bruo-nivelo"
 msgstr "Επίπεδο θορύβου"
 
-#: motioneye/templates/main.html:894
+#: motioneye/templates/main.html:918
 msgid "Permane agordas la bruan nivelon al fiksita valoro."
 msgstr "Με το χέρι ρυθμίζει το επίπεδο θορύβου σε σταθερή τιμή."
 
-#: motioneye/templates/main.html:897
+#: motioneye/templates/main.html:921
 msgid "Detekto de lumaj ŝanĝoj"
 msgstr "Ανίχνευση αλλαγών φωτός"
 
-#: motioneye/templates/main.html:899
+#: motioneye/templates/main.html:923
 msgid "Difinas la procenton de la bildo, kiu bezonas ŝanĝi, por ke la evento estu traktata kiel subita luma ŝanĝo anstataŭ moviĝo (0% malebligas la funkcion)."
 msgstr "Ορίζει το ποσοστό της εικόνας που πρέπει να αλλάξει έτσι ώστε το συμβάν να αντιμετωπίζεται ως ξαφνική αλλαγή φωτός αντί για κίνηση (0% αποτρέπει τη λειτουργία)."
 
-#: motioneye/templates/main.html:902
+#: motioneye/templates/main.html:926
 msgid "Makula filtrilo"
 msgstr "Κηλιδωμένο φίλτρο"
 
-#: motioneye/templates/main.html:904
+#: motioneye/templates/main.html:928
 msgid "Ebligu tion apliki makulan filtrilon al kadroj antaŭ ol detekti movadon."
 msgstr "Ενεργοποιήστε αυτό για να εφαρμόσετε ένα φίλτρο σημείων σε πλαίσια πριν από την ανίχνευση της κίνησης."
 
-#: motioneye/templates/main.html:910
+#: motioneye/templates/main.html:934
 msgid "Senmovada daŭro"
 msgstr "Ακίνητη διάρκεια"
 
-#: motioneye/templates/main.html:912
+#: motioneye/templates/main.html:936
 msgid "Agordas la nombron da sekundoj da silento (t.e. neniu moviĝo), kiuj markas la finon de movada okazaĵo."
 msgstr "Μειώνει τον αριθμό των δευτερολέπτων σιωπής (δηλ. Δεν υπάρχει κίνηση) που σηματοδοτεί το τέλος ενός γεγονότος κίνησης."
 
-#: motioneye/templates/main.html:915
+#: motioneye/templates/main.html:939
 msgid "Kaptita Antaŭe"
 msgstr "Πιάστηκε πριν"
 
-#: motioneye/templates/main.html:916 motioneye/templates/main.html:921
-#: motioneye/templates/main.html:926
+#: motioneye/templates/main.html:940 motioneye/templates/main.html:945
+#: motioneye/templates/main.html:950
 msgid "kadroj"
 msgstr "πλαίσια"
 
-#: motioneye/templates/main.html:917
+#: motioneye/templates/main.html:941
 msgid "Starigas la nombron de kadroj kaptitaj (kaj inkluzivitaj en la filmo) antaŭ ol moviĝokazaĵo estas detektita."
 msgstr "Ρυθμίζει τον αριθμό των πλαισίων παγιδευμένων (και περιλαμβάνονται στην ταινία) πριν από την ανίχνευση ενός συμβάντος κίνησης."
 
-#: motioneye/templates/main.html:920
+#: motioneye/templates/main.html:944
 msgid "Kaptita Post"
 msgstr "Πιασμένος"
 
-#: motioneye/templates/main.html:922
+#: motioneye/templates/main.html:946
 msgid "Starigas la nombron de kadroj kaptotaj (kaj inkluzivitaj en la filmo) post la fino de movada evento."
 msgstr "Ρυθμίζει τον αριθμό των πλαισίων που πρέπει να συλληφθούν (και να συμπεριληφθούν στην ταινία) μετά το τέλος ενός γεγονότος κίνησης."
 
-#: motioneye/templates/main.html:925
+#: motioneye/templates/main.html:949
 msgid "Minimumaj movaj kadroj"
 msgstr "Ελάχιστα κινούμενα πλαίσια"
 
-#: motioneye/templates/main.html:927
+#: motioneye/templates/main.html:951
 msgid "Fiksas la minimuman nombron da pluaj movaj kadroj necesaj por komenci moviĝan eventon."
 msgstr "Ορίζει τον ελάχιστο αριθμό περαιτέρω κινούμενων πλαισίων που απαιτούνται για να ξεκινήσει ένα κινούμενο συμβάν."
 
-#: motioneye/templates/main.html:933
+#: motioneye/templates/main.html:957
 msgid "Masko"
 msgstr "Μάσκα"
 
-#: motioneye/templates/main.html:935
+#: motioneye/templates/main.html:959
 msgid "Ebligas bildigan maskeradon por pli selektema kaj preciza moviĝo-detekto."
 msgstr "Επιτρέπει την κάλυψη απεικόνισης για μια πιο επιλεκτική και ακριβή ανίχνευση κίνησης."
 
-#: motioneye/templates/main.html:938
+#: motioneye/templates/main.html:962
 msgid "Tipo de masko"
 msgstr "Τύπος μάσκας"
 
-#: motioneye/templates/main.html:941
+#: motioneye/templates/main.html:965
 msgid "Inteligenta"
 msgstr "Εξυπνος"
 
-#: motioneye/templates/main.html:942
+#: motioneye/templates/main.html:966
 msgid "Redaktebla"
 msgstr "Επεξεργάσιμος"
 
-#: motioneye/templates/main.html:945
+#: motioneye/templates/main.html:969
 msgid "La Inteligenta opcio aŭtomate detektas regionojn per regula movado kaj dinamike kreas internan maskon, dum la Redaktebla opcio permesas permane konstrui ĝin mem."
 msgstr "Η έξυπνη επιλογή ανιχνεύει αυτόματα τις περιοχές με τακτική κίνηση και δημιουργεί δυναμικά μια εσωτερική μάσκα, ενώ η επεξεργάσιμη επιλογή σας επιτρέπει να την κατασκευάσετε με μη αυτόματο τρόπο."
 
-#: motioneye/templates/main.html:948
+#: motioneye/templates/main.html:972
 msgid "Inteligenta-maska Malrapideco"
 msgstr "Smart-Mask Imkinness"
 
-#: motioneye/templates/main.html:950
+#: motioneye/templates/main.html:974
 msgid "Pli altaj valoroj donas pli daŭran maskon kun pli malrapida konstruprocezo."
 msgstr "Οι υψηλότερες τιμές δίνουν μια πιο διαρκή μάσκα με μια πιο αργή διαδικασία κατασκευής."
 
-#: motioneye/templates/main.html:959
+#: motioneye/templates/main.html:983
 msgid "Alklaku ĉi tiun butonon por ebligi/malebligi la maskan redaktilon."
 msgstr "Κάντε κλικ σε αυτό το κουμπί για να ενεργοποιήσετε/απενεργοποιήσετε τον επεξεργαστή μάσκας."
 
-#: motioneye/templates/main.html:963
-msgid "Purigi maskon"
-msgstr "Καθαρίστε μια μάσκα"
-
-#: motioneye/templates/main.html:964
-msgid "Alklaku ĉi tiun butonon por malplenigi la nunan maskon."
-msgstr "Κάντε κλικ σε αυτό το κουμπί για να αδειάσετε την τρέχουσα μάσκα."
-
-#: motioneye/templates/main.html:970
+#: motioneye/templates/main.html:999
 msgid "Montri Kadro-Ŝanĝojn"
 msgstr "Εμφάνιση αλλαγών πλαισίου"
 
-#: motioneye/templates/main.html:972
+#: motioneye/templates/main.html:1001
 msgid "Se ĉi tio estas aktiva, la bilda ŝanĝojn (nombro de pikseloj kaj la modifita areo) estas montritaj en la video; provizore ebligigu ĉi tion por ĝustigi agordojn de moviĝo-detekto."
 msgstr "Εάν αυτό είναι ενεργό, η εικόνα αλλάζει (ο αριθμός των εικονοστοιχείων και η τροποποιημένη περιοχή) εμφανίζονται στο βίντεο. Ενεργοποιήστε προσωρινά αυτό για να ρυθμίσετε τις ρυθμίσεις ανίχνευσης κίνησης."
 
-#: motioneye/templates/main.html:975
+#: motioneye/templates/main.html:1004
 msgid "Krei debug media files"
 msgstr "Δημιουργία αρχείων πολυμέσων εντοπισμού σφαλμάτων"
 
-#: motioneye/templates/main.html:977
+#: motioneye/templates/main.html:1006
 #, fuzzy
 msgid "Kiam ebligite, kreas specialajn filmojn kaj bildojn, kiuj helpas elpurigi problemojn de moviĝo-detekto."
 msgstr "Όταν είναι ενεργοποιημένη, δημιουργεί ειδικά βίντεο και εικόνες που βοηθούν στην εξάλειψη προβλημάτων με την ανίχνευση κίνησης."
 
-#: motioneye/templates/main.html:980
+#: motioneye/templates/main.html:1009
 #, fuzzy
 msgid "Manual motion event button"
 msgstr "Manual κίνηση κουμπί κουμπί"
 
-#: motioneye/templates/main.html:982
+#: motioneye/templates/main.html:1011
 #, fuzzy
 msgid "If enabled, an action button is added to the camera frame, which allows to start and end a manual motion event. This can be used to manually create motion-triggered recordings, and test the motion notification pipeline."
 msgstr "Εάν ενεργοποιηθεί, ένα κουμπί δράσης είναι να προσθέσετε στο πλαίσιο της κάμερας, το οποίο θα ξεκινήσει και θα τελειώσει μια χειρωνακτική εκδήλωση κίνησης. Αυτό μπορεί να χρησιμοποιηθεί για τη μη δημιουργία δοκιμασμένης από κίνηση επιλογής και να ελέγξει την κίνηση για να επισημάνει έναν αγωγό."
 
-#: motioneye/templates/main.html:985
+#: motioneye/templates/main.html:1014
 #, fuzzy
 msgid "Motion detection toggle button"
 msgstr "Κίνηση κουμπί"
 
-#: motioneye/templates/main.html:987
+#: motioneye/templates/main.html:1016
 #, fuzzy
 msgid "If enabled, an action button is added to the camera frame, which allows to temporarily pause and reactivate motion detection. Saving settings, adding/removing cameras, and restarting motionEye resets the state."
 msgstr "Εάν ενεργοποιήσετε, ένα κουμπί δράσης είναι να προσθέσετε στο πλαίσιο κάμερας, γι 'αυτό μπορείτε να επιλέξετε μια εικόνα κίνησης. Η αποθήκευση του δωματίου, του προγράμματος Content/removing και η επανεκκίνηση της κίνησης Eye επαναφέρει το κράτος."
 
-#: motioneye/templates/main.html:993
+#: motioneye/templates/main.html:1022
 msgid "Ebligu tion se vi volas esti sciigita kiam moviĝo estas detektita."
 msgstr "Ενεργοποιήστε αυτό εάν θέλετε να ειδοποιηθείτε όταν εντοπιστεί κίνηση."
 
-#: motioneye/templates/main.html:994
+#: motioneye/templates/main.html:1023
 msgid "Moviĝaj sciigoj"
 msgstr "Ειδοποιήσεις κίνησης"
 
-#: motioneye/templates/main.html:1006
+#: motioneye/templates/main.html:1035
 msgid "Sendi retpoŝton"
 msgstr "Για να στείλετε ένα email"
 
-#: motioneye/templates/main.html:1008
+#: motioneye/templates/main.html:1037
 msgid "Aktivigu ĉi tiun opcion, se vi volas ricevi retpoŝton ĉiufoje kiam moviĝokazaĵo estas detektita."
 msgstr "Ενεργοποιήστε αυτήν την επιλογή εάν θέλετε να λαμβάνετε ένα μήνυμα ηλεκτρονικού ταχυδρομείου κάθε φορά που εντοπίζεται ένα συμβάν κίνησης."
 
-#: motioneye/templates/main.html:1011
+#: motioneye/templates/main.html:1040
 msgid "Retpoŝtadresoj"
 msgstr "Διευθύνσεις ηλεκτρονικού ταχυδρομείου"
 
-#: motioneye/templates/main.html:1012
+#: motioneye/templates/main.html:1041
 msgid "retpoŝtadresoj…"
 msgstr "Διευθύνσεις ηλεκτρονικού ταχυδρομείου…"
 
-#: motioneye/templates/main.html:1013
+#: motioneye/templates/main.html:1042
 msgid "Retpoŝtadresoj (apartigitaj per komo) aldonitaj ĉi tie ricevos sciigojn kiam ajn moviĝokazaĵo estas detektita."
 msgstr "Οι διευθύνσεις ηλεκτρονικού ταχυδρομείου (που διαχωρίζονται από το κόμμα) που προστίθενται εδώ θα λάβουν ειδοποιήσεις κάθε φορά που εντοπίζεται ένα συμβάν κίνησης."
 
-#: motioneye/templates/main.html:1016
+#: motioneye/templates/main.html:1045
 msgid "Servilo SMTP"
 msgstr "Διακομιστής SMTP"
 
-#: motioneye/templates/main.html:1017
+#: motioneye/templates/main.html:1046
 msgid "ekz. smtp.gmail.com"
 msgstr "π.χ. smtp.gmail.com"
 
-#: motioneye/templates/main.html:1018
+#: motioneye/templates/main.html:1047
 msgid "Enigu la hostname aŭ IP-adreson de via SMTP-servilo (por uzado de Gmail smtp.gmail.com)."
 msgstr "Εισαγάγετε το όνομα κεντρικού υπολογιστή ή τη διεύθυνση IP του διακομιστή SMTP (για τη χρήση του GMail SMTP.GMail.com)."
 
-#: motioneye/templates/main.html:1021
+#: motioneye/templates/main.html:1050
 msgid "SMTP Haveno"
 msgstr "Θύρα SMTP"
 
-#: motioneye/templates/main.html:1022
+#: motioneye/templates/main.html:1051
 msgid "ekz. 587"
 msgstr "π.χ. 587"
 
-#: motioneye/templates/main.html:1023
-msgid "Eniru la havenon uzatan de via SMTP-servilo (kutime 465 por ne-TLS-ligoj kaj 587 por TLS-ligoj)."
-msgstr "Εισαγάγετε τη θύρα που χρησιμοποιείται από τον διακομιστή SMTP σας (συνήθως 465 για συνδέσμους μη TLS και 587 για συνδέσμους TLS)."
+#: motioneye/templates/main.html:1052
+msgid "the port of your SMTP server: usually 465 for TLS, 587 for STARTTLS, and 25 without encryption; e.g. Gmail accepts 465 with TLS and 587 with STARTTLS"
+msgstr ""
 
-#: motioneye/templates/main.html:1026
+#: motioneye/templates/main.html:1055
 msgid "SMTP-Konto"
 msgstr "Λογαριασμός SMTP"
 
-#: motioneye/templates/main.html:1027
+#: motioneye/templates/main.html:1056
 msgid "konto@gmail.com…"
 msgstr "account@gmail.com…"
 
-#: motioneye/templates/main.html:1028
+#: motioneye/templates/main.html:1057
 msgid "Enigu vian SMTPan konton (kutime via retpoŝta adreso)."
 msgstr "Εισαγάγετε τον λογαριασμό σας SMTP (συνήθως τη διεύθυνση email σας)."
 
-#: motioneye/templates/main.html:1031
+#: motioneye/templates/main.html:1060
 msgid "SMTP Pasvorto"
 msgstr "Κωδικός πρόσβασης SMTP"
 
-#: motioneye/templates/main.html:1033
-msgid "Enigu vian SMTPan pasvorton (por Gmail uzu vian Google-pasvorton aŭ app-specifan generitan pasvorton)."
-msgstr "Εισαγάγετε τον κωδικό πρόσβασης SMTP (για το Gmail χρησιμοποιήστε τον κωδικό πρόσβασης Google ή τον κωδικό πρόσβασης που δημιουργήθηκε ειδικά για την εφαρμογή)."
+#: motioneye/templates/main.html:1062
+msgid "your SMTP account password; for Gmail, use an app password from your Google account, as Gmail refuses the account password itself"
+msgstr ""
 
-#: motioneye/templates/main.html:1036
+#: motioneye/templates/main.html:1065
 msgid "De adreso"
 msgstr "Διεύθυνση"
 
-#: motioneye/templates/main.html:1037
+#: motioneye/templates/main.html:1066
 msgid "retpoŝta adreso…"
 msgstr "Διεύθυνση ηλεκτρονικού ταχυδρομείου…"
 
-#: motioneye/templates/main.html:1038
+#: motioneye/templates/main.html:1067
 msgid "Agordi kutimon De adreso, se via SMTP-servo postulas unu (la unua destina retpoŝta adreso estos uzata se lasita malplena)."
 msgstr "Διαμορφώστε το έθιμο της διεύθυνσης Εάν η υπηρεσία SMTP απαιτεί μία (η πρώτη διεύθυνση ηλεκτρονικού ταχυδρομείου προορισμού θα χρησιμοποιηθεί εάν αφεθεί άδειο)."
 
-#: motioneye/templates/main.html:1041
-msgid "Uzi TLS"
-msgstr "Χρησιμοποιήστε το TLS"
+#: motioneye/templates/main.html:1070
+msgid "Encryption"
+msgstr ""
 
-#: motioneye/templates/main.html:1043
-msgid "Ebligu tion, se via SMTP-servilo postulas TLS (Gmail bezonas ĉi tion por ebligi)."
-msgstr "Ενεργοποιήστε αυτό εάν ο διακομιστής SMTP σας απαιτεί TLS (το Gmail χρειάζεται αυτό για να ενεργοποιήσει)."
+#: motioneye/templates/main.html:1073
+msgid "none"
+msgstr ""
 
-#: motioneye/templates/main.html:1051
+#: motioneye/templates/main.html:1078
+msgid "how the connection to your SMTP server is encrypted: TLS encrypts it from the start (usually port 465), STARTTLS connects unencrypted and then switches to encryption (usually port 587); choose what your provider names"
+msgstr ""
+
+#: motioneye/templates/main.html:1086
 msgid "Aldonitaj bildoj tempo-intervalo"
 msgstr "Προστέθηκαν Εικόνες Χρόνου Εικόνες"
 
-#: motioneye/templates/main.html:1053
+#: motioneye/templates/main.html:1088
 msgid "Difinas la tempo-serĉan intervalon por uzi dum kreado de retpoŝtaj ligiloj (pli altaj valoroj generas retpoŝtojn kun pli da bildoj koste de pliigita prokrasta sciigo); agordi al 0 por malebligi aldonitabildojn; vi ankaŭ devas rajtigi «Kaptitaj bildoj» por ke ĉi tio funkciu."
 msgstr "Ορίζει το εύρος αναζήτησης χρόνου που θα χρησιμοποιηθεί κατά τη δημιουργία συνδέσμων ηλεκτρονικού ταχυδρομείου (υψηλότερες τιμές δημιουργούν μηνύματα ηλεκτρονικού ταχυδρομείου με περισσότερες εικόνες σε βάρος της αυξημένης ειδοποίησης καθυστέρησης). ρυθμίστε στο 0 για να αποφύγετε πρόσθετες εικόνες. Πρέπει επίσης να εξουσιοδοτήσετε τις \"εικόνες που έχουν καταγραφεί\" για να λειτουργήσει αυτό."
 
-#: motioneye/templates/main.html:1057
+#: motioneye/templates/main.html:1092
 msgid "Testi retpoŝto"
 msgstr "Δοκιμαστικό email"
 
-#: motioneye/templates/main.html:1058
+#: motioneye/templates/main.html:1093
 msgid "Alklaku ĉi tiun butonon por testi retpoŝtajn sciigojn post kiam vi plenigis la postulatajn detalojn."
 msgstr "Κάντε κλικ σε αυτό το κουμπί για να δοκιμάσετε τις ειδοποιήσεις ηλεκτρονικού ταχυδρομείου αφού έχετε συμπληρώσει τις απαιτούμενες λεπτομέρειες."
 
-#: motioneye/templates/main.html:1064
+#: motioneye/templates/main.html:1099
 msgid "Sendu Telegraman Sciigon"
 msgstr "Αποστολή ειδοποίησης τηλεγράφων"
 
-#: motioneye/templates/main.html:1066
+#: motioneye/templates/main.html:1101
 msgid "ebligu tion se vi volas ricevi telegraman mesaĝon kiam ajn moviĝa evento estas detektita"
 msgstr "Ενεργοποιήστε αυτό εάν θέλετε να λάβετε ένα μήνυμα τηλεγράφου κάθε φορά που εντοπίζεται ένα κινούμενο συμβάν"
 
-#: motioneye/templates/main.html:1069
+#: motioneye/templates/main.html:1104
 msgid "HTTP API ĵetono"
 msgstr "Το διακριτικό API HTTP"
 
-#: motioneye/templates/main.html:1070
+#: motioneye/templates/main.html:1105
 msgid "Ekzemplo: 93847672:AACdSn843hsjJsh32bSmdN3sHsh2bsh0xRs_32dbcr1W"
 msgstr "Παράδειγμα: 93847672: AACDSN843HSJSH32BSMDN3SHSH2BSH0XRS_32DBCR1W"
 
-#: motioneye/templates/main.html:1071
+#: motioneye/templates/main.html:1106
 msgid "Kreante la telegram-bot-babilejon, vi ricevos API-ĵetonon, kiun vi devas enigi ĉi tie. Alklaku la API-butonon sube por paŝo-post-paŝa gvidilo pri kiel akiri vian API-ĵetonon. Ankaŭ nepre babili kun via lastatempe kreita «bot» post kiam via ŝlosilo estas generita, por certigi, ke vi ricevas mesaĝojn."
 msgstr "Με τη δημιουργία της συνομιλίας Telegram-Bot, θα πάρετε ένα API Tokens που πρέπει να εισέλθετε εδώ. Κάντε κλικ στο κουμπί API παρακάτω για έναν οδηγό βήμα προς βήμα για το πώς να λάβετε τα μάρκες API. Επίσης, φροντίστε να συνομιλήσετε με το πρόσφατα δημιουργημένο \"BOT\" μετά την δημιουργία του κλειδιού σας, για να βεβαιωθείτε ότι έχετε μηνύματα."
 
-#: motioneye/templates/main.html:1074
+#: motioneye/templates/main.html:1109
 msgid "Babileja ID"
 msgstr "Αναγνωριστικό συνομιλίας"
 
-#: motioneye/templates/main.html:1075
+#: motioneye/templates/main.html:1110
 msgid "Ekzemplo: 938272312"
 msgstr "Παράδειγμα: 938272312"
 
-#: motioneye/templates/main.html:1076
+#: motioneye/templates/main.html:1111
 msgid "Kreu novan babilejon al id_chatbot (@id_chatbot) kaj elektu starti. La babilejo redonos la necesan numeron por ĉi tiu kampo."
 msgstr "Δημιουργήστε μια νέα συνομιλία στο id_chatbot (@id_chatbot) και επιλέξτε Start. Η συνομιλία θα επιστρέψει τον απαιτούμενο αριθμό για αυτό το πεδίο."
 
-#: motioneye/templates/main.html:1079
+#: motioneye/templates/main.html:1114
+msgid "Topic ID (optional)"
+msgstr ""
+
+#: motioneye/templates/main.html:1116
+msgid "Leave blank for General or for chats without topics. For another topic, copy its link from the topic list and enter the last number (for example, 42 in t.me/c/123456789/42)."
+msgstr ""
+
+#: motioneye/templates/main.html:1119
 msgid "Alkroĉitaj Bildoj Tempo"
 msgstr "Χρόνος συνημμένων εικόνων"
 
-#: motioneye/templates/main.html:1081
+#: motioneye/templates/main.html:1121
 msgid "difinas la bildan serĉtempan intervalon por krei telegramajn aldonojn (pli altaj valoroj generas pli da bildoj koste de pliigita sciiga prokrasto); agordi al 0 por malebligi bildajn aldonaĵojn; vi devas ankaŭ ebligi Senmovajn Bildojn por ke ĉi tio funkciu; vi volos ludi per ĉi tiu numero ĝis bildo estos sendita. Bona komenca numero estas 30 se vi agordas senmovajn bildojn al unu bildmoviĝo ekigita. Por norma movado ekigita, starigu ĉi tion multe pli malalte."
 msgstr "ορίζει το διάστημα αναζήτησης εικόνων για τη δημιουργία προσθηκών τηλεγράφων (υψηλότερες τιμές δημιουργούν περισσότερες εικόνες σε βάρος της αυξημένης καθυστέρησης ειδοποίησης). ρυθμίστε στο 0 για να αποφύγετε την προσθήκη εικόνας -ons. Πρέπει επίσης να ενεργοποιήσετε σταθερές εικόνες έτσι ώστε να λειτουργεί αυτό. Θα θελήσετε να παίξετε με αυτόν τον αριθμό μέχρι να σταλεί μια φωτογραφία. Ένας καλός αριθμός εκκίνησης είναι 30 εάν ορίσετε σταθερές εικόνες σε μια κίνηση εικόνας που ενεργοποιείται. Για μια τυποποιημένη κίνηση που ενεργοποιήθηκε, ρυθμίστε τόσο πολύ το χαμηλότερο."
 
-#: motioneye/templates/main.html:1084
+#: motioneye/templates/main.html:1124
+msgid "Send the text first"
+msgstr ""
+
+#: motioneye/templates/main.html:1126
+msgid "send the message as soon as motion is detected, and the pictures afterwards as replies to it; otherwise the whole notification waits for the pictures"
+msgstr ""
+
+#: motioneye/templates/main.html:1129
+msgid "Send Movies"
+msgstr ""
+
+#: motioneye/templates/main.html:1131
+msgid "send each movie when its recording ends, as a video of at most 50 MB, the most a bot can send; larger movies are not sent"
+msgstr ""
+
+#: motioneye/templates/main.html:1134
 msgid "API-Informoj"
 msgstr "Πληροφορίες API"
 
-#: motioneye/templates/main.html:1085
+#: motioneye/templates/main.html:1135
 msgid "Testo"
 msgstr "Δοκιμή"
 
-#: motioneye/templates/main.html:1091 motioneye/templates/main.html:1141
+#: motioneye/templates/main.html:1141 motioneye/templates/main.html:1196
 msgid "Alvoki URL"
 msgstr "Καλέστε τη διεύθυνση URL"
 
-#: motioneye/templates/main.html:1093
+#: motioneye/templates/main.html:1143
 msgid "Ebligu ĉi tion, se vi volas, ke URL estu petata kiam ajn moviĝokazaĵo estas detektita."
 msgstr "Ενεργοποιήστε αυτό εάν θέλετε να ζητηθεί μια διεύθυνση URL κάθε φορά που εντοπίζεται ένα συμβάν κίνησης."
 
-#: motioneye/templates/main.html:1097
+#: motioneye/templates/main.html:1147
 msgid "ekz. http://ekzemplo.com/sciigi/"
 msgstr "π.χ. http://ekzemplo.com/sciigi/"
 
-#: motioneye/templates/main.html:1098
+#: motioneye/templates/main.html:1148
 msgid "URL por esti petita kiam moviĝo estas detektita; la sekvaj specialaj ŝparvojoj estas akceptitaj: %Y = jaro, %m = monato, %d = tago, %H = horo, %M = minuto, %S = sekundo, %q = kadro-numero, %v = okaza numero"
 msgstr "URL που πρέπει να ζητηθεί όταν εντοπίζεται η κίνηση. Οι ακόλουθες ειδικές συντομεύσεις γίνονται αποδεκτές: %Y = έτος, %M = Month, %d = ημέρα, %H = ώρα, %M = Minute, %S = Second, %q = αριθμός πλαισίου, %v = περιστασιακός αριθμός"
 
-#: motioneye/templates/main.html:1110 motioneye/templates/main.html:1160
+#: motioneye/templates/main.html:1165 motioneye/templates/main.html:1220
 msgid "La HTTP-metodo por uzi kiam vi petas URL (la donitaj URL-parametroj estos transdonitaj kiel indikite ĉi tie)."
 msgstr "Η μέθοδος HTTP που θα χρησιμοποιηθεί όταν ζητάτε τη διεύθυνση URL (οι δεδομένες παράμετροι URL θα παραδοθούν όπως υποδεικνύεται εδώ)."
 
-#: motioneye/templates/main.html:1121 motioneye/templates/main.html:1171
+#: motioneye/templates/main.html:1176 motioneye/templates/main.html:1231
 msgid "Lanĉi komando"
 msgstr "Εντολή εκκίνησης"
 
-#: motioneye/templates/main.html:1123
+#: motioneye/templates/main.html:1178
 msgid "Ebligu ĉi tion, se vi volas lanĉi komandon ĉiufoje kiam moviĝokazaĵo estas detektita."
 msgstr "Ενεργοποιήστε αυτό εάν θέλετε να ξεκινήσετε μια εντολή κάθε φορά που εντοπίζεται ένα συμβάν κίνησης."
 
-#: motioneye/templates/main.html:1126 motioneye/templates/main.html:1176
+#: motioneye/templates/main.html:1181 motioneye/templates/main.html:1236
 msgid "Komando"
 msgstr "Εντολή"
 
-#: motioneye/templates/main.html:1127 motioneye/templates/main.html:1177
+#: motioneye/templates/main.html:1182 motioneye/templates/main.html:1237
 msgid "komando…"
 msgstr "Εντολή…"
 
-#: motioneye/templates/main.html:1128
+#: motioneye/templates/main.html:1183
 msgid "Komando por esti lanĉa kiam moviĝo estas detektita; multnombraj komandoj povas esti apartigitaj per dupunkto; ne uzu punktokomojn per komandoj; la sekvaj specialaj tokensoj estas akceptitaj: %Y = jaro, %m = monato, %d = tago, %H = horo, %M = minuto, %S = sekundo, %q = kadro-numero, %v = okaza numero"
 msgstr "Εντολή που θα ξεκινήσει κατά την ανίχνευση της κίνησης. Πολλές εντολές μπορούν να διαχωριστούν από ένα κόλον. Μην χρησιμοποιείτε ημικόλια με εντολές. Τα ακόλουθα ειδικά μάρκες γίνονται αποδεκτά: %Y = έτος, %M = Month, %d = Day, %H = ώρα, %M = Minute, %S = Second, %q = Αριθμός πλαισίου , %v = περιστασιακός αριθμός"
 
-#: motioneye/templates/main.html:1173
+#: motioneye/templates/main.html:1233
 msgid "Ebligu ĉi tion, se vi volas lanĉi komandon ĉiufoje kiam movada evento finiĝos."
 msgstr "Ενεργοποιήστε αυτό εάν θέλετε να ξεκινήσετε μια εντολή κάθε φορά που ένα συμβάν κίνησης έχει τελειώσει."
 
-#: motioneye/templates/main.html:1178
+#: motioneye/templates/main.html:1238
 msgid "Komando por esti lanĉa kiam moviĝokazaĵo finiĝas; multnombraj komandoj povas esti apartigitaj per dupunkto; ne uzu punktokompojn per komandoj; la sekvaj specialaj tokensoj estas akceptitaj: %Y = jaro, %m = monato, %d = dato, %H = horo, %M = minuto, %S = sekundo, %q = kadra nombro."
 msgstr "Εντολή που θα ξεκινήσει όταν τελειώνει ένα συμβάν κίνησης. Πολλές εντολές μπορούν να διαχωριστούν από ένα κόλον. Μην χρησιμοποιείτε ενώσεις σημείων με εντολές. Τα ακόλουθα ειδικά μάρκες γίνονται αποδεκτά: %Y = έτος, %M = Month, %d = ημερομηνία, %H = ώρα, %M = Minute, %S = δεύτερο, %q = αριθμός πλαισίου."
 
-#: motioneye/templates/main.html:1185
+#: motioneye/templates/main.html:1245
 msgid "Ebligu ĉi tion, se vi volas difini ĉiusemajnan horaron por detekto de moviĝo."
 msgstr "Ενεργοποιήστε αυτό εάν θέλετε να ορίσετε ένα εβδομαδιαίο πρόγραμμα για ανίχνευση κίνησης."
 
-#: motioneye/templates/main.html:1186
+#: motioneye/templates/main.html:1246
 msgid "Laboranta horaro"
 msgstr "Πρόγραμμα εργασίας"
 
-#: motioneye/templates/main.html:1191
+#: motioneye/templates/main.html:1251
 msgid "Lundo"
 msgstr "Δευτέρα"
 
-#: motioneye/templates/main.html:1194 motioneye/templates/main.html:1203
-#: motioneye/templates/main.html:1212 motioneye/templates/main.html:1221
-#: motioneye/templates/main.html:1230 motioneye/templates/main.html:1239
-#: motioneye/templates/main.html:1248
+#: motioneye/templates/main.html:1254 motioneye/templates/main.html:1263
+#: motioneye/templates/main.html:1272 motioneye/templates/main.html:1281
+#: motioneye/templates/main.html:1290 motioneye/templates/main.html:1299
+#: motioneye/templates/main.html:1308
 msgid "de"
 msgstr "του"
 
-#: motioneye/templates/main.html:1195 motioneye/templates/main.html:1204
-#: motioneye/templates/main.html:1213 motioneye/templates/main.html:1222
-#: motioneye/templates/main.html:1231 motioneye/templates/main.html:1240
-#: motioneye/templates/main.html:1249
+#: motioneye/templates/main.html:1255 motioneye/templates/main.html:1264
+#: motioneye/templates/main.html:1273 motioneye/templates/main.html:1282
+#: motioneye/templates/main.html:1291 motioneye/templates/main.html:1300
+#: motioneye/templates/main.html:1309
 msgid "ĝis"
 msgstr "μέχρι και"
 
-#: motioneye/templates/main.html:1197
+#: motioneye/templates/main.html:1257
 msgid "Fiksas la labortagan tempintervalon por lundoj."
 msgstr "Ορίζει το εύρος εργάσιμης ημέρας για τις Δευτέρες."
 
-#: motioneye/templates/main.html:1200
+#: motioneye/templates/main.html:1260
 msgid "Mardo"
 msgstr "Τρίτη"
 
-#: motioneye/templates/main.html:1206
+#: motioneye/templates/main.html:1266
 msgid "Fiksas la labortagan tempintervalon por mardoj."
 msgstr "Ορίζει το εύρος εργάσιμης ημέρας για την Τρίτη."
 
-#: motioneye/templates/main.html:1209
+#: motioneye/templates/main.html:1269
 msgid "Merkredo"
 msgstr "Τετάρτη"
 
-#: motioneye/templates/main.html:1215
+#: motioneye/templates/main.html:1275
 msgid "Fiksas la labortagan tempintervalon por merkredoj."
 msgstr "Ορίζει το εύρος εργάσιμης ημέρας για τις Τετάρτες."
 
-#: motioneye/templates/main.html:1218
+#: motioneye/templates/main.html:1278
 msgid "Ĵaŭdo"
 msgstr "Πέμπτη"
 
-#: motioneye/templates/main.html:1224
+#: motioneye/templates/main.html:1284
 msgid "Fiksas la labortagan tempintervalon por ĵaŭdoj."
 msgstr "Ορίζει το εύρος εργάσιμης ημέρας για την Πέμπτη."
 
-#: motioneye/templates/main.html:1227
+#: motioneye/templates/main.html:1287
 msgid "Vendredo"
 msgstr "Παρασκευή"
 
-#: motioneye/templates/main.html:1233
+#: motioneye/templates/main.html:1293
 msgid "Fiksas la labortagan tempintervalon por vendredoj."
 msgstr "Ορίζει το εύρος εργάσιμης ημέρας για τις Παρασκευές."
 
-#: motioneye/templates/main.html:1236
+#: motioneye/templates/main.html:1296
 msgid "Sabato"
 msgstr "Σάββατο"
 
-#: motioneye/templates/main.html:1242
+#: motioneye/templates/main.html:1302
 msgid "Fiksas la labortagan tempintervalon por sabatoj."
 msgstr "Ορίζει το εύρος εργάσιμης ημέρας για τα Σάββατα."
 
-#: motioneye/templates/main.html:1245
+#: motioneye/templates/main.html:1305
 msgid "Dimanĉo"
 msgstr "Κυριακή"
 
-#: motioneye/templates/main.html:1251
+#: motioneye/templates/main.html:1311
 msgid "Fiksas la labortagan tempintervalon por dimanĉoj."
 msgstr "Ορίζει το εύρος εργάσιμης ημέρας για τις Κυριακές."
 
-#: motioneye/templates/main.html:1254
+#: motioneye/templates/main.html:1314
 msgid "Detekti movadon"
 msgstr "Για την ανίχνευση της κίνησης"
 
-#: motioneye/templates/main.html:1257
+#: motioneye/templates/main.html:1317
 msgid "Dum laborista horaro"
 msgstr "Κατά τη διάρκεια ενός προγράμματος εργασίας"
 
-#: motioneye/templates/main.html:1258
+#: motioneye/templates/main.html:1318
 msgid "Ekster laborista horaro"
 msgstr "Έξω από ένα πρόγραμμα εργασίας"
 
-#: motioneye/templates/main.html:1261
+#: motioneye/templates/main.html:1321
 msgid "Difinas, ĉu moviĝodetekto devas esti aktiva dum aŭ ekster la laborista horaro."
 msgstr "Ορίζει εάν η ανίχνευση κίνησης πρέπει να είναι ενεργός κατά τη διάρκεια ή εκτός του χρονοδιαγράμματος εργασίας."
 

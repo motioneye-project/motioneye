@@ -116,652 +116,745 @@ msgstr "Температура балансу білого автоматичн�
 msgid "Zoom Absolute"
 msgstr "Збільшити абсолютно"
 
-#: motioneye/static/js/main.js:390
+#: motioneye/static/js/main.js:392
 msgid "An error occurred. Refreshing is recommended."
 msgstr "Сталася помилка. Рекомендується оновити сторінку."
 
-#: motioneye/static/js/main.js:418
+#: motioneye/static/js/main.js:415
+msgid "The browser did not open a new tab. Allow pop-ups for this page and try again."
+msgstr ""
+
+#: motioneye/static/js/main.js:442
 msgid "Sign in to Google in the new tab, and allow access."
 msgstr "Увійдіть у Google у новій вкладці та надайте доступ."
 
-#: motioneye/static/js/main.js:419
+#: motioneye/static/js/main.js:443
 msgid "The tab then shows a page that cannot be loaded, at an address starting with http://127.0.0.1/. This is expected."
 msgstr "Після цього на вкладці відображається сторінка, яку не вдається завантажити; її адреса починається з http://127.0.0.1/. Це очікувана поведінка."
 
-#: motioneye/static/js/main.js:420
+#: motioneye/static/js/main.js:444
 msgid "Copy the whole address from the address bar of that tab, and paste it as the authorization key."
 msgstr "Скопіюйте повну адресу з адресного рядка цієї вкладки та вставте її як ключ авторизації."
 
-#: motioneye/static/js/main.js:426
+#: motioneye/static/js/main.js:450
 msgid "Testing the upload with the new key replaces the current Google authorization, even before the settings are applied."
 msgstr "Тестування завантаження з новим ключем замінює поточну авторизацію Google — ще до того, як налаштування будуть застосовані."
 
-#: motioneye/static/js/main.js:430
+#: motioneye/static/js/main.js:454
 msgid "Obtaining the key from Google"
 msgstr "Отримання ключа від Google"
 
-#: motioneye/static/js/main.js:486
+#: motioneye/static/js/main.js:510
 msgid "specialaj signoj ne rajtas en pasvorto"
 msgstr "спеціальні символи не дозволені в парол"
 
-#: motioneye/static/js/main.js:493
+#: motioneye/static/js/main.js:517
 msgid "use of colon (:) is not allowed in video streaming username"
 msgstr "використання дюйма (:) – це примітка, яка є в імені користувача для потокового відео"
 
-#: motioneye/static/js/main.js:504
+#: motioneye/static/js/main.js:528
 msgid "video streaming authentication mode must be Basic or Digest when admin-only access is enabled"
 msgstr "Режим автентифікації для потокового відео має бути «Базовий» або «Дайджест», якщо ввімкнено доступ лише для адміністратора"
 
-#: motioneye/static/js/main.js:511 motioneye/static/js/main.js:522
-#: motioneye/static/js/main.js:588 motioneye/static/js/ui.js:393
+#: motioneye/static/js/main.js:535 motioneye/static/js/main.js:546
+#: motioneye/static/js/main.js:629 motioneye/static/js/ui.js:414
 msgid "Ĉi tiu kampo estas deviga"
 msgstr "Це поле є обов'язковим"
 
-#: motioneye/static/js/main.js:515
+#: motioneye/static/js/main.js:539
 msgid "specialaj signoj ne rajtas en la nomo de kamerao"
 msgstr "Спеціальні символи заборонені від імені камери"
 
-#: motioneye/static/js/main.js:527
+#: motioneye/static/js/main.js:551
 msgid "valoro devas esti multoblo de 8"
 msgstr "Значення повинно бути кратним 8"
 
-#: motioneye/static/js/main.js:534
+#: motioneye/static/js/main.js:558
 msgid "specialaj signoj ne rajtas en radika voja nomo"
 msgstr "Спеціальні символи заборонені в назві Root Road"
 
-#: motioneye/static/js/main.js:537
+#: motioneye/static/js/main.js:561
 msgid "dosieroj ne povas esti kreitaj rekte en la radiko de via sistemo"
 msgstr "Файли не можуть бути створені безпосередньо в корені вашої системи"
 
-#: motioneye/static/js/main.js:544
+#: motioneye/static/js/main.js:568
 msgid "The configured storage device is not writable. Recordings cannot be saved until write access is restored."
 msgstr "На налаштований пристрій зберігання даних неможливо записувати інформацію. Записи не вдасться зберегти, доки не буде відновлено доступ для запису."
 
-#: motioneye/static/js/main.js:551
+#: motioneye/static/js/main.js:575
 msgid "enigu validan retpoŝtadreson"
 msgstr "Введіть дійсну електронну адресу"
 
-#: motioneye/static/js/main.js:558
+#: motioneye/static/js/main.js:582
 msgid "enigu liston de koma apartaj validaj retpoŝtadresoj"
 msgstr "Введіть список окремих дійсних адрес електронної пошти"
 
-#: motioneye/static/js/main.js:565
+#: motioneye/static/js/main.js:590
+msgid "Leave the Topic ID blank to send to General."
+msgstr ""
+
+#: motioneye/static/js/main.js:593
+msgid "Enter the numeric ID from the topic link."
+msgstr ""
+
+#: motioneye/static/js/main.js:599
 msgid "specialaj signoj ne rajtas en dosiernomo"
 msgstr "Спеціальні персонажі заборонені в імені файлу"
 
-#: motioneye/static/js/main.js:592
+#: motioneye/static/js/main.js:606
+msgid "The encryption key must be 32 bytes in base64, as made by \"openssl rand 32 | base64\""
+msgstr ""
+
+#: motioneye/static/js/main.js:633
 msgid "enigu validan valoron"
 msgstr "Введіть дійсне значення"
 
-#: motioneye/static/js/main.js:744
+#: motioneye/static/js/main.js:785
 msgid "Ĉi rekursie forigos ĉiujn dosierojn ĉeestantajn en la nuba dosierujo \""
 msgstr "Це буде рекурсивно видалити всі файли, присутні у хмарній папці »"
 
-#: motioneye/static/js/main.js:745
+#: motioneye/static/js/main.js:786
 msgid "\", ne nur tiuj alŝutitaj de motionEye!"
 msgstr "\", не лише тих, хто завантажив Motioneye!"
 
-#: motioneye/static/js/main.js:754
+#: motioneye/static/js/main.js:795
 msgid "\"Purigi la nubon\" estis malŝaltita ĉar ĝi konfliktas kun \"Forigi Dosierojn Post Alŝuto\"."
 msgstr "Функцію «Clean Cloud» було вимкнено, оскільки вона конфліктує з функцією «Видаляти файли після завантаження»."
 
-#: motioneye/static/js/main.js:846
+#: motioneye/static/js/main.js:894
 msgid "Ĉi rekursie forigos ĉiujn malnovajn amaskomunikilajn dosierojn en la dosierujo \""
 msgstr "Ця рекурсія видаляє всі старі медіа -файли в каталозі \""
 
-#: motioneye/static/js/main.js:847
+#: motioneye/static/js/main.js:895
 msgid "\", ne nur tiuj kreitaj de motionEye!"
 msgstr "\", не тільки ті, створені Motioneye!"
 
-#: motioneye/static/js/main.js:931
+#: motioneye/static/js/main.js:982
 msgid "Ne eblas redakti la maskon sen valida kameraa bildo!"
 msgstr "Не в змозі редагувати маску без дійсного зображення камери!"
 
-#: motioneye/static/js/main.js:2200
+#: motioneye/static/js/main.js:2277
 msgid "Propra"
 msgstr "Власний"
 
-#: motioneye/static/js/main.js:2233
+#: motioneye/static/js/main.js:2310
 msgid "No write access"
 msgstr "Немає доступу для запису"
 
-#: motioneye/static/js/main.js:2247
+#: motioneye/static/js/main.js:2324
 msgid "Propra dosierindiko"
 msgstr "Власна індикація файлів"
 
-#: motioneye/static/js/main.js:2249
+#: motioneye/static/js/main.js:2326
 msgid "Retan kunlokon"
 msgstr "Онлайн -розташування"
 
-#: motioneye/static/js/main.js:2573
+#: motioneye/static/js/main.js:2660
 msgid "Via retumilo ne efektivigas ĉi tiun funkcion!"
 msgstr "Ваш браузер не виконує цю функцію!"
 
-#: motioneye/static/js/main.js:2589
+#: motioneye/static/js/main.js:2676
 msgid "Apliki"
 msgstr "Застосувати"
 
-#: motioneye/static/js/main.js:2616 motioneye/static/js/main.js:2900
-#: motioneye/static/js/main.js:2958 motioneye/static/js/main.js:3034
+#: motioneye/static/js/main.js:2703 motioneye/static/js/main.js:3126
+#: motioneye/static/js/main.js:3184 motioneye/static/js/main.js:3264
 msgid "Certigu, ke ĉiuj agordaj opcioj validas!"
 msgstr "Переконайтесь, що всі параметри конфігурації дійсні!"
 
-#: motioneye/static/js/main.js:2670
+#: motioneye/static/js/main.js:2757
 msgid "Admin password updated. Please log in again."
 msgstr "Пароль адміністратора оновлено. Будь ласка, увійдіть знову."
 
-#: motioneye/static/js/main.js:2702
+#: motioneye/static/js/main.js:2789
 msgid "Vere fermiti sistemon?"
 msgstr "Справді закрили систему?"
 
-#: motioneye/static/js/main.js:2714
+#: motioneye/static/js/main.js:2801
 msgid "Malŝaltita"
 msgstr "Вимкнений"
 
-#: motioneye/static/js/main.js:2729
+#: motioneye/static/js/main.js:2816
 msgid "Ĉu vere restartigi ?"
 msgstr "Дійсно перезапустити?"
 
-#: motioneye/static/js/main.js:2743
+#: motioneye/static/js/main.js:2830
 msgid "La sistemo rekomencis!"
 msgstr "Система відновилася!"
 
-#: motioneye/static/js/main.js:2763 motioneye/static/js/main.js:3783
-#: motioneye/static/js/main.js:4131
+#: motioneye/static/js/main.js:2850 motioneye/static/js/main.js:4031
+#: motioneye/static/js/main.js:4397
 msgid "Bonvolu apliki unue la modifitajn agordojn!"
 msgstr "Будь ласка, спочатку застосуйте модифіковані налаштування!"
 
-#: motioneye/static/js/main.js:2768
+#: motioneye/static/js/main.js:2855
 msgid "Neniu fotilo por forigi!"
 msgstr "Ніякої камери для видалення!"
 
-#: motioneye/static/js/main.js:2774
+#: motioneye/static/js/main.js:2861
 msgid "Ĉu forigi kameraon "
 msgstr "Чи зняти камеру "
 
-#: motioneye/static/js/main.js:2802
+#: motioneye/static/js/main.js:2892 motioneye/static/js/main.js:2933
+msgid "Name"
+msgstr ""
+
+#: motioneye/static/js/main.js:2894
+msgid "what the key is for, such as Home Assistant"
+msgstr ""
+
+#: motioneye/static/js/main.js:2897 motioneye/static/js/main.js:2934
+msgid "Acts as"
+msgstr ""
+
+#: motioneye/static/js/main.js:2899 motioneye/static/js/main.js:2945
+msgid "Surveillance"
+msgstr ""
+
+#: motioneye/static/js/main.js:2900 motioneye/static/js/main.js:2945
+msgid "Admin"
+msgstr ""
+
+#: motioneye/static/js/main.js:2902
+msgid "A key can do what this user can do. Treat an admin key like the admin password."
+msgstr ""
+
+#: motioneye/static/js/main.js:2906
+msgid "Add Key"
+msgstr ""
+
+#: motioneye/static/js/main.js:2917
+msgid "never"
+msgstr ""
+
+#: motioneye/static/js/main.js:2928
+msgid "No API keys yet."
+msgstr ""
+
+#: motioneye/static/js/main.js:2935
+msgid "Ends in"
+msgstr ""
+
+#: motioneye/static/js/main.js:2936
+msgid "Last used"
+msgstr ""
+
+#: motioneye/static/js/main.js:2942
+msgid "Revoke"
+msgstr ""
+
+#: motioneye/static/js/main.js:2949
+msgid "Revoke this key? Anything using it will stop working."
+msgstr ""
+
+#: motioneye/static/js/main.js:2984
+msgid "Copy the key now: it will not be shown again. Send it as \"Authorization: Bearer <key>\", or as the password of HTTP basic auth."
+msgstr ""
+
+#: motioneye/static/js/main.js:2987
+msgid "New API Key"
+msgstr ""
+
+#: motioneye/static/js/main.js:3017
+msgid "API Keys"
+msgstr ""
+
+#: motioneye/static/js/main.js:3028
 msgid "Rezerva dosiero"
 msgstr "Файл резервного копіювання"
 
-#: motioneye/static/js/main.js:2804
+#: motioneye/static/js/main.js:3030
 msgid "La rezervan dosieron, kiun vi antaŭe elŝutis."
 msgstr "Файл резервного копіювання, який ви раніше завантажували."
 
-#: motioneye/static/js/main.js:2833
+#: motioneye/static/js/main.js:3059
 msgid "Restaŭrigi Agordon"
 msgstr "Відновити конфігурацію"
 
-#: motioneye/static/js/main.js:2845
+#: motioneye/static/js/main.js:3071
 msgid "Restaŭriganta agordon ..."
 msgstr "Налаштування відновлення ..."
 
-#: motioneye/static/js/main.js:2852
+#: motioneye/static/js/main.js:3078
 msgid "La agordo restaŭrigis!"
 msgstr "Конфігурація була відновлена!"
 
-#: motioneye/static/js/main.js:2862 motioneye/static/js/main.js:2881
+#: motioneye/static/js/main.js:3088 motioneye/static/js/main.js:3107
 msgid "Malsukcesis restaŭri la agordon!"
 msgstr "Не вдалося відновити конфігурацію!"
 
-#: motioneye/static/js/main.js:2939
+#: motioneye/static/js/main.js:3165
 msgid "Aliri la alŝutan servon malsukcesis: "
 msgstr "Для доступу до служби завантаження не вдалося: "
 
-#: motioneye/static/js/main.js:2942
+#: motioneye/static/js/main.js:3168
 msgid "Aliri la alŝutan servon sukcesis!"
 msgstr "Доступ до послуги завантаження був успішним!"
 
-#: motioneye/static/js/main.js:2980
+#: motioneye/static/js/main.js:3206
 msgid "Sciiga retpoŝto fiaskis:"
 msgstr "Не вдалося повідомити електронну пошту:"
 
-#: motioneye/static/js/main.js:2983
+#: motioneye/static/js/main.js:3209
 msgid "Notification email succeeded!"
 msgstr "Повідомлення електронної пошти вдалося!"
 
-#: motioneye/static/js/main.js:2999
+#: motioneye/static/js/main.js:3225
 msgid "Certiĝu, ke ĉiuj agordaj opcioj estas validaj!"
 msgstr "Переконайтесь, що всі параметри конфігурації дійсні!"
 
-#: motioneye/static/js/main.js:3015
+#: motioneye/static/js/main.js:3245
 msgid "Sciiga Telegramo fiaskis:"
 msgstr "Новини Telegram не вдалося:"
 
-#: motioneye/static/js/main.js:3018
+#: motioneye/static/js/main.js:3248
 msgid "Sciiga Telegramo sukcesis!"
 msgstr "Новини Телеграма була успішною!"
 
-#: motioneye/static/js/main.js:3054
+#: motioneye/static/js/main.js:3284
 msgid "Aliro al retdividado fiaskis: "
 msgstr "Доступ до веб -підрозділу не вдався: "
 
-#: motioneye/static/js/main.js:3057
+#: motioneye/static/js/main.js:3287
 msgid "Aliro al retdividado sukcesis!"
 msgstr "Доступ до веб -підрозділу був успішним!"
 
-#: motioneye/static/js/main.js:3081
+#: motioneye/static/js/main.js:3311
 msgid "Ĉu vere forigi ĉi tiun dosieron?"
 msgstr "Дійсно видалити цей файл?"
 
-#: motioneye/static/js/main.js:3105
+#: motioneye/static/js/main.js:3335
 msgid "Ĉu vere forigi ĉiujn bildojn de \"%(group)s\"?"
 msgstr "Дійсно видалить усі зображення з \"%(групи) S\"?"
 
-#: motioneye/static/js/main.js:3108
+#: motioneye/static/js/main.js:3338
 msgid "Ĉu vere forigi ĉiujn filmojn de \"%(group)s\"?"
 msgstr "Дійсно видалити всі фільми з \"%(групи) S\"?"
 
-#: motioneye/static/js/main.js:3113
+#: motioneye/static/js/main.js:3343
 msgid "Ĉu vere forigi ĉiujn ne grupigitajn bildojn?"
 msgstr "Дійсно видалити всі не згруповані зображення?"
 
-#: motioneye/static/js/main.js:3116
+#: motioneye/static/js/main.js:3346
 msgid "Ĉu vere forigi ĉiujn ne grupigitajn filmojn?"
 msgstr "Дійсно видалити всі не згруповані фільми?"
 
-#: motioneye/static/js/main.js:3212
+#: motioneye/static/js/main.js:3442
 msgid "aldonadi kameraon..."
 msgstr "Додайте камеру ..."
 
-#: motioneye/static/js/main.js:3456 motioneye/static/js/main.js:3805
-#: motioneye/static/js/main.js:4144
+#: motioneye/static/js/main.js:3686 motioneye/static/js/main.js:4053
+#: motioneye/static/js/main.js:4410
 msgid "Uzantnomo"
 msgstr "Ім'я користувача"
 
-#: motioneye/static/js/main.js:3461 motioneye/static/js/main.js:3810
-#: motioneye/static/js/main.js:4149
+#: motioneye/static/js/main.js:3691 motioneye/static/js/main.js:4058
+#: motioneye/static/js/main.js:4415
 msgid "Pasvorto"
 msgstr "Пароль"
 
-#: motioneye/static/js/main.js:3473
+#: motioneye/static/js/main.js:3696
+msgid "Remember me"
+msgstr ""
+
+#: motioneye/static/js/main.js:3698
+msgid "keeps you logged in after the browser is closed: for 24 hours as the admin, for 30 days as the surveillance user"
+msgstr ""
+
+#: motioneye/static/js/main.js:3712
 msgid "Please login to continue."
 msgstr "Будь ласка, увійдіть, щоб продовжити."
 
-#: motioneye/static/js/main.js:3477 motioneye/static/js/main.js:3481
+#: motioneye/static/js/main.js:3716 motioneye/static/js/main.js:3720
 msgid "Ensaluti"
 msgstr "Увійти"
 
-#: motioneye/static/js/main.js:3480 motioneye/static/js/ui.js:737
-#: motioneye/static/js/ui.js:744
+#: motioneye/static/js/main.js:3719 motioneye/static/js/ui.js:758
+#: motioneye/static/js/ui.js:765
 msgid "Nuligi"
 msgstr "Скасувати"
 
-#: motioneye/static/js/main.js:3508
+#: motioneye/static/js/main.js:3749
 msgid "Your account requires a password to be set. Please contact the administrator to set a password for your account."
 msgstr "Для вашого облікового запису необхідно встановити пароль. Будь ласка, зверніться до адміністратора, щоб встановити пароль для свого облікового запису."
 
-#: motioneye/static/js/main.js:3521
+#: motioneye/static/js/main.js:3762
 msgid "Please set a password for your account."
 msgstr "Введіть пароль для вашого облікового запису."
 
-#: motioneye/static/js/main.js:3538
+#: motioneye/static/js/main.js:3779
 msgid "Login failed."
 msgstr "Вхід не вдався."
 
-#: motioneye/static/js/main.js:3541
+#: motioneye/static/js/main.js:3782
 msgid "Too many failed login attempts. Try again in %(seconds)s s."
 msgstr "Забагато невдалих спроб входу. Спробуйте ще раз через %(seconds)s с."
 
-#: motioneye/static/js/main.js:3575
+#: motioneye/static/js/main.js:3816
 msgid "Vi abortis la filmeton."
 msgstr "Ви перервали відео."
 
-#: motioneye/static/js/main.js:3578
+#: motioneye/static/js/main.js:3819
 msgid "Reto eraro okazis."
 msgstr "Сталася помилка мережі."
 
-#: motioneye/static/js/main.js:3581
+#: motioneye/static/js/main.js:3822
 msgid "Malkodado-eraro aŭ neprogresinta funkcio."
 msgstr "Помилка декодування або непрогресивна функція."
 
-#: motioneye/static/js/main.js:3584
+#: motioneye/static/js/main.js:3825
 msgid "Formato ne subtenata aŭ neatingebla/netaŭga por ludado."
 msgstr "Формат, не підтримується або недоступний/невідповідний для гри."
 
-#: motioneye/static/js/main.js:3587
+#: motioneye/static/js/main.js:3828
 msgid "Nekonata eraro okazis."
 msgstr "Сталася невідома помилка."
 
-#: motioneye/static/js/main.js:3590
+#: motioneye/static/js/main.js:3831
 msgid "Eraro : "
 msgstr "Помилка: "
 
-#: motioneye/static/js/main.js:3595
+#: motioneye/static/js/main.js:3836
 msgid "antaŭa bildo"
 msgstr "Попереднє зображення"
 
-#: motioneye/static/js/main.js:3600
+#: motioneye/static/js/main.js:3841
 msgid "ludi"
 msgstr "грати"
 
-#: motioneye/static/js/main.js:3603
+#: motioneye/static/js/main.js:3844
 msgid "ludi * 5 kaj enĉenigi"
 msgstr "грати * 5 і потрапити"
 
-#: motioneye/static/js/main.js:3608
+#: motioneye/static/js/main.js:3849
 msgid "sekva bildo"
 msgstr "Наступна картина"
 
-#: motioneye/static/js/main.js:3736
+#: motioneye/static/js/main.js:3984
 msgid "Fermi"
 msgstr "Закрити"
 
-#: motioneye/static/js/main.js:3737 motioneye/static/js/main.js:4427
+#: motioneye/static/js/main.js:3985 motioneye/static/js/main.js:4693
 msgid "Elŝuti"
 msgstr "Завантажувати"
 
-#: motioneye/static/js/main.js:3745 motioneye/static/js/main.js:4430
+#: motioneye/static/js/main.js:3993 motioneye/static/js/main.js:4696
 msgid "Forigi"
 msgstr "Видалити"
 
-#: motioneye/static/js/main.js:3789
+#: motioneye/static/js/main.js:4037
 msgid "Kamerao tipo"
 msgstr "Тип камери"
 
-#: motioneye/static/js/main.js:3791
+#: motioneye/static/js/main.js:4039
 msgid "Loka V4L2-kamerao"
 msgstr "Місцева камера V4L2"
 
-#: motioneye/static/js/main.js:3792
+#: motioneye/static/js/main.js:4040
 msgid "Loka MMAL-kamerao"
 msgstr "Місцева камера ммаль"
 
-#: motioneye/static/js/main.js:3793
+#: motioneye/static/js/main.js:4041
 msgid "Reta kamerao"
 msgstr "Інтернет -камера"
 
-#: motioneye/static/js/main.js:3794
+#: motioneye/static/js/main.js:4042
 msgid "Fora motionEye kamerao"
 msgstr "Камера далекого руху"
 
-#: motioneye/static/js/main.js:3795
+#: motioneye/static/js/main.js:4043
 msgid "Simpla MJPEG-kamerao"
 msgstr "Проста камера MJPEG"
 
-#: motioneye/static/js/main.js:3797
+#: motioneye/static/js/main.js:4045
 msgid "la speco de kamerao, kiun vi volas aldoni"
 msgstr "Тип камери, який ви хочете додати"
 
-#: motioneye/static/js/main.js:3800 motioneye/static/js/main.js:4136
+#: motioneye/static/js/main.js:4048 motioneye/static/js/main.js:4402
 msgid "URL"
 msgstr "URL"
 
-#: motioneye/static/js/main.js:3801 motioneye/static/js/main.js:4137
+#: motioneye/static/js/main.js:4049 motioneye/static/js/main.js:4403
 msgid "http://ekzemplo.com:8765/cams/..."
 msgstr "http: //ekzemplo.com: 8765/cams/..."
 
-#: motioneye/static/js/main.js:3802 motioneye/static/js/main.js:4138
+#: motioneye/static/js/main.js:4050 motioneye/static/js/main.js:4404
 msgid "la kameraa URL (ekz. http://ekzemplo.com:8080/cam/)"
 msgstr "URL -адреса камери (наприклад, http://ekzemplo.com:8080/cam/)"
 
-#: motioneye/static/js/main.js:3806 motioneye/static/js/main.js:4145
+#: motioneye/static/js/main.js:4054 motioneye/static/js/main.js:4411
 msgid "uzantnomo..."
 msgstr "Ім'я користувача ..."
 
-#: motioneye/static/js/main.js:3807
+#: motioneye/static/js/main.js:4055
 msgid "la uzantnomo por la URL, se bezonata (ekz. administranto)"
 msgstr "Ім'я користувача для URL -адреси, якщо потрібно (наприклад, адміністратор)"
 
-#: motioneye/static/js/main.js:3811 motioneye/static/js/main.js:4150
+#: motioneye/static/js/main.js:4059 motioneye/static/js/main.js:4416
 msgid "pasvorto..."
 msgstr "Пароль ..."
 
-#: motioneye/static/js/main.js:3812
+#: motioneye/static/js/main.js:4060
 msgid "la pasvorto por la URL, se bezonata"
 msgstr "Пароль для URL -адреси, якщо потрібно"
 
-#: motioneye/static/js/main.js:3815 motioneye/static/js/main.js:4157
-msgid "Remote Secret"
-msgstr "Віддалений секрет"
-
-#: motioneye/static/js/main.js:3816 motioneye/static/js/main.js:4158
-msgid "remote secret..."
-msgstr "віддалений секрет ..."
-
-#: motioneye/static/js/main.js:3817
-msgid "the client secret of the remote motionEye server. Find this value in the Client Secret field of the remote server's general settings."
-msgstr "секрет клієнта (client secret) віддаленого сервера motionEye. Це значення можна знайти в полі «Client Secret» у загальних налаштуваннях віддаленого сервера."
-
-#: motioneye/static/js/main.js:3820 motioneye/static/js/main.js:4162
+#: motioneye/static/js/main.js:4063 motioneye/static/js/main.js:4073
+#: motioneye/static/js/main.js:4428
 msgid "Verify certificate"
 msgstr "Перевірити сертифікат"
 
-#: motioneye/static/js/main.js:3822 motioneye/static/js/main.js:4164
+#: motioneye/static/js/main.js:4065
+msgid "check the camera's TLS certificate against the trusted authorities of this system when it is tested here; turn this off only for a camera with a self-signed certificate that you trust; the test is then still encrypted, but the camera is not authenticated; this is not saved, it applies to the test in this dialog only"
+msgstr ""
+
+#: motioneye/static/js/main.js:4068 motioneye/static/js/main.js:4423
+msgid "Remote Secret"
+msgstr "Віддалений секрет"
+
+#: motioneye/static/js/main.js:4069 motioneye/static/js/main.js:4424
+msgid "remote secret..."
+msgstr "віддалений секрет ..."
+
+#: motioneye/static/js/main.js:4070
+msgid "the client secret of the remote motionEye server. Find this value in the Client Secret field of the remote server's general settings."
+msgstr "секрет клієнта (client secret) віддаленого сервера motionEye. Це значення можна знайти в полі «Client Secret» у загальних налаштуваннях віддаленого сервера."
+
+#: motioneye/static/js/main.js:4075 motioneye/static/js/main.js:4430
 msgid "check the remote motionEye's TLS certificate against the trusted authorities of this system; turn this off only for a remote with a self-signed certificate that you trust; the connection is then still encrypted, but the remote is not authenticated"
 msgstr "Перевіряти TLS-сертифікат віддаленого екземпляра motionEye за допомогою довірених центрів сертифікації цієї системи; вимикайте цю перевірку лише у випадку, якщо віддалений вузол використовує само-підписаний сертифікат, якому ви довіряєте. У такому разі з’єднання залишатиметься зашифрованим, проте автентичність віддаленого вузла не перевірятиметься"
 
-#: motioneye/static/js/main.js:3825
+#: motioneye/static/js/main.js:4078
 msgid "Kamerao"
 msgstr "Камера"
 
-#: motioneye/static/js/main.js:3827
+#: motioneye/static/js/main.js:4080
 msgid "la kameraon, kiun vi volas aldoni"
 msgstr "камера, яку ви хочете додати"
 
-#: motioneye/static/js/main.js:3868
+#: motioneye/static/js/main.js:4124
 msgid "Fora motionEye kamerao estas kameraoj instalitaj malantaŭ alia servilo de MotionEye. Aldonante ilin ĉi tie permesos vin rigardi kaj administri ilin de malproksime."
 msgstr "Камера Fora Motioney - це камери, встановлені за іншим сервером Motioneye. Додавання їх тут дозволить вам шукати та керувати ними здалеку."
 
-#: motioneye/static/js/main.js:3881
+#: motioneye/static/js/main.js:4137
 msgid "Retaj kameraoj (aŭ IP-kameraoj) estas aparatoj, kiuj denaske fluas RTSP/RTMP aŭ MJPEG-filmetojn aŭ simplajn JPEG-bildojn. Konsultu la manlibron de via aparato por ekscii la ĝustan URL RTSP, RTMP, MJPEG aŭ JPEG."
 msgstr "Веб -камери (або IP -камери) - це пристрої, які означають відео RTSP/RTMP або MJPEG або прості зображення JPEG. Зверніться до посібника свого пристрою, щоб дізнатися правильну URL -адресу RTSP, RTMP, MJPEG або JPEG."
 
-#: motioneye/static/js/main.js:3886
+#: motioneye/static/js/main.js:4142
 msgid "Lokaj MMAL-kameraoj estas aparatoj konektitaj rekte al via motionEye-sistemo. Ĉi tiuj estas kutime kart-specifaj kameraoj."
 msgstr "Місцеві камери MMAL - це пристрої, підключені безпосередньо до вашої системи Motioneye. Зазвичай це камери, що стосуються карт."
 
-#: motioneye/static/js/main.js:3899
+#: motioneye/static/js/main.js:4155
 msgid "Aldonante vian aparaton kiel simplan MJPEG-kameraon anstataŭ kiel retan kameraon plibonigos la fotografaĵon, sed neniu moviĝo-detekto, bilda kaptado aŭ registrado de filmoj estos disponebla por ĝi. La kamerao devas esti alirebla por via servilo kaj via retumilo. Ĉi tiu tipo de kamerao ne kongruas kun Internet Explorer."
 msgstr "Додавання вашого пристрою як просту камеру MJPEG замість того, як онлайн -камера покращить фотографію, але для неї не буде доступне виявлення руху, зйомки зображень чи запису фільмів. Камера повинна бути доступною для вашого сервера та вашого браузера. Цей тип камери не відповідає Internet Explorer."
 
-#: motioneye/static/js/main.js:3904
+#: motioneye/static/js/main.js:4160
 msgid "Lokaj V4L2-kameraoj estas kameraaj aparatoj konektitaj rekte al via motionEye-sistemo, kutime per USB."
 msgstr "Місцеві камери V4L2 - це пристрої камери, підключені безпосередньо до вашої системи Motioneye, як правило, через USB."
 
-#: motioneye/static/js/main.js:4059
+#: motioneye/static/js/main.js:4325
 msgid "Aldonadi kameraon..."
 msgstr "Додайте камеру ..."
 
-#: motioneye/static/js/main.js:4146 motioneye/static/js/main.js:4151
+#: motioneye/static/js/main.js:4412 motioneye/static/js/main.js:4417
 msgid "leave both empty to keep the current username and password"
 msgstr "Залиште обидва поля порожніми, щоб зберегти поточні ім’я користувача та пароль"
 
-#: motioneye/static/js/main.js:4159
+#: motioneye/static/js/main.js:4425
 msgid "leave empty to keep the current remote secret"
 msgstr "Залиште порожнім, щоб зберегти поточний секрет віддаленого ресурсу"
 
-#: motioneye/static/js/main.js:4193
+#: motioneye/static/js/main.js:4459
 msgid "Edit connection information"
 msgstr "Редагувати відомості про підключення"
 
-#: motioneye/static/js/main.js:4247
+#: motioneye/static/js/main.js:4513
 msgid "Grupo"
 msgstr "Група"
 
-#: motioneye/static/js/main.js:4251
+#: motioneye/static/js/main.js:4517
 msgid "Inkluzivi foton prenitan ĉiun"
 msgstr "Включіть фотографію, зроблене кожним"
 
-#: motioneye/static/js/main.js:4254
+#: motioneye/static/js/main.js:4520
 msgid "sekundo"
 msgstr "секунда"
 
-#: motioneye/static/js/main.js:4255
+#: motioneye/static/js/main.js:4521
 msgid "5 sekundoj"
 msgstr "5 секунд"
 
-#: motioneye/static/js/main.js:4256
+#: motioneye/static/js/main.js:4522
 msgid "10 sekundoj"
 msgstr "10 секунд"
 
-#: motioneye/static/js/main.js:4257
+#: motioneye/static/js/main.js:4523
 msgid "30 sekundoj"
 msgstr "30 секунд"
 
-#: motioneye/static/js/main.js:4258
+#: motioneye/static/js/main.js:4524
 msgid "minuto"
 msgstr "хвилина"
 
-#: motioneye/static/js/main.js:4259
+#: motioneye/static/js/main.js:4525
 msgid "5 minutoj"
 msgstr "5 хвилин"
 
-#: motioneye/static/js/main.js:4260
+#: motioneye/static/js/main.js:4526
 msgid "10 minutoj"
 msgstr "10 хвилин"
 
-#: motioneye/static/js/main.js:4261
+#: motioneye/static/js/main.js:4527
 msgid "30 minutoj"
 msgstr "30 хвилин"
 
-#: motioneye/static/js/main.js:4262
+#: motioneye/static/js/main.js:4528
 msgid "horo"
 msgstr "година"
 
-#: motioneye/static/js/main.js:4265
+#: motioneye/static/js/main.js:4531
 msgid "Elektu la intervalon de tempo inter du elektitaj bildoj."
 msgstr "Виберіть діапазон часу між двома вибраними зображеннями."
 
-#: motioneye/static/js/main.js:4268
+#: motioneye/static/js/main.js:4534
 msgid "Filmo framfrekvenco"
 msgstr "Швидкість кадру фільму"
 
-#: motioneye/static/js/main.js:4270
+#: motioneye/static/js/main.js:4536
 msgid "Elektu kiom rapide vi volas ke la akselita video estu."
 msgstr "Виберіть, наскільки швидко ви хочете, щоб озброєне відео було."
 
-#: motioneye/static/js/main.js:4280
+#: motioneye/static/js/main.js:4546
 msgid "Konsiderante la grandan nombron da bildoj, krei vian video povus daŭri iom da tempo!"
 msgstr "Враховуючи велику кількість фотографій, створення вашого відео може зайняти деякий час!"
 
-#: motioneye/static/js/main.js:4297
+#: motioneye/static/js/main.js:4563
 msgid "Krei akselita video"
 msgstr "Створіть озброєне відео"
 
-#: motioneye/static/js/main.js:4306
+#: motioneye/static/js/main.js:4572
 msgid "Filmo kreanta en progreso..."
 msgstr "Фільми, що створює в процесі ..."
 
-#: motioneye/static/js/main.js:4554
+#: motioneye/static/js/main.js:4820
 msgid "Zipitaj"
 msgstr "Застеблений"
 
-#: motioneye/static/js/main.js:4563
+#: motioneye/static/js/main.js:4829
 msgid "Akselita video"
 msgstr "Закріплене відео"
 
-#: motioneye/static/js/main.js:4574
+#: motioneye/static/js/main.js:4840
 msgid "Forigi ĉiujn"
 msgstr "Видалити все"
 
-#: motioneye/static/js/main.js:4716
+#: motioneye/static/js/main.js:4982
 msgid "Bildoj prenitaj de "
 msgstr "Зображення, зроблені "
 
-#: motioneye/static/js/main.js:4719
+#: motioneye/static/js/main.js:4985
 msgid "Filmoj registritaj de "
 msgstr "Фільми, записані "
 
-#: motioneye/static/js/main.js:4777
+#: motioneye/static/js/main.js:5043
 msgid "drag to move around"
 msgstr "перетягніть, щоб переміщати"
 
-#: motioneye/static/js/main.js:4788
+#: motioneye/static/js/main.js:5054
 msgid "montru ĉi tiun fotilon plenekranan"
 msgstr "Покажіть цю камеру на повний екран"
 
-#: motioneye/static/js/main.js:4789
+#: motioneye/static/js/main.js:5055
 msgid "montri ĉiujn fotilojn"
 msgstr "Показати всі камери"
 
-#: motioneye/static/js/main.js:4790
+#: motioneye/static/js/main.js:5056
 msgid "montru nur ĉi tiun fotilon"
 msgstr "Покажіть лише цю камеру"
 
-#: motioneye/static/js/main.js:4791
+#: motioneye/static/js/main.js:5057
 msgid "malfermaj bildoj retumilo"
 msgstr "Відкриті картинки браузер"
 
-#: motioneye/static/js/main.js:4792
+#: motioneye/static/js/main.js:5058
 msgid "malferma videoj retumilo"
 msgstr "Відкрийте веб -переглядач"
 
-#: motioneye/static/js/main.js:4793
+#: motioneye/static/js/main.js:5059
 msgid "agordi ĉi tiun kameraon"
 msgstr "Встановіть цю камеру"
 
-#: motioneye/static/js/main.js:4809
+#: motioneye/static/js/main.js:5075
 msgid "preni instantaron"
 msgstr "прийняти миттєво"
 
-#: motioneye/static/js/main.js:4810 motioneye/static/js/main.js:5192
+#: motioneye/static/js/main.js:5076 motioneye/static/js/main.js:5458
 msgid "start a motion event"
 msgstr "запустити подію руху"
 
-#: motioneye/static/js/main.js:4811 motioneye/static/js/main.js:5198
+#: motioneye/static/js/main.js:5077 motioneye/static/js/main.js:5464
 msgid "pause motion detection"
 msgstr "призупинити виявлення руху"
 
-#: motioneye/static/js/main.js:5187
+#: motioneye/static/js/main.js:5453
 msgid "stop the motion event"
 msgstr "зупинити події руху"
 
-#: motioneye/static/js/main.js:5202
+#: motioneye/static/js/main.js:5468
 msgid "start motion detection"
 msgstr "запустити виявлення руху"
 
-#: motioneye/static/js/main.js:5327
+#: motioneye/static/js/main.js:5593
 msgid "Vi ankoraŭ ne agordis iun kameraon. Alklaku ĉi tie por aldoni unu ..."
 msgstr "Ви ще не встановили жодної камери. Клацніть тут, щоб додати один ..."
 
-#: motioneye/static/js/ui.js:357
+#: motioneye/static/js/ui.js:378
 msgid "enter a valid value"
 msgstr "введіть дійсне значення"
 
-#: motioneye/static/js/ui.js:416
+#: motioneye/static/js/ui.js:437
 msgid "enigu nombron"
 msgstr "Введіть номер"
 
-#: motioneye/static/js/ui.js:419
+#: motioneye/static/js/ui.js:440
 msgid "enigu entjeran nombron"
 msgstr "Введіть цілий номер"
 
-#: motioneye/static/js/ui.js:423
+#: motioneye/static/js/ui.js:444
 msgid " inter "
 msgstr " між "
 
-#: motioneye/static/js/ui.js:423
+#: motioneye/static/js/ui.js:444
 msgid " kaj "
 msgstr " і "
 
-#: motioneye/static/js/ui.js:426
+#: motioneye/static/js/ui.js:447
 msgid " pli ol "
 msgstr " більше ніж "
 
-#: motioneye/static/js/ui.js:431
+#: motioneye/static/js/ui.js:452
 msgid " malpli ol "
 msgstr " менше ніж "
 
-#: motioneye/static/js/ui.js:475
+#: motioneye/static/js/ui.js:496
 msgid "enigu validan tempon en la sekva formato: HH:MM"
 msgstr "Введіть дійсний час у такому форматі: HH: MM"
 
-#: motioneye/static/js/ui.js:484
+#: motioneye/static/js/ui.js:505
 msgid "enigu validan URL (ekz. http://ekzemplo.com:8080/cams/)"
 msgstr "Введіть дійсну URL -адресу (наприклад, http://ekzemplo.com:8080/cams/)"
 
-#: motioneye/static/js/ui.js:685
+#: motioneye/static/js/ui.js:706
 msgid "fermi"
 msgstr "закрити"
 
-#: motioneye/static/js/ui.js:731 motioneye/static/js/ui.js:738
+#: motioneye/static/js/ui.js:752 motioneye/static/js/ui.js:759
 msgid "Ne"
 msgstr "Ні"
 
-#: motioneye/static/js/ui.js:732 motioneye/static/js/ui.js:739
+#: motioneye/static/js/ui.js:753 motioneye/static/js/ui.js:760
 msgid "Jes"
 msgstr "Так"
 
-#: motioneye/static/js/ui.js:745 motioneye/static/js/ui.js:750
+#: motioneye/static/js/ui.js:766 motioneye/static/js/ui.js:771
 msgid "Bone"
 msgstr "В порядку"
