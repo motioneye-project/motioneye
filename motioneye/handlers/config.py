@@ -735,6 +735,9 @@ class ConfigHandler(BaseHandler):
 
     @BaseHandler.auth(admin=True)
     def rem_camera(self, camera_id) -> None:
+        if camera_id not in config.get_camera_ids():
+            raise HTTPError(404, 'no such camera')
+
         logging.debug(f'removing camera {camera_id}')
 
         local = utils.is_local_motion_camera(config.get_camera(camera_id))
@@ -806,6 +809,9 @@ class ConfigHandler(BaseHandler):
     @BaseHandler.auth(admin=True)
     @BaseHandler.peer_allowed()
     async def test(self, camera_id) -> None:
+        if camera_id not in config.get_camera_ids():
+            raise HTTPError(404, 'no such camera')
+
         what = self.get_argument('what')
         data = self.get_all_arguments()
         camera_config = config.get_camera(camera_id)

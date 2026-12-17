@@ -824,6 +824,9 @@
           },
           "403": {
             "$ref": "#/components/responses/Unauthorized"
+          },
+          "404": {
+            "$ref": "#/components/responses/NoSuchCamera"
           }
         },
         "description": "Its recorded media stay on disk. Motion restarts.\n\n**Requires the admin.**",
@@ -870,6 +873,9 @@
                 }
               }
             }
+          },
+          "404": {
+            "$ref": "#/components/responses/NoSuchCamera"
           }
         },
         "description": "Tests the settings in the request body, not the saved ones, so they can be checked before saving.\n\n**Requires the admin.**",
