@@ -853,6 +853,11 @@ class ConfigHandler(BaseHandler):
                     message = message % format_dict
                     subject = subject % format_dict
 
+                    # read as a saved notification reads it, see sendmail.main()
+                    tls = data.get('smtp_tls')
+                    if tls != 'implicit':
+                        tls = str(tls).lower() == 'true'
+
                     old_timeout = settings.SMTP_TIMEOUT
                     settings.SMTP_TIMEOUT = 10
                     try:
@@ -861,7 +866,7 @@ class ConfigHandler(BaseHandler):
                             int(data['smtp_port']),
                             data['smtp_account'],
                             data['smtp_password'],
-                            data['smtp_tls'],
+                            tls,
                             data['from'],
                             data['addresses'].split(','),
                             subject=subject,
