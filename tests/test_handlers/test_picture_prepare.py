@@ -88,6 +88,35 @@ class PreparePictureHandlerTest(HandlerTestCase):
         self.assertEqual(200, response.code)
         self.assertEqual(b'zip', response.body)
 
+    def test_timelapse_needs_a_whole_interval_and_framerate_of_1_or_more(self):
+        # was a 500 without them or with text; 0 was taken and failed later
+        for query, name in (
+            ('framerate=20', 'interval'),
+            ('interval=60', 'framerate'),
+            ('interval=abc&framerate=20', 'interval'),
+            ('interval=60&framerate=1.5', 'framerate'),
+            ('interval=0&framerate=20', 'interval'),
+            ('interval=-5&framerate=20', 'interval'),
+            ('interval=60&framerate=0', 'framerate'),
+        ):
+            with self.subTest(query):
+                response = self._fetch(f'/picture/1/timelapse/group/?{query}', '*/*')
+
+                self.assertEqual(400, response.code)
+                error = f'{name} must be a whole number of 1 or more'
+                self.assertEqual({'error': error}, loads(response.body))
+
+        self.make_timelapse.assert_not_called()
+
+    def test_timelapse_takes_1(self):
+        response = self._fetch(
+            '/picture/1/timelapse/group/?interval=1&framerate=1', '*/*'
+        )
+
+        self.assertEqual(200, response.code)
+        self.make_timelapse.assert_called_once()
+        self.assertEqual((1, 1), self.make_timelapse.call_args.args[1:3])
+
 
 if __name__ == '__main__':
     tornado.testing.main()

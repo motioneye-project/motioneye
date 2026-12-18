@@ -70,6 +70,21 @@ def _remote_download_headers(result, types, fallback_stem):
     return content_type, f'attachment; filename={stem}.{types[content_type]};'
 
 
+def _timelapse_number(value: str | None, name: str) -> int:
+    # a whole number of 1 or more: an interval of 0 would divide by zero while
+    # the movie is made, after the request has already been answered
+    try:
+        number = int(value or '')
+
+    except ValueError:
+        number = 0
+
+    if number < 1:
+        raise HTTPError(400, f'{name} must be a whole number of 1 or more')
+
+    return number
+
+
 __all__ = ('PictureHandler',)
 
 
@@ -709,8 +724,8 @@ class PictureHandler(BaseHandler):
         # start timelapse
         self.refuse_navigation()
 
-        interval = int(self.get_argument('interval'))
-        framerate = int(self.get_argument('framerate'))
+        interval = _timelapse_number(self.get_argument('interval', None), 'interval')
+        framerate = _timelapse_number(self.get_argument('framerate', None), 'framerate')
 
         logging.debug(
             f'preparing timelapse movie for group "{group or "ungrouped"}" '
