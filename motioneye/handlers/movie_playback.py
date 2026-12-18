@@ -46,10 +46,13 @@ def _write_cache_file(tmpfile: str, data: bytes) -> None:
 # support fetching movies with authentication
 class MoviePlaybackHandler(StaticFileHandler, BaseHandler):
     tmpdir: str = gettempdir() + '/MotionEye'
+    # True for a download, False for playback: only a download tells the browser what
+    # to call the file it saves
+    names_the_file: bool = False
 
     @BaseHandler.auth()
     @BaseHandler.peer_allowed()
-    async def get(self, camera_id: str, filename: str, include_body=True):
+    async def get(self, camera_id: str, filename: str, include_body=True) -> None:
         camera_id_int = int(camera_id)  # type: ignore[assignment]
         if camera_id_int not in config.get_camera_ids():
             raise HTTPError(404, 'no such camera')
@@ -76,17 +79,15 @@ class MoviePlaybackHandler(StaticFileHandler, BaseHandler):
 
         logging.debug(f'downloading movie {filename} of camera {camera_id}')
 
-        self.pretty_filename = os.path.basename(filename)
-
         if utils.is_local_motion_camera(camera_config):
-            filename = mediafiles.get_media_path(camera_config, filename)
-            self.pretty_filename = (
-                camera_config['camera_name'] + '_' + self.pretty_filename
+            self.pretty_filename = utils.download_name(
+                camera_config['camera_name'], filename
             )
+            filename = mediafiles.get_media_path(camera_config, filename)
             await StaticFileHandler.get(self, filename, include_body=include_body)
-            return None
+            return
 
-        elif utils.is_remote_camera(camera_config):
+        if utils.is_remote_camera(camera_config):
             # we will cache the movie since it takes a while to fetch from the remote camera
             # and we may be going to play it back in the browser, which will fetch the video in chunks
             tmpfile: str = os.path.join(
@@ -105,7 +106,8 @@ class MoviePlaybackHandler(StaticFileHandler, BaseHandler):
                             'failed to download movie from '
                             f'{remote.pretty_camera_url(camera_config)}: {resp.error}'
                         )
-                        return self.finish_json({'error': msg})
+                        self.finish_json({'error': msg})
+                        return
 
                     await get_running_loop().run_in_executor(
                         None, _write_cache_file, tmpfile, resp.result
@@ -114,13 +116,18 @@ class MoviePlaybackHandler(StaticFileHandler, BaseHandler):
             # cached movie is complete, update the timestamp so it's not flushed
             mtime: float = os.stat(tmpfile).st_mtime
             os.utime(tmpfile, (time(), mtime))
+            if self.names_the_file:
+                self.pretty_filename = await self.remote_download_name(
+                    camera_config, camera_id, filename
+                )
+
             await StaticFileHandler.get(self, tmpfile, include_body=include_body)
-            return None
+            return
 
-        else:  # assuming simple mjpeg camera
-            raise HTTPError(400, 'unknown operation')
+        # assuming simple mjpeg camera
+        raise HTTPError(400, 'unknown operation')
 
-    def on_finish(self):
+    def on_finish(self) -> None:
         # delete any cached file older than an hour
         stale_time: float = time() - (60 * 60)
         try:
@@ -148,7 +155,9 @@ class MoviePlaybackHandler(StaticFileHandler, BaseHandler):
 
 
 class MovieDownloadHandler(MoviePlaybackHandler):
-    def set_extra_headers(self, filename):
+    names_the_file = True
+
+    def set_extra_headers(self, filename) -> None:
         if self.get_status() in (200, 304):
             self.set_header(
                 'Content-Disposition',
