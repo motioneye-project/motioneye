@@ -379,6 +379,59 @@ class LoginHandlerTest(HandlerTestCase):
             self.assertEqual(200, response.code)
             mock_set_normal.assert_called_once_with(normal_plain)
 
+    def test_the_legacy_hash_itself_does_not_sign_in(self):
+        # as found in motion.conf or a backup; it signed in and then became the
+        # password, so that the real one no longer did
+        legacy_hash = sha1(b's3cret', usedforsecurity=False).hexdigest()
+        main_config = {
+            '@admin_username': 'admin',
+            '@admin_password': legacy_hash,
+            '@normal_username': 'user',
+            '@normal_password': legacy_hash,
+        }
+        with (
+            patch.object(config, '_main_config_cache', main_config),
+            patch.object(config, 'set_admin_password') as mock_set_admin,
+            patch.object(config, 'set_normal_password') as mock_set_normal,
+        ):
+            for username in ('admin', 'user'):
+                with self.subTest(username=username):
+                    response = self.fetch(
+                        '/login',
+                        method='POST',
+                        body=f'username={username}&password={legacy_hash}',
+                        headers={'Content-Type': 'application/x-www-form-urlencoded'},
+                    )
+                    self.assertEqual(401, response.code)
+
+            mock_set_admin.assert_not_called()
+            mock_set_normal.assert_not_called()
+
+    def test_a_plain_legacy_password_is_still_compared_as_text(self):
+        # anything but a SHA1 hash was saved as plain text, or typed into
+        # motion.conf by hand
+        main_config = {
+            '@admin_username': 'admin',
+            '@admin_password': 'Hand-Typed',
+            '@normal_username': '',
+            '@normal_password': '',
+        }
+        with (
+            patch.object(config, '_main_config_cache', main_config),
+            patch.object(config, 'set_admin_password') as mock_set_admin,
+        ):
+            for password, code in (('hand-typed', 401), ('Hand-Typed', 200)):
+                with self.subTest(password=password):
+                    response = self.fetch(
+                        '/login',
+                        method='POST',
+                        body=f'username=admin&password={password}',
+                        headers={'Content-Type': 'application/x-www-form-urlencoded'},
+                    )
+                    self.assertEqual(code, response.code)
+
+            mock_set_admin.assert_called_once_with('Hand-Typed')
+
     def _assert_session_lifetime(
         self, response, user_type: str, expected_seconds: int
     ) -> None:

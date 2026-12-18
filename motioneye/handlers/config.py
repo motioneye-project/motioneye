@@ -747,9 +747,8 @@ class ConfigHandler(BaseHandler):
 
         self.finish_json()
 
-    # A backup carries the password hashes and the API keys, and a legacy
-    # password hash still signs in, which would let a key outlive itself;
-    # see set_main_config().
+    # A backup carries the password hashes, a normal password that motionEye
+    # 0.44 or older saved as plain text, and the API keys; see set_main_config().
     @BaseHandler.auth(admin=True, api_key=False)
     def backup(self) -> None:
         content = config.backup()
