@@ -123,6 +123,31 @@ class WebhookTest(unittest.TestCase):
 
         self.assertEqual('POST', request.get_method())
 
+    def test_every_method(self):
+        # the verb is sent as is, the letter after it says how the query is sent
+        base = 'https://hooks.example/notify'
+        form = 'application/x-www-form-urlencoded'
+        text = 'text/plain; charset=utf-8'
+        for method, sent, url, data, content_type in (
+            ('GET', 'GET', _URL, None, None),
+            ('POST', 'POST', _URL, b'', 'text/plain'),
+            ('POSTf', 'POST', base, b'a=1', form),
+            ('POSTj', 'POST', base, b'{"a": "1"}', 'application/json'),
+            ('POSTt', 'POST', base, b'a=1', text),
+            ('PUT', 'PUT', _URL, b'', 'text/plain'),
+            ('PUTf', 'PUT', base, b'a=1', form),
+            ('PUTj', 'PUT', base, b'{"a": "1"}', 'application/json'),
+            ('PUTt', 'PUT', base, b'a=1', text),
+        ):
+            with self.subTest(method):
+                self.urlopen.reset_mock()
+                request = self._call(method, _URL).args[0]
+
+                self.assertEqual(sent, request.get_method())
+                self.assertEqual(url, request.full_url)
+                self.assertEqual(data, request.data)
+                self.assertEqual(content_type, request.get_header('Content-type'))
+
 
 if __name__ == '__main__':
     unittest.main()
