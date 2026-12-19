@@ -4,7 +4,7 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, 2025.
 # Languages add-on <noreply-addon-languages@weblate.org>, 2025.
 # தமிழ்நேரம் <anishprabu.t@gmail.com>, 2025.
-# Weblate Translation Memory <noreply-mt-weblate-translation-memory@weblate.org>, 2025.
+# Weblate Translation Memory <noreply-mt-weblate-translation-memory@weblate.org>, 2025, 2026.
 # MichaIng <micha@dietpi.com>, 2025, 2026.
 # தமிழ்நேரம் <tamilneram247@gmail.com>, 2025, 2026.
 msgid ""
@@ -12,15 +12,15 @@ msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-02-17 02:12+0000\n"
-"PO-Revision-Date: 2026-06-17 15:23+0000\n"
-"Last-Translator: தமிழ்நேரம் <tamilneram247@gmail.com>\n"
+"PO-Revision-Date: 2026-12-18 05:52+0000\n"
+"Last-Translator: Weblate Translation Memory <noreply-mt-weblate-translation-memory@weblate.org>\n"
 "Language-Team: Tamil <https://hosted.weblate.org/projects/motioneye-project/motioneye-python-texts/ta/>\n"
 "Language: ta\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.7.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "Generated-By: Babel 2.16.0\n"
 
 #: motioneye/cleanup.py:47
@@ -258,8 +258,9 @@ msgid "API Keys"
 msgstr ""
 
 #: motioneye/templates/main.html:142
+#, fuzzy
 msgid "Manage"
-msgstr ""
+msgstr "மானே"
 
 #: motioneye/templates/main.html:143
 msgid "keys that let scripts and integrations, such as Home Assistant, use the HTTP API without logging in"

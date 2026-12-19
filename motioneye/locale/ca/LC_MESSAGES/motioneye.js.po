@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-17 02:12+0000\n"
-"PO-Revision-Date: 2026-11-02 23:58+0000\n"
+"PO-Revision-Date: 2026-12-18 05:51+0000\n"
 "Last-Translator: LibreTranslate <noreply-mt-libretranslate@weblate.org>\n"
 "Language-Team: Catalan <https://hosted.weblate.org/projects/motioneye-project/motioneye-javascript/ca/>\n"
 "Language: ca\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: l10n/v4l2.js:4
 msgid "Auto Exposure"
@@ -118,8 +118,9 @@ msgid "An error occurred. Refreshing is recommended."
 msgstr "Annuendo. accelerador refrescant."
 
 #: motioneye/static/js/main.js:415
+#, fuzzy
 msgid "The browser did not open a new tab. Allow pop-ups for this page and try again."
-msgstr ""
+msgstr "El marró no va obrir una nova pestanya. Si us plau, introdueix dins de la caixa de text els caràcters que veu a la imatge de sota. Això és requerit per evitar enviaments automàtics."
 
 #: motioneye/static/js/main.js:442
 #, fuzzy
@@ -195,20 +196,23 @@ msgid "enigu liston de koma apartaj validaj retpoŝtadresoj"
 msgstr "introduïu una llista d'adreces de correu electrònic vàlides separades per comes"
 
 #: motioneye/static/js/main.js:590
+#, fuzzy
 msgid "Leave the Topic ID blank to send to General."
-msgstr ""
+msgstr "Deixa el tema blanc per enviar a General."
 
 #: motioneye/static/js/main.js:593
+#, fuzzy
 msgid "Enter the numeric ID from the topic link."
-msgstr ""
+msgstr "Introduïu l'identificador numèric de la ranura de la veritat."
 
 #: motioneye/static/js/main.js:599
 msgid "specialaj signoj ne rajtas en dosiernomo"
 msgstr "els caràcters especials no estan permesos al nom del fitxer"
 
 #: motioneye/static/js/main.js:606
+#, fuzzy
 msgid "The encryption key must be 32 bytes in base64, as made by \"openssl rand 32 | base64\""
-msgstr ""
+msgstr "La clau d'encriptació ha de ser de 32 bytes a base64, tal com es fa per \"oberta la vora llindar 32 | Base64\""
 
 #: motioneye/static/js/main.js:633
 msgid "enigu validan valoron"
@@ -304,68 +308,84 @@ msgid "Ĉu forigi kameraon "
 msgstr "Elimina la càmera "
 
 #: motioneye/static/js/main.js:2892 motioneye/static/js/main.js:2933
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nom d'usuari"
 
 #: motioneye/static/js/main.js:2894
+#, fuzzy
 msgid "what the key is for, such as Home Assistant"
-msgstr ""
+msgstr "per a què serveix la clau, com ara Home Assistant"
 
 #: motioneye/static/js/main.js:2897 motioneye/static/js/main.js:2934
+#, fuzzy
 msgid "Acts as"
-msgstr ""
+msgstr "Actes com"
 
 #: motioneye/static/js/main.js:2899 motioneye/static/js/main.js:2945
+#, fuzzy
 msgid "Surveillance"
-msgstr ""
+msgstr "Vigilància"
 
 #: motioneye/static/js/main.js:2900 motioneye/static/js/main.js:2945
+#, fuzzy
 msgid "Admin"
-msgstr ""
+msgstr "Administració"
 
 #: motioneye/static/js/main.js:2902
+#, fuzzy
 msgid "A key can do what this user can do. Treat an admin key like the admin password."
-msgstr ""
+msgstr "Una clau pot fer el que pot fer aquest usuari. Una clau d'èxit com la contrasenya d'admirar."
 
 #: motioneye/static/js/main.js:2906
+#, fuzzy
 msgid "Add Key"
-msgstr ""
+msgstr "Afegit a la Clau"
 
 #: motioneye/static/js/main.js:2917
+#, fuzzy
 msgid "never"
-msgstr ""
+msgstr "mai"
 
 #: motioneye/static/js/main.js:2928
+#, fuzzy
 msgid "No API keys yet."
-msgstr ""
+msgstr "Sense claus API."
 
 #: motioneye/static/js/main.js:2935
+#, fuzzy
 msgid "Ends in"
-msgstr ""
+msgstr "Acaba en"
 
 #: motioneye/static/js/main.js:2936
+#, fuzzy
 msgid "Last used"
-msgstr ""
+msgstr "Últim utilitzat"
 
 #: motioneye/static/js/main.js:2942
+#, fuzzy
 msgid "Revoke"
-msgstr ""
+msgstr "Revoking"
 
 #: motioneye/static/js/main.js:2949
+#, fuzzy
 msgid "Revoke this key? Anything using it will stop working."
-msgstr ""
+msgstr "Truca aquesta clau? És fàcil deixar de treballar."
 
 #: motioneye/static/js/main.js:2984
+#, fuzzy
 msgid "Copy the key now: it will not be shown again. Send it as \"Authorization: Bearer <key>\", or as the password of HTTP basic auth."
-msgstr ""
+msgstr "Copia la clau ara: no es tornarà a resoldre. Send its as \"Authorization: Bearer <key\", or as the password of HTTP basic auth."
 
 #: motioneye/static/js/main.js:2987
+#, fuzzy
 msgid "New API Key"
-msgstr ""
+msgstr "Nova clau API"
 
 #: motioneye/static/js/main.js:3017
+#, fuzzy
 msgid "API Keys"
-msgstr ""
+msgstr "Les claus"
 
 #: motioneye/static/js/main.js:3028
 msgid "Rezerva dosiero"
@@ -462,12 +482,14 @@ msgid "Pasvorto"
 msgstr "Contrasenya"
 
 #: motioneye/static/js/main.js:3696
+#, fuzzy
 msgid "Remember me"
-msgstr ""
+msgstr "Recorda'm"
 
 #: motioneye/static/js/main.js:3698
+#, fuzzy
 msgid "keeps you logged in after the browser is closed: for 24 hours as the admin, for 30 days as the surveillance user"
-msgstr ""
+msgstr "mantenir connectat després que el marró està de peu: durant 24 hores com a administrador, durant 30 dies com a usuari de confiança"
 
 #: motioneye/static/js/main.js:3712
 #, fuzzy
@@ -618,8 +640,9 @@ msgid "Verify certificate"
 msgstr "Verificar certificat"
 
 #: motioneye/static/js/main.js:4065
+#, fuzzy
 msgid "check the camera's TLS certificate against the trusted authorities of this system when it is tested here; turn this off only for a camera with a self-signed certificate that you trust; the test is then still encrypted, but the camera is not authenticated; this is not saved, it applies to the test in this dialog only"
-msgstr ""
+msgstr "comproveu el certificat TLS de la càmera contra les determinacions d'aquest sistema quan està planejant aquí; apagueu-ho només per a una càmera amb un certificat autosignat que confieu; la prova encara està xifrada, però la càmera no està autenticada; això no es guarda, el seu harmònic a la prova només en aquest diàleg"
 
 #: motioneye/static/js/main.js:4068 motioneye/static/js/main.js:4423
 #, fuzzy

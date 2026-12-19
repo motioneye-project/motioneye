@@ -8,7 +8,7 @@
 # Burak <admin@homelab.gen.tr>, 2025.
 # LibreTranslate <noreply-mt-libretranslate@weblate.org>, 2025, 2026.
 # MichaIng <micha@dietpi.com>, 2025, 2026.
-# Weblate Translation Memory <noreply-mt-weblate-translation-memory@weblate.org>, 2025.
+# Weblate Translation Memory <noreply-mt-weblate-translation-memory@weblate.org>, 2025, 2026.
 # Kadirhan <kadirhan.yavlak2642@gmail.com>, 2026.
 # Kadirhan <kado2266@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
@@ -16,7 +16,7 @@ msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-02-17 02:12+0000\n"
-"PO-Revision-Date: 2026-11-20 05:51+0000\n"
+"PO-Revision-Date: 2026-12-18 05:51+0000\n"
 "Last-Translator: LibreTranslate <noreply-mt-libretranslate@weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/motioneye-project/motioneye-python-texts/tr/>\n"
 "Language: tr\n"
@@ -24,7 +24,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "Generated-By: Babel 2.14.0\n"
 
 #: motioneye/cleanup.py:47
@@ -263,8 +263,9 @@ msgid "API Keys"
 msgstr ""
 
 #: motioneye/templates/main.html:142
+#, fuzzy
 msgid "Manage"
-msgstr ""
+msgstr "Manuel"
 
 #: motioneye/templates/main.html:143
 msgid "keys that let scripts and integrations, such as Home Assistant, use the HTTP API without logging in"
@@ -1540,12 +1541,14 @@ msgid "send the message as soon as motion is detected, and the pictures afterwar
 msgstr ""
 
 #: motioneye/templates/main.html:1129
+#, fuzzy
 msgid "Send Movies"
-msgstr ""
+msgstr "Film Gönder"
 
 #: motioneye/templates/main.html:1131
+#, fuzzy
 msgid "send each movie when its recording ends, as a video of at most 50 MB, the most a bot can send; larger movies are not sent"
-msgstr ""
+msgstr "kaydı sona erdiğinde her film gönderiyor, en çok 50 MB'de bir video olarak, en çok bir bot postalayabiliyor; daha büyük bir stok noktası"
 
 #: motioneye/templates/main.html:1134
 msgid "API-Informoj"
