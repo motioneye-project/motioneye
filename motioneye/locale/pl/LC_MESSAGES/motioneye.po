@@ -5,7 +5,7 @@
 # nepozs <szopen@os.pl>, 2023.
 # Maksymilian Kłusek <123858.xyz@gmail.com>, 2025.
 # LibreTranslate <noreply-mt-libretranslate@weblate.org>, 2025, 2026.
-# Weblate Translation Memory <noreply-mt-weblate-translation-memory@weblate.org>, 2025.
+# Weblate Translation Memory <noreply-mt-weblate-translation-memory@weblate.org>, 2025, 2026.
 # MichaIng <micha@dietpi.com>, 2025, 2026.
 # Piotr Turek <piotr.turek@borpol.com.pl>, 2025, 2026.
 msgid ""
@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-02-17 02:12+0000\n"
-"PO-Revision-Date: 2026-11-02 23:58+0000\n"
+"PO-Revision-Date: 2026-12-18 05:51+0000\n"
 "Last-Translator: LibreTranslate <noreply-mt-libretranslate@weblate.org>\n"
 "Language-Team: Polish <https://hosted.weblate.org/projects/motioneye-project/motioneye-python-texts/pl/>\n"
 "Language: pl\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.11.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "Generated-By: Babel 2.11.0\n"
 
 #: motioneye/cleanup.py:47
@@ -267,8 +267,9 @@ msgid "API Keys"
 msgstr ""
 
 #: motioneye/templates/main.html:142
+#, fuzzy
 msgid "Manage"
-msgstr ""
+msgstr "Ręczne"
 
 #: motioneye/templates/main.html:143
 msgid "keys that let scripts and integrations, such as Home Assistant, use the HTTP API without logging in"
@@ -1561,12 +1562,14 @@ msgid "send the message as soon as motion is detected, and the pictures afterwar
 msgstr ""
 
 #: motioneye/templates/main.html:1129
+#, fuzzy
 msgid "Send Movies"
-msgstr ""
+msgstr "Send Movies"
 
 #: motioneye/templates/main.html:1131
+#, fuzzy
 msgid "send each movie when its recording ends, as a video of at most 50 MB, the most a bot can send; larger movies are not sent"
-msgstr ""
+msgstr "wysyłanie każdego filmu, gdy kończy się nagrywanie, jako wideo o wysokości 50 MB, najliczniejszy bot może słabnąć pocztę"
 
 #: motioneye/templates/main.html:1134
 msgid "API-Informoj"
