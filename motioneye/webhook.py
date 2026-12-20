@@ -16,6 +16,7 @@
 
 import json
 import logging
+import re
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -54,38 +55,35 @@ def main(parser, args):
     parts = urllib.parse.urlparse(options.url)
     url = options.url
     data = None
-    method = None  # GET, or POST when there is data
-    variant = options.method
-    if variant.startswith('PUT'):
-        # the PUT variants send what the POST ones do (#852)
-        method = 'PUT'
-        variant = 'POST' + variant[3:]
+    method = None  # GET
+    # POST or PUT (#852), and a letter for how the query is sent: kept in the
+    # URL (none), or as the body, as a form (f), json (j) or plain text (t)
+    match = re.fullmatch(r'(POST|PUT)([fjt]?)', options.method)
+    if match:
+        method, body = match.groups()
 
-    if variant == 'POST':
-        headers['Content-Type'] = 'text/plain'
-        data = b''
+        if body == '':
+            headers['Content-Type'] = 'text/plain'
+            data = b''
 
-    elif variant == 'POSTf':  # form url-encoded
-        headers['Content-Type'] = 'application/x-www-form-urlencoded'
-        data = parts.query.encode()
-        url = options.url.split('?')[0]
+        elif body == 'f':  # form url-encoded
+            headers['Content-Type'] = 'application/x-www-form-urlencoded'
+            data = parts.query.encode()
+            url = options.url.split('?')[0]
 
-    elif variant == 'POSTj':  # json
-        headers['Content-Type'] = 'application/json'
-        data = urllib.parse.parse_qs(parts.query)
-        data = {k: v[0] for (k, v) in list(data.items())}
-        data = json.dumps(data).encode()
-        url = options.url.split('?')[0]
+        elif body == 'j':  # json
+            headers['Content-Type'] = 'application/json'
+            data = urllib.parse.parse_qs(parts.query)
+            data = {k: v[0] for (k, v) in list(data.items())}
+            data = json.dumps(data).encode()
+            url = options.url.split('?')[0]
 
-    elif variant == 'POSTt':  # plain text, e.g. a state for openHAB's REST API
-        headers['Content-Type'] = 'text/plain; charset=utf-8'
-        # motionEye saves a space in the URL as "+", so "+" is a space here, as
-        # for the json variant; a literal plus is typed as %2B
-        data = urllib.parse.unquote_plus(parts.query).encode()
-        url = options.url.split('?')[0]
-
-    else:  # GET
-        pass
+        else:  # plain text, e.g. a state for openHAB's REST API
+            headers['Content-Type'] = 'text/plain; charset=utf-8'
+            # motionEye saves a space in the URL as "+", so "+" is a space here,
+            # as for the json variant; a literal plus is typed as %2B
+            data = urllib.parse.unquote_plus(parts.query).encode()
+            url = options.url.split('?')[0]
 
     request = urllib.request.Request(url, data, headers=headers, method=method)
     try:
