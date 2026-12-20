@@ -25,9 +25,10 @@ log_level info
 # the log_path setting above only has an effect when this is enabled
 log_to_file false
 
-# the IP address to listen on
-# (0.0.0.0 for all interfaces, 127.0.0.1 for localhost)
-listen 0.0.0.0
+# the IP address to listen on (all IPv4 and IPv6 addresses if commented):
+# 0.0.0.0 for all IPv4 addresses, :: for all IPv6 addresses, 127.0.0.1 or ::1 for
+# localhost only
+#listen 0.0.0.0
 
 # the TCP port to listen on
 port 8765
@@ -40,6 +41,17 @@ port 8765
 
 # path to the motion binary to use (automatically detected if commented)
 #motion_binary /usr/bin/motion
+
+# path to libcamera's V4L2 compatibility layer (v4l2-compat.so, from the
+# libcamera-v4l2 package), for Raspberry Pi camera modules on the libcamera camera
+# stack, added as V4L2 cameras: motion and the camera detection (v4l2-ctl) are
+# started with it preloaded, so they see the camera through it; other V4L2 cameras,
+# like USB webcams, are then seen through it too: they have no controls (brightness
+# etc.) and are listed by their libcamera name; the resolutions of the cameras are
+# read before motion starts, as they cannot be read through it while motion uses them;
+# motion 4.7.0 or newer is recommended: older versions leave zombie processes
+# behind, and before 4.6.0 they fail on arm64
+#libcamera_v4l2 /usr/libexec/aarch64-linux-gnu/libcamera/v4l2-compat.so
 
 # whether motion HTTP control interface listens on
 # localhost or on all interfaces
@@ -77,10 +89,13 @@ mjpg_client_timeout 10
 # (set to 0 to disable)
 mjpg_client_idle_timeout 10
 
-# enable SMB shares (requires motionEye to run as root and cifs-utils installed)
+# enable SMB shares (requires cifs-utils installed, and motionEye to run as root
+# or the motioneye-smb helper with its sudo rule, which motioneye_init sets up)
 smb_shares false
 
 # the directory where the SMB mount points will be created
+# (without root, the motioneye-smb helper allows only /media, unless only root
+# can change this file and its directories)
 smb_mount_root /media
 
 # enables shutdown and reboot buttons in the UI
@@ -97,6 +112,10 @@ list_media_timeout_email 10
 
 # timeout in seconds to wait for media files list, when sending a telegram
 list_media_timeout_telegram 10
+
+# how many media file listings may run at the same time; the others wait their turn,
+# and that wait, of one list_media_timeout at most, adds to the timeout of the listing
+list_media_max_parallel 2
 
 # timeout in seconds to wait for zip file creation
 zip_timeout 500

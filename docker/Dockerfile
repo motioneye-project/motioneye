@@ -16,7 +16,7 @@ case "$(dpkg --print-architecture)" in
 	*) PACKAGES='python3-dev gcc libjpeg62-turbo-dev libcurl4-openssl-dev libssl-dev libffi-dev';;
 esac
 apt-get -q update
-DEBIAN_FRONTEND='noninteractive' apt-get -qq -o 'Dpkg::Options::=--force-confnew' --no-install-recommends install ca-certificates curl python3 fdisk $PACKAGES
+DEBIAN_FRONTEND='noninteractive' apt-get -qq -o 'Dpkg::Options::=--force-confnew' --no-install-recommends install ca-certificates curl python3 $PACKAGES
 
 # Install pip
 printf '%s\n' '[global]' 'break-system-packages=true' 'no-cache-dir=true' 'root-user-action=ignore' > /etc/pip.conf
@@ -24,7 +24,7 @@ curl -sSfO 'https://bootstrap.pypa.io/get-pip.py'
 python3 get-pip.py
 
 # Install motionEye
-python3 -m pip install -U /tmp/motioneye
+python3 -m pip install -U '/tmp/motioneye[s3,sftp]'
 motioneye_init --skip-systemd --skip-apt-update
 
 # Setup default config and data dir

@@ -60,6 +60,17 @@ class TestMotionEyeInit(unittest.TestCase):
             [self.linux_init, '--skip-systemd'], self._main('--skip-systemd')
         )
 
+    def test_the_exit_status_of_the_init_script_is_passed_on(self):
+        for status in (0, 1, 100):
+            with (
+                self.subTest(status=status),
+                mock.patch.object(motioneye_init.sys, 'argv', ['motioneye_init']),
+                mock.patch.object(motioneye_init, 'run') as run,
+            ):
+                run.return_value.returncode = status
+
+                self.assertEqual(status, motioneye_init.main())
+
     def test_freebsd_init_is_run_on_freebsd(self):
         with mock.patch.object(motioneye_init.sys, 'platform', 'freebsd15'):
             self.assertEqual(

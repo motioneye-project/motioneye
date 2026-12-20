@@ -17,7 +17,9 @@ var deviceNameValidRegExp = new RegExp('^[A-Za-z0-9\-\_\+\ ]+$');
 var filenameValidRegExp = new RegExp('^([A-Za-z0-9 \(\)/._-]|%[CYmdHMSIplqv$])+$');
 var dirnameValidRegExp = new RegExp('^[A-Za-z0-9 \(\)/._-]+$');
 var emailValidRegExp = new RegExp('^[A-Za-z0-9 _+.@^~<>,-]+$');
-var webHookUrlValidRegExp = new RegExp('^[^;\']+$');
+var webHookUrlValidRegExp = new RegExp('^[^;\'\r\n]+$');
+// in motioneye/uploadservices.py: an SSE-C key is 32 bytes in base64
+var sseCKeyValidRegExp = /^[A-Za-z0-9+\/]{43}=$/;
 var initialConfigFetched = false; /* used to workaround browser extensions that trigger stupid change events */
 var pageContainer = null;
 var overlayVisible = false;
@@ -403,12 +405,34 @@ function doLogout() {
     });
 }
 
+function openAuthorizeTab(url) {
+    /* the tab is opened right away, as browsers allow it only during the click,
+     * and the link is asked for apart: the server refuses to create one when a
+     * link from another site is followed */
+    var tab = window.open('', '_blank');
+    if (!tab) {
+        /* asking for a link anyway would replace the pending one for nothing */
+        showErrorMessage(i18n.gettext("The browser did not open a new tab. Allow pop-ups for this page and try again."));
+        return;
+    }
+
+    tab.opener = null;
+    ajax('GET', url, null, function (data) {
+        if (data && data.url) {
+            tab.location = data.url;
+        }
+        else {
+            tab.close();
+        }
+    });
+}
+
 function authorizeUpload() {
     var service = $('#uploadServiceSelect').val();
     var cameraId = $('#cameraSelect').val();
     var url = basePath + 'config/' + cameraId + '/authorize/?service=' + service;
     if (service != 'gdrive' && service != 'gphoto') {
-        window.open(url, '_blank');
+        openAuthorizeTab(url);
         return;
     }
 
@@ -431,7 +455,7 @@ function authorizeUpload() {
         content: content,
         buttons: 'okcancel',
         onOk: function () {
-            window.open(url, '_blank');
+            openAuthorizeTab(url);
         }
     });
 }
@@ -560,9 +584,26 @@ function initUI() {
 
         return true;
     });
+    makeCustomValidator($('#telegramThreadIdEntry'), function (value) {
+        value = value.trim();
+        if (value === '1') {
+            return i18n.gettext('Leave the Topic ID blank to send to General.');
+        }
+        if (value && !/^[1-9][0-9]*$/.test(value)) {
+            return i18n.gettext('Enter the numeric ID from the topic link.');
+        }
+        return true;
+    });
     makeCustomValidator($('#imageFileNameEntry, #movieFileNameEntry'), function (value) {
         if (!value.match(filenameValidRegExp)) {
             return i18n.gettext("specialaj signoj ne rajtas en dosiernomo");
+        }
+
+        return true;
+    });
+    makeCustomValidator($('#uploadSseCKeyEntry'), function (value) {
+        if (value && !sseCKeyValidRegExp.test(value)) {
+            return i18n.gettext('The encryption key must be 32 bytes in base64, as made by "openssl rand 32 | base64"');
         }
 
         return true;
@@ -769,12 +810,17 @@ function initUI() {
     });
 
     /* capture mode and recording mode are not completely independent:
-     * all-frames capture mode implies continuous recording (and vice-versa) */
+     * all-frames capture mode implies continuous recording, and continuous
+     * recording takes every frame as motion, so it cannot go with the
+     * motion-triggered capture modes */
+    function isMotionTriggeredCapture() {
+        return $('#captureModeSelect').val().indexOf('motion-triggered') == 0;
+    }
     $('#captureModeSelect').on('change', function (val) {
         if ($('#captureModeSelect').val() == 'all-frames') {
             $('#recordingModeSelect').val('continuous');
         }
-        else {
+        else if (isMotionTriggeredCapture()) {
             if ($('#recordingModeSelect').val() == 'continuous') {
                 $('#recordingModeSelect').val('motion-triggered');
             }
@@ -784,7 +830,9 @@ function initUI() {
     });
     $('#recordingModeSelect').on('change', function (val) {
         if ($('#recordingModeSelect').val() == 'continuous') {
-            $('#captureModeSelect').val('all-frames');
+            if (isMotionTriggeredCapture()) {
+                $('#captureModeSelect').val('manual');
+            }
         }
         else {
             if ($('#captureModeSelect').val() == 'all-frames') {
@@ -917,6 +965,9 @@ function initUI() {
     $('div#backupButton').on('click', doBackup);
     $('div#restoreButton').on('click', doRestore);
 
+    /* API keys */
+    $('div#apiKeysButton').on('click', doApiKeys);
+
     /* test buttons */
     $('div#uploadTestButton').on('click', doTestUpload);
     $('div#emailTestButton').on('click', doTestEmail);
@@ -945,6 +996,14 @@ function initUI() {
         }
 
         clearMask(cameraId);
+    });
+    $('div#motionMaskInvertButton, div#privacyMaskInvertButton').on('click', function () {
+        var cameraId = $('#cameraSelect').val();
+        if (!cameraId) {
+            return;
+        }
+
+        invertMask(cameraId);
     });
 }
 
@@ -1383,7 +1442,7 @@ function enableMaskEdit(cameraId, maskClass, width, height) {
 
     var selectedCameraId = $('#cameraSelect').val();
     if (selectedCameraId && (!cameraId || cameraId == selectedCameraId)) {
-        $('#'+maskClass+'MaskSaveButton, #'+maskClass+'MaskClearButton').css('display', 'inline-block');
+        $('#'+maskClass+'MaskSaveButton, #'+maskClass+'MaskClearButton, #'+maskClass+'MaskInvertButton').css('display', 'inline-block');
         $('#'+maskClass+'MaskEditButton').css('display', 'none');
     }
 
@@ -1404,7 +1463,7 @@ function disableMaskEdit(maskClass) {
             disableMaskOverlay();
         }
         $('#'+maskClass+'MaskEditButton').css('display', 'inline-block');
-        $('#'+maskClass+'MaskSaveButton, #'+maskClass+'MaskClearButton').css('display', 'none');
+        $('#'+maskClass+'MaskSaveButton, #'+maskClass+'MaskClearButton, #'+maskClass+'MaskInvertButton').css('display', 'none');
     }
 }
 
@@ -1427,6 +1486,15 @@ function clearMask(cameraId) {
     var maskDiv = cameraFrame.find('div.camera-overlay-mask');
 
     maskDiv.find('div.mask-element').removeClass('on');
+    maskDiv[0]._matrixToMaskLines();
+}
+
+function invertMask(cameraId) {
+    /* masked areas become free and the other way round (#926) */
+    var cameraFrame = getCameraFrame(cameraId);
+    var maskDiv = cameraFrame.find('div.camera-overlay-mask');
+
+    maskDiv.find('div.mask-element').toggleClass('on');
     maskDiv[0]._matrixToMaskLines();
 }
 
@@ -1898,6 +1966,12 @@ function dict2MainUi(dict) {
     updateConfigUI();
 }
 
+function smtpTlsSetting() {
+    /* STARTTLS stays true, as older versions read it */
+    var value = $('#smtpTlsSelect').val();
+    return value == 'tls' ? 'implicit' : value == 'starttls';
+}
+
 function cameraUi2Dict() {
     if ($('#videoDeviceEnabledSwitch')[0].error) { /* config error */
         return {
@@ -2044,13 +2118,16 @@ function cameraUi2Dict() {
         'email_notifications_smtp_port': $('#smtpPortEntry').val(),
         'email_notifications_smtp_account': $('#smtpAccountEntry').val(),
         'email_notifications_smtp_password': $('#smtpPasswordEntry').val(),
-        'email_notifications_smtp_tls': $('#smtpTlsSwitch')[0].checked,
+        'email_notifications_smtp_tls': smtpTlsSetting(),
         'email_notifications_smtp_verify': $('#smtpVerifySwitch')[0].checked,
         'email_notifications_picture_time_span': $('#emailPictureTimeSpanEntry').val(),
         'telegram_notifications_enabled': $('#telegramNotificationsEnabledSwitch')[0].checked,
         'telegram_notifications_api': $('#telegramAPIEntry').val(),
         'telegram_notifications_chat_id': $('#telegramCIDEntry').val(),
+        'telegram_notifications_thread_id': $('#telegramThreadIdEntry').val().trim(),
         'telegram_notifications_picture_time_span': $('#telegramPictureTimeSpanEntry').val(),
+        'telegram_notifications_text_first': $('#telegramTextFirstSwitch')[0].checked,
+        'telegram_notifications_movies': $('#telegramMoviesSwitch')[0].checked,
         'web_hook_notifications_enabled': $('#webHookNotificationsEnabledSwitch')[0].checked,
         'web_hook_notifications_url': $('#webHookNotificationsUrlEntry').val(),
         'web_hook_notifications_http_method': $('#webHookNotificationsHttpMethodSelect').val(),
@@ -2340,15 +2417,21 @@ function dict2CameraUi(dict) {
         embedUrl = cameraUrl + 'frame/';
     }
 
+    var remoteUiUrl = null;
     if (dict.proto == 'motioneye') {
         /* cannot tell the mjpg streaming url for a remote motionEye camera */
         mjpgUrl = '';
+        /* the remote motionEye itself, from the camera's own URL there (#1358) */
+        if (dict['device_url']) {
+            remoteUiUrl = dict['device_url'].replace(/\/config\/\d+$/, '/');
+        }
     }
 
 
     $('#streamingSnapshotUrlHtml').data('url', snapshotUrl); markHideIfNull(!snapshotUrl, 'streamingSnapshotUrlHtml');
     $('#streamingMjpgUrlHtml').data('url', mjpgUrl); markHideIfNull(!mjpgUrl, 'streamingMjpgUrlHtml');
     $('#streamingEmbedUrlHtml').data('url', embedUrl); markHideIfNull(!embedUrl, 'streamingEmbedUrlHtml');
+    $('#streamingRemoteUiUrlHtml a').attr('href', remoteUiUrl || '#'); markHideIfNull(!remoteUiUrl, 'streamingRemoteUiUrlHtml');
 
     /* still images */
     $('#stillImagesEnabledSwitch')[0].checked = dict['still_images']; markHideIfNull('still_images', 'stillImagesEnabledSwitch');
@@ -2409,14 +2492,18 @@ function dict2CameraUi(dict) {
     $('#smtpPortEntry').val(dict['email_notifications_smtp_port']);
     $('#smtpAccountEntry').val(dict['email_notifications_smtp_account']);
     $('#smtpPasswordEntry').val(dict['email_notifications_smtp_password']);
-    $('#smtpTlsSwitch')[0].checked = dict['email_notifications_smtp_tls'];
+    var smtpTls = dict['email_notifications_smtp_tls'];
+    $('#smtpTlsSelect').val(smtpTls == 'implicit' ? 'tls' : smtpTls ? 'starttls' : 'none');
     $('#smtpVerifySwitch')[0].checked = dict['email_notifications_smtp_verify'] !== false;
     $('#emailPictureTimeSpanEntry').val(dict['email_notifications_picture_time_span']);
 
     $('#telegramNotificationsEnabledSwitch')[0].checked = dict['telegram_notifications_enabled']; markHideIfNull('telegram_notifications_enabled', 'telegramNotificationsEnabledSwitch');
     $('#telegramAPIEntry').val(dict['telegram_notifications_api']);
     $('#telegramCIDEntry').val(dict['telegram_notifications_chat_id']);
+    $('#telegramThreadIdEntry').val(dict['telegram_notifications_thread_id'] || '');
     $('#telegramPictureTimeSpanEntry').val(dict['telegram_notifications_picture_time_span']);
+    $('#telegramTextFirstSwitch')[0].checked = dict['telegram_notifications_text_first'] === true;
+    $('#telegramMoviesSwitch')[0].checked = dict['telegram_notifications_movies'] === true;
 
     $('#webHookNotificationsEnabledSwitch')[0].checked = dict['web_hook_notifications_enabled']; markHideIfNull('web_hook_notifications_enabled', 'webHookNotificationsEnabledSwitch');
     $('#webHookNotificationsUrlEntry').val(dict['web_hook_notifications_url']);
@@ -2795,6 +2882,145 @@ function doBackup() {
     downloadFile('config/backup/');
 }
 
+function doApiKeys() {
+    var content =
+            $('<div class="api-keys-dialog">' +
+                '<div class="api-keys-list-wrapper"><table class="api-keys-list"></table></div>' +
+                '<div class="dialog-item-separator"></div>' +
+                '<table class="api-keys-add">' +
+                    '<tr>' +
+                        '<td class="dialog-item-label"><span class="dialog-item-label">' + i18n.gettext("Name") + '</span></td>' +
+                        '<td class="dialog-item-value"><input type="text" class="styled" id="apiKeyNameEntry" maxlength="64"></td>' +
+                        '<td><span class="help-mark" title="' + i18n.gettext("what the key is for, such as Home Assistant") + '">?</span></td>' +
+                    '</tr>' +
+                    '<tr>' +
+                        '<td class="dialog-item-label"><span class="dialog-item-label">' + i18n.gettext("Acts as") + '</span></td>' +
+                        '<td class="dialog-item-value"><select class="styled" id="apiKeyRoleSelect">' +
+                            '<option value="normal">' + i18n.gettext("Surveillance") + '</option>' +
+                            '<option value="admin">' + i18n.gettext("Admin") + '</option>' +
+                        '</select></td>' +
+                        '<td><span class="help-mark" title="' + i18n.gettext("A key can do what this user can do. Treat an admin key like the admin password.") + '">?</span></td>' +
+                    '</tr>' +
+                    '<tr>' +
+                        '<td></td>' +
+                        '<td class="dialog-item-value"><div class="button normal-button api-key-add-button" id="apiKeyAddButton">' + i18n.gettext("Add Key") + '</div></td>' +
+                    '</tr>' +
+                '</table>' +
+            '</div>');
+
+    var list = content.find('table.api-keys-list');
+    var nameEntry = content.find('#apiKeyNameEntry');
+    var roleSelect = content.find('#apiKeyRoleSelect');
+
+    function formatTime(seconds) {
+        if (!seconds) {
+            return i18n.gettext("never");
+        }
+
+        return new Date(seconds * 1000).toLocaleString();
+    }
+
+    function showKeys(keys) {
+        list.empty();
+
+        if (!keys.length) {
+            list.append($('<tr><td class="api-keys-empty"></td></tr>').find('td')
+                    .text(i18n.gettext("No API keys yet.")).end());
+            return;
+        }
+
+        list.append('<tr>' +
+                '<th>' + i18n.gettext("Name") + '</th>' +
+                '<th>' + i18n.gettext("Acts as") + '</th>' +
+                '<th>' + i18n.gettext("Ends in") + '</th>' +
+                '<th>' + i18n.gettext("Last used") + '</th>' +
+                '<th></th>' +
+            '</tr>');
+
+        keys.forEach(function (key) {
+            var row = $('<tr><td></td><td></td><td></td><td></td>' +
+                    '<td><div class="button normal-button api-key-remove-button">' + i18n.gettext("Revoke") + '</div></td></tr>');
+            var cells = row.find('td');
+            cells.eq(0).text(key.name);
+            cells.eq(1).text(key.role == 'admin' ? i18n.gettext("Admin") : i18n.gettext("Surveillance"));
+            cells.eq(2).text('…' + key.hint);
+            cells.eq(3).text(formatTime(key.last_used));
+            row.find('.api-key-remove-button').on('click', function () {
+                runConfirmDialog(i18n.gettext("Revoke this key? Anything using it will stop working."), function () {
+                    ajax('POST', basePath + 'apikey/' + key.id + '/rem/', {}, function (data) {
+                        if (data == null || data.error) {
+                            showErrorMessage(data && data.error);
+                            return;
+                        }
+
+                        loadKeys();
+                    });
+                }, {stack: true});
+            });
+
+            list.append(row);
+        });
+    }
+
+    function loadKeys() {
+        ajax('GET', basePath + 'apikey/list/', null, function (data) {
+            if (data == null || data.error) {
+                showErrorMessage(data && data.error);
+                return;
+            }
+
+            showKeys(data.keys);
+            updateModalDialogPosition();
+        });
+    }
+
+    function showToken(token) {
+        var tokenContent = $('<div class="api-key-token">' +
+                '<input type="text" class="styled" readonly="readonly" id="apiKeyTokenEntry">' +
+                '<div class="api-key-token-note"></div>' +
+            '</div>');
+        tokenContent.find('input').val(token);
+        tokenContent.find('.api-key-token-note').text(
+                i18n.gettext("Copy the key now: it will not be shown again. Send it as \"Authorization: Bearer <key>\", or as the password of HTTP basic auth."));
+
+        runModalDialog({
+            title: i18n.gettext("New API Key"),
+            buttons: 'ok',
+            content: tokenContent,
+            stack: true,
+            onShow: function () {
+                tokenContent.find('input').focus().select();
+            }
+        });
+    }
+
+    content.find('#apiKeyAddButton').on('click', function () {
+        var name = nameEntry.val().trim();
+        if (!name) {
+            nameEntry.focus();
+            return;
+        }
+
+        ajax('POST', basePath + 'apikey/add/', {name: name, role: roleSelect.val()}, function (data) {
+            if (data == null || data.error) {
+                showErrorMessage(data && data.error);
+                return;
+            }
+
+            nameEntry.val('');
+            loadKeys();
+            showToken(data.token);
+        });
+    });
+
+    runModalDialog({
+        title: i18n.gettext("API Keys"),
+        closeButton: true,
+        content: content,
+        onShow: loadKeys
+    });
+}
+
 function doRestore() {
     var content =
             $('<table class="restore-dialog">' +
@@ -2887,7 +3113,7 @@ function doRestore() {
 }
 
 function doTestUpload() {
-    var q = $('#uploadPortEntry, #uploadLocationEntry, #uploadServerEntry');
+    var q = $('#uploadPortEntry, #uploadLocationEntry, #uploadServerEntry, #uploadSseCKeyEntry');
     var valid = true;
     q.each(function() {
         this.validate();
@@ -2968,7 +3194,7 @@ function doTestEmail() {
         smtp_port: $('#smtpPortEntry').val(),
         smtp_account: $('#smtpAccountEntry').val(),
         smtp_password: $('#smtpPasswordEntry').val(),
-        smtp_tls: $('#smtpTlsSwitch')[0].checked,
+        smtp_tls: smtpTlsSetting(),
         smtp_verify: $('#smtpVerifySwitch')[0].checked
     };
 
@@ -2986,7 +3212,7 @@ function doTestEmail() {
 }
 
 function doTestTelegram() {
-    var q = $('#telegramAPIEntry, #telegramCIDEntry');
+    var q = $('#telegramAPIEntry, #telegramCIDEntry, #telegramThreadIdEntry');
     var valid = true;
     q.each(function() {
         this.validate();
@@ -3006,6 +3232,10 @@ function doTestTelegram() {
         api: $('#telegramAPIEntry').val(),
         chatid: $('#telegramCIDEntry').val(),
     };
+    var threadId = $('#telegramThreadIdEntry').val().trim();
+    if (threadId) {
+        data.thread_id = threadId;
+    }
 
     var cameraId = $('#cameraSelect').val();
 
@@ -3461,11 +3691,20 @@ function runLoginDialog(retry) {
                         +i18n.gettext("Pasvorto") + '</span></td>' +
                     '<td class="dialog-item-value"><input type="password" name="password" class="styled" id="passwordEntry"></td>' +
                 '</tr>' +
+                '<tr>' +
+                    '<td class="dialog-item-label"><span class="dialog-item-label">'
+                        +i18n.gettext("Remember me") + '</span></td>' +
+                    '<td class="dialog-item-value"><input type="checkbox" name="remember" class="styled" id="rememberCheck" checked></td>' +
+                    '<td><span class="help-mark" title="'+i18n.gettext("keeps you logged in after the browser is closed: for 24 hours as the admin, for 30 days as the surveillance user")+'">?</span></td>' +
+                '</tr>' +
             '</table></form>');
 
     var usernameEntry = form.find('#usernameEntry');
     var passwordEntry = form.find('#passwordEntry');
+    var rememberCheck = form.find('#rememberCheck');
     var errorTd = form.find('td.login-dialog-error');
+
+    makeCheckBox(rememberCheck);
 
     // A failed session check should prompt login prompt.
     if (window._loginRetry) {
@@ -3487,7 +3726,9 @@ function runLoginDialog(retry) {
                     type: 'POST',
                     data: {
                         username: username,
-                        password: password
+                        password: password,
+                        /* otherwise the session cookie is dropped when the browser is closed */
+                        remember: rememberCheck[0].checked ? 1 : 0
                     },
                     success: function(data) {
                         if (data.error) {
@@ -3640,7 +3881,8 @@ function runPictureDialog(entries, pos, mediaType, onDelete) {
             timelapseButton.show();
         }
 
-        img.on('load', function () {
+        /* Remove the previous load handler before attaching the new one. */
+        img.off('load.pictureDialog').on('load.pictureDialog', function () {
             var aspectRatio = this.naturalWidth / this.naturalHeight;
             var sizeWidth = width * width / aspectRatio;
             var sizeHeight = height * aspectRatio * height;
@@ -3668,7 +3910,7 @@ function runPictureDialog(entries, pos, mediaType, onDelete) {
 
     /* the handlers are registered once per dialog and read entries[pos] at
      * click time, so they always act on the currently displayed file */
-    playButton.on('click', function() {
+    function playEntry() {
         var entry = entries[pos];
         if (video_container.get(0).canPlayType(entry.mimeType) == '') {
             return;  /* the timelapse chain may trigger this on a non-playable entry */
@@ -3682,15 +3924,21 @@ function runPictureDialog(entries, pos, mediaType, onDelete) {
         video_container.off('canplay.pictureDialog').one('canplay.pictureDialog', function() {
            video_container.get(0).play();  /* Automatically play the video once the browser is ready */
         });
+    }
+
+    playButton.on('click', function() {
+        /* a plain play ends any chain started by the timelapse button */
+        video_container.off('ended.pictureDialog');
+        playEntry();
     });
 
     timelapseButton.on('click', function() {
-        playButton.trigger('click');
+        playEntry();
         video_container.get(0).playbackRate = 5;
         video_container.off('ended.pictureDialog').on('ended.pictureDialog', function() {
             if (pos > 0) {
                 nextArrow.trigger('click');
-                playButton.trigger('click');
+                playEntry();
                 video_container.get(0).playbackRate = 5;
             }
         });
@@ -3811,6 +4059,11 @@ function runAddCameraDialog() {
                     '<td class="dialog-item-value"><input type="password" class="styled" id="passwordEntry" placeholder="'+i18n.gettext("pasvorto...")+'"></td>' +
                     '<td><span class="help-mark" title="'+i18n.gettext("la pasvorto por la URL, se bezonata")+'">?</span></td>' +
                 '</tr>' +
+                '<tr class="netcam mjpeg test-verify">' +
+                    '<td class="dialog-item-label"><span class="dialog-item-label">'+i18n.gettext("Verify certificate")+'</span></td>' +
+                    '<td class="dialog-item-value"><input type="checkbox" class="styled" id="testVerifyDialogSwitch"></td>' +
+                    '<td><span class="help-mark" title="'+i18n.gettext("check the camera\'s TLS certificate against the trusted authorities of this system when it is tested here; turn this off only for a camera with a self-signed certificate that you trust; the test is then still encrypted, but the camera is not authenticated; this is not saved, it applies to the test in this dialog only")+'">?</span></td>' +
+                '</tr>' +
                 '<tr class="motioneye">' +
                     '<td class="dialog-item-label"><span class="dialog-item-label">'+i18n.gettext("Remote Secret")+'</span></td>' +
                     '<td class="dialog-item-value"><input type="password" class="styled" id="remoteSecretDialogEntry" placeholder="'+i18n.gettext("remote secret...")+'"></td>' +
@@ -3844,6 +4097,7 @@ function runAddCameraDialog() {
     var cameraMsgLabel = content.find('#cameraMsgLabel');
     var remoteSecretDialogEntry = content.find('#remoteSecretDialogEntry');
     var remoteVerifyDialogSwitch = content.find('#remoteVerifyDialogSwitch');
+    var testVerifyDialogSwitch = content.find('#testVerifyDialogSwitch');
 
     var isProgress = false;
 
@@ -3854,6 +4108,8 @@ function runAddCameraDialog() {
 
     remoteVerifyDialogSwitch[0].checked = true;
     makeCheckBox(remoteVerifyDialogSwitch);
+    testVerifyDialogSwitch[0].checked = true;
+    makeCheckBox(testVerifyDialogSwitch);
 
     /* ui interaction */
     function updateUi() {
@@ -3902,6 +4158,11 @@ function runAddCameraDialog() {
             content.find('tr.v4l2').css('display', 'table-row');
             addCameraInfo.html(
                 i18n.gettext("Lokaj V4L2-kameraoj estas kameraaj aparatoj konektitaj rekte al via motionEye-sistemo, kutime per USB."));
+        }
+
+        /* the certificate of a network camera only matters with HTTPS or RTSPS */
+        if (!/^(https|rtsps):\/\//i.test(urlEntry.val().trim())) {
+            content.find('tr.test-verify').css('display', 'none');
         }
 
         updateModalDialogPosition();
@@ -4001,6 +4262,10 @@ function runAddCameraDialog() {
         } else {
             data.username = usernameEntry.val();
             data.password = passwordEntry.val();
+            if (/^(https|rtsps)$/i.test((data.scheme || '').trim())) {
+                /* for this test only: nothing of it is saved with the camera */
+                data.verify = testVerifyDialogSwitch[0].checked;
+            }
         }
 
         cameraMsgLabel.html('');
@@ -4054,6 +4319,7 @@ function runAddCameraDialog() {
     passwordEntry.on('change', updateUi);
     remoteSecretDialogEntry.on('change', updateUi);
     remoteVerifyDialogSwitch.on('change', updateUi);
+    testVerifyDialogSwitch.on('change', updateUi);
 
     runModalDialog({
         title: i18n.gettext('Aldonadi kameraon...'),
