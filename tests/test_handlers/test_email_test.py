@@ -77,6 +77,25 @@ class TestEmailTest(HandlerTestCase):
                 self.assertEqual({}, answer)
                 self.assertEqual(expected, send_mail.call_args.args[4])
 
+    def test_the_encryption_as_text_is_read_as_a_notification_reads_it(self):
+        # an API client may send it as text; a saved notification takes only
+        # 'implicit' and 'true' in any case, everything else is no encryption
+        for value, expected in (
+            ('false', False),
+            ('False', False),
+            ('off', False),
+            ('0', False),
+            (0, False),
+            ('true', True),
+            ('TRUE', True),
+        ):
+            with self.subTest(value=value):
+                with patch('motioneye.sendmail.send_mail') as send_mail:
+                    answer = self._test_email(smtp_tls=value)
+
+                self.assertEqual({}, answer)
+                self.assertIs(expected, send_mail.call_args.args[4])
+
     def test_a_text_off_value_turns_the_check_off(self):
         # an API client may send the switch as text
         with patch('motioneye.sendmail.send_mail') as send_mail:
