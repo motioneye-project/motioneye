@@ -415,6 +415,8 @@ class PictureHandler(BaseHandler):
         camera_config = config.get_camera(camera_id)
         if utils.is_local_motion_camera(camera_config):
             content = mediafiles.get_media_content(camera_config, filename)
+            if content is None:  # the file is gone or could not be read
+                raise HTTPError(404, 'no such picture')
 
             pretty_filename = utils.download_name(
                 camera_config['camera_name'], filename
