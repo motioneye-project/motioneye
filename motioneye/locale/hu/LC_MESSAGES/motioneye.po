@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-02-17 02:12+0000\n"
-"PO-Revision-Date: 2026-11-02 23:58+0000\n"
+"PO-Revision-Date: 2026-12-18 05:51+0000\n"
 "Last-Translator: LibreTranslate <noreply-mt-libretranslate@weblate.org>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/motioneye-project/motioneye-python-texts/hu/>\n"
 "Language: hu\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "Generated-By: Babel 2.12.1\n"
 
 #: motioneye/cleanup.py:47
@@ -55,20 +55,24 @@ msgid "URLs are not allowed to contain caret ^, semicolon ;, or apostrophe '"
 msgstr "Az URL-ek nem tartalmazhatnak karét ^, pontosvesszőt ; vagy aposztrófot '"
 
 #: motioneye/config.py:1203
+#, fuzzy
 msgid "The webhook HTTP method must be one of GET, POST, POSTf, POSTj, POSTt, PUT, PUTf, PUTj, or PUTt"
-msgstr ""
+msgstr "A webhook HTTP-módszernek a GET, POSTf, POST, POSTt, PUTf, PUTf vagy PUTt kell lennie"
 
 #: motioneye/config.py:1206
+#, fuzzy
 msgid "Telegram topic IDs must be positive integers"
-msgstr ""
+msgstr "A televíziós név azonosítóknak pozitívnak kell lenniük"
 
 #: motioneye/config.py:1219
+#, fuzzy
 msgid "The encryption key must be 32 bytes in base64, as made by \"openssl rand 32 | base64\""
-msgstr ""
+msgstr "A titkosítási kulcsnak 32 byte-nek kell lennie a base64-ben, amint azt a \"nyitott küszöbérték 32 | Base64\""
 
 #: motioneye/config.py:1682
+#, fuzzy
 msgid "Leave the Telegram topic ID blank to send to General"
-msgstr ""
+msgstr "Hagyja a Telegram URL-azonosító fehérjét, hogy küldjön tábornoknak"
 
 #: motioneye/server.py:240
 msgid "interrompa signalo ricevita, fermanta …"
@@ -262,16 +266,19 @@ msgid "Auto-generated secret for this motionEye server. Copy this value into the
 msgstr "Auto-generált titok ennek a mozgásnak Eye. Másolja ezt az értéket a Távoli Titkos mezőbe, amikor ezt az előrehaladást egy távoli fényképezőgépként közreműködik egy másik motionEye modellben."
 
 #: motioneye/templates/main.html:141
+#, fuzzy
 msgid "API Keys"
-msgstr ""
+msgstr "A kulcsok"
 
 #: motioneye/templates/main.html:142
+#, fuzzy
 msgid "Manage"
-msgstr ""
+msgstr "Kezelés"
 
 #: motioneye/templates/main.html:143
+#, fuzzy
 msgid "keys that let scripts and integrations, such as Home Assistant, use the HTTP API without logging in"
-msgstr ""
+msgstr "kulcsok, amelyek lehetővé teszik a szkriptek és az integrációk, mint például a Home Assistant, használja a HTTP API anélkül, hogy bejelentkezne"
 
 #: motioneye/templates/main.html:149
 msgid "motionEye Versio"
@@ -481,12 +488,14 @@ msgid "Alklaku ĉi tiun butonon por malplenigi la nunan maskon."
 msgstr "Kattintson erre a gombra, hogy megtisztítsa a jelenlegi maszkot."
 
 #: motioneye/templates/main.html:297 motioneye/templates/main.html:992
+#, fuzzy
 msgid "Invert Mask"
-msgstr ""
+msgstr "Invert Mask"
 
 #: motioneye/templates/main.html:298 motioneye/templates/main.html:993
+#, fuzzy
 msgid "click this button to invert the current mask: masked areas become free and free areas masked"
-msgstr ""
+msgstr "kattintson erre a gombra, hogy megfordítsa a jelenlegi maszkot: a maszk területek szabad és szabad területeket készítenek"
 
 #: motioneye/templates/main.html:304
 msgid "Ekstraj Elektoj"
@@ -1099,12 +1108,14 @@ msgid "URL kiu provizas minimuman HTML-dokumenton enhavantan la kameraan kadron,
 msgstr "URL, amely minimális HTML-dokumentumot biztosít, amely a kamera keretét tartalmazza, készen áll arra, hogy beilleszkedjen"
 
 #: motioneye/templates/main.html:709
+#, fuzzy
 msgid "Remote motionEye UI"
-msgstr ""
+msgstr "Távoli mozgás Eye UI"
 
 #: motioneye/templates/main.html:712
+#, fuzzy
 msgid "opens the user interface of the motionEye that this camera belongs to"
-msgstr ""
+msgstr "a mozgás interfész felhasználója, hogy ez a kamera tartozik"
 
 #: motioneye/templates/main.html:719
 #, fuzzy
@@ -1644,8 +1655,9 @@ msgid "ekz. 587"
 msgstr "pl. 587"
 
 #: motioneye/templates/main.html:1052
+#, fuzzy
 msgid "the port of your SMTP server: usually 465 for TLS, 587 for STARTTLS, and 25 without encryption; e.g. Gmail accepts 465 with TLS and 587 with STARTTLS"
-msgstr ""
+msgstr "az SMTP-modellek portja: egy 465-ös TLS, 587-es STARTTTLS és 25 titkosítás nélkül; pl. a Gmail 465-et fogad el a TLS-sel és 587-es STARTTTLS-sel"
 
 #: motioneye/templates/main.html:1055
 #, fuzzy
@@ -1668,8 +1680,9 @@ msgid "SMTP Pasvorto"
 msgstr "SMTP jelszó"
 
 #: motioneye/templates/main.html:1062
+#, fuzzy
 msgid "your SMTP account password; for Gmail, use an app password from your Google account, as Gmail refuses the account password itself"
-msgstr ""
+msgstr "az SMTP-fiókja jelszavát; a Gmail számára használjon egy alkalmazásjelszót a Google-fiókjából, mivel a Gmail maga irányítja a fiókjelszót"
 
 #: motioneye/templates/main.html:1065
 #, fuzzy
@@ -1687,16 +1700,19 @@ msgid "Agordi kutimon De adreso, se via SMTP-servo postulas unu (la unua destina
 msgstr "Agordi szokás Ha az SMTP szolgáltatása egyet igényel (az első destine e-mail címet akkor használjuk, ha üres marad)."
 
 #: motioneye/templates/main.html:1070
+#, fuzzy
 msgid "Encryption"
-msgstr ""
+msgstr "Titkosítás"
 
 #: motioneye/templates/main.html:1073
+#, fuzzy
 msgid "none"
-msgstr ""
+msgstr "nem"
 
 #: motioneye/templates/main.html:1078
+#, fuzzy
 msgid "how the connection to your SMTP server is encrypted: TLS encrypts it from the start (usually port 465), STARTTLS connects unencrypted and then switches to encryption (usually port 587); choose what your provider names"
-msgstr ""
+msgstr "hogyan titkosítja az Anyagot az SMTP-modelljeidhez: a TLS titkosítja a kiindulótól (Compliance for 465), a STARTTTLS összekapcsolja a titkosítást, majd átkapcsolja a titkosítást (587); válassza ki, hogy mi a kedvenc neveid"
 
 #: motioneye/templates/main.html:1086
 #, fuzzy
@@ -1759,12 +1775,14 @@ msgid "Kreu novan babilejon al id_chatbot (@id_chatbot) kaj elektu starti. La ba
 msgstr "Hozzon létre egy új csevegést az id_chatbot-hoz, és válassza ki a kezdést. A szükséges szám erre a chat."
 
 #: motioneye/templates/main.html:1114
+#, fuzzy
 msgid "Topic ID (optional)"
-msgstr ""
+msgstr "Topic ID (opcionális)"
 
 #: motioneye/templates/main.html:1116
+#, fuzzy
 msgid "Leave blank for General or for chats without topics. For another topic, copy its link from the topic list and enter the last number (for example, 42 in t.me/c/123456789/42)."
-msgstr ""
+msgstr "Hagyja fehér általános vagy beszélgetés nélkül. Egy másik területre másolja az igazságlistát, és eltemeti az utolsó számot (például 42 a t.me/c/123456789/42)."
 
 #: motioneye/templates/main.html:1119
 #, fuzzy
@@ -1777,20 +1795,24 @@ msgid "difinas la bildan serĉtempan intervalon por krei telegramajn aldonojn (p
 msgstr "meghatározza a képkeresési időtartományt a kábel-kiegészítők létrehozásához (a magas értékek több képet generálnak, amelyek növelték a rekonnáci késleltetést); a kép adalékanyagok megelőzése érdekében 0-at kell kombinálni; lehetővé kell tennie a képek lebontását is ehhez a munkához; ezzel a számmal akar játszani, amíg a képet elküldik. Jó kezdeti szám 30, ha kombinálja az állomásos képeket egy képmozgásra. Szabványos mozgáshoz ez sokkal alacsonyabb."
 
 #: motioneye/templates/main.html:1124
+#, fuzzy
 msgid "Send the text first"
-msgstr ""
+msgstr "Küldje el a szöveget először"
 
 #: motioneye/templates/main.html:1126
+#, fuzzy
 msgid "send the message as soon as motion is detected, and the pictures afterwards as replies to it; otherwise the whole notification waits for the pictures"
-msgstr ""
+msgstr "az üzenet küldése, amint mozgás van, és a képhéja ellenzi; az egész megjegyzés várható lesz a képekért"
 
 #: motioneye/templates/main.html:1129
+#, fuzzy
 msgid "Send Movies"
-msgstr ""
+msgstr "Küldj filmeket"
 
 #: motioneye/templates/main.html:1131
+#, fuzzy
 msgid "send each movie when its recording ends, as a video of at most 50 MB, the most a bot can send; larger movies are not sent"
-msgstr ""
+msgstr "minden film küldése, amikor felvétele véget ér, a legtöbb 50 MB videójaként a legtöbb bot postázhat; egy nagyobb tőzsdei értelem"
 
 #: motioneye/templates/main.html:1134
 #, fuzzy

@@ -13,7 +13,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-17 02:12+0000\n"
-"PO-Revision-Date: 2026-10-13 14:51+0000\n"
+"PO-Revision-Date: 2026-12-18 05:51+0000\n"
 "Last-Translator: LibreTranslate <noreply-mt-libretranslate@weblate.org>\n"
 "Language-Team: Turkish <https://hosted.weblate.org/projects/motioneye-project/motioneye-javascript/tr/>\n"
 "Language: tr\n"
@@ -21,7 +21,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: l10n/v4l2.js:4
 msgid "Auto Exposure"
@@ -120,28 +120,34 @@ msgid "An error occurred. Refreshing is recommended."
 msgstr "Bir hata oluştu. Yenilemeniz tavsiye edilir."
 
 #: motioneye/static/js/main.js:415
+#, fuzzy
 msgid "The browser did not open a new tab. Allow pop-ups for this page and try again."
-msgstr ""
+msgstr "Kahverengi yeni bir sekme açmadı. Bu sayfa için pop-up izin verin ve tekrar deneyin."
 
 #: motioneye/static/js/main.js:442
+#, fuzzy
 msgid "Sign in to Google in the new tab, and allow access."
-msgstr ""
+msgstr "Google'da yeni sekmede oturum açın ve erişime izin verin."
 
 #: motioneye/static/js/main.js:443
+#, fuzzy
 msgid "The tab then shows a page that cannot be loaded, at an address starting with http://127.0.0.1/. This is expected."
-msgstr ""
+msgstr "Sekme, çift yüklenen bir sayfayı http ile başlayan bir adrese gösterir: //127.0.0.1/. Bu bir garson."
 
 #: motioneye/static/js/main.js:444
+#, fuzzy
 msgid "Copy the whole address from the address bar of that tab, and paste it as the authorization key."
-msgstr ""
+msgstr "Bu sekmenin adres çubuğundan tüm adresi kopyalayın ve belirleyici anahtar olarak onu yapıştırın."
 
 #: motioneye/static/js/main.js:450
+#, fuzzy
 msgid "Testing the upload with the new key replaces the current Google authorization, even before the settings are applied."
-msgstr ""
+msgstr "Mevcut Google Windows ile yüklemeyi test edin, çerçeveden önce bile."
 
 #: motioneye/static/js/main.js:454
+#, fuzzy
 msgid "Obtaining the key from Google"
-msgstr ""
+msgstr "Google'ın anahtarı"
 
 #: motioneye/static/js/main.js:510
 msgid "specialaj signoj ne rajtas en pasvorto"
@@ -190,20 +196,23 @@ msgid "enigu liston de koma apartaj validaj retpoŝtadresoj"
 msgstr "koma'nın ayrı geçerli e-posta adreslerinin bir listesini girin"
 
 #: motioneye/static/js/main.js:590
+#, fuzzy
 msgid "Leave the Topic ID blank to send to General."
-msgstr ""
+msgstr "General'e göndermek için Topic ID beyazını bırakın."
 
 #: motioneye/static/js/main.js:593
+#, fuzzy
 msgid "Enter the numeric ID from the topic link."
-msgstr ""
+msgstr "Gerçek oluktan sayısal kimlik girin."
 
 #: motioneye/static/js/main.js:599
 msgid "specialaj signoj ne rajtas en dosiernomo"
 msgstr "dosya adında özel karakterlere izin verilmez"
 
 #: motioneye/static/js/main.js:606
+#, fuzzy
 msgid "The encryption key must be 32 bytes in base64, as made by \"openssl rand 32 | base64\""
-msgstr ""
+msgstr "Şifre anahtarı temel 64'te 32 tane olmalıdır, çünkü \"opens eşi rim 32 | Base64\" tarafından yapılır"
 
 #: motioneye/static/js/main.js:633
 msgid "enigu validan valoron"
@@ -297,68 +306,84 @@ msgid "Ĉu forigi kameraon "
 msgstr "Kamerayı sil "
 
 #: motioneye/static/js/main.js:2892 motioneye/static/js/main.js:2933
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Name"
 
 #: motioneye/static/js/main.js:2894
+#, fuzzy
 msgid "what the key is for, such as Home Assistant"
-msgstr ""
+msgstr "anahtar ne için, Home Asistan gibi"
 
 #: motioneye/static/js/main.js:2897 motioneye/static/js/main.js:2934
+#, fuzzy
 msgid "Acts as"
-msgstr ""
+msgstr "Acts as"
 
 #: motioneye/static/js/main.js:2899 motioneye/static/js/main.js:2945
+#, fuzzy
 msgid "Surveillance"
-msgstr ""
+msgstr "Surveillance"
 
 #: motioneye/static/js/main.js:2900 motioneye/static/js/main.js:2945
+#, fuzzy
 msgid "Admin"
-msgstr ""
+msgstr "Admin"
 
 #: motioneye/static/js/main.js:2902
+#, fuzzy
 msgid "A key can do what this user can do. Treat an admin key like the admin password."
-msgstr ""
+msgstr "Bir anahtar bu kullanıcının yapabileceği şeyi yapabilir. Takmir parola gibi çok başarılı bir anahtar."
 
 #: motioneye/static/js/main.js:2906
+#, fuzzy
 msgid "Add Key"
-msgstr ""
+msgstr "Keyife eklendi"
 
 #: motioneye/static/js/main.js:2917
+#, fuzzy
 msgid "never"
-msgstr ""
+msgstr "never"
 
 #: motioneye/static/js/main.js:2928
+#, fuzzy
 msgid "No API keys yet."
-msgstr ""
+msgstr "API anahtarları yok."
 
 #: motioneye/static/js/main.js:2935
+#, fuzzy
 msgid "Ends in"
-msgstr ""
+msgstr "Ends in Ends in Ends"
 
 #: motioneye/static/js/main.js:2936
+#, fuzzy
 msgid "Last used"
-msgstr ""
+msgstr "Son kullanılan"
 
 #: motioneye/static/js/main.js:2942
+#, fuzzy
 msgid "Revoke"
-msgstr ""
+msgstr "Revoking"
 
 #: motioneye/static/js/main.js:2949
+#, fuzzy
 msgid "Revoke this key? Anything using it will stop working."
-msgstr ""
+msgstr "Bu anahtarı arayın mı? Çalışmayı durdurmak kolaydır."
 
 #: motioneye/static/js/main.js:2984
+#, fuzzy
 msgid "Copy the key now: it will not be shown again. Send it as \"Authorization: Bearer <key>\", or as the password of HTTP basic auth."
-msgstr ""
+msgstr "Şimdi anahtarı kopyalayın: Tekrar çözülmeyecek. Onu \"Yazdırma: Ayıer <key\" veya HTTP temel auth şifresi olarak gönderin."
 
 #: motioneye/static/js/main.js:2987
+#, fuzzy
 msgid "New API Key"
-msgstr ""
+msgstr "Yeni API Anahtar"
 
 #: motioneye/static/js/main.js:3017
+#, fuzzy
 msgid "API Keys"
-msgstr ""
+msgstr "Anahtarlar"
 
 #: motioneye/static/js/main.js:3028
 msgid "Rezerva dosiero"
@@ -455,12 +480,14 @@ msgid "Pasvorto"
 msgstr "Şifre"
 
 #: motioneye/static/js/main.js:3696
+#, fuzzy
 msgid "Remember me"
-msgstr ""
+msgstr "Beni hatırla beni"
 
 #: motioneye/static/js/main.js:3698
+#, fuzzy
 msgid "keeps you logged in after the browser is closed: for 24 hours as the admin, for 30 days as the surveillance user"
-msgstr ""
+msgstr "kahverengi ayakta kaldıktan sonra giriş yapın: yönetici olarak 24 saat boyunca güven kullanıcısı olarak 30 gün boyunca"
 
 #: motioneye/static/js/main.js:3712
 msgid "Please login to continue."
@@ -488,8 +515,9 @@ msgid "Login failed."
 msgstr "Giriş başarısız."
 
 #: motioneye/static/js/main.js:3782
+#, fuzzy
 msgid "Too many failed login attempts. Try again in %(seconds)s s."
-msgstr ""
+msgstr "Yaşayan birçok insan var. Tekrar deneyin % (saniyeler)."
 
 #: motioneye/static/js/main.js:3816
 msgid "Vi abortis la filmeton."
@@ -601,12 +629,14 @@ msgstr "gerekli, URL'nin şifresi"
 
 #: motioneye/static/js/main.js:4063 motioneye/static/js/main.js:4073
 #: motioneye/static/js/main.js:4428
+#, fuzzy
 msgid "Verify certificate"
-msgstr ""
+msgstr "Sertifika Doğrulama Sertifikası"
 
 #: motioneye/static/js/main.js:4065
+#, fuzzy
 msgid "check the camera's TLS certificate against the trusted authorities of this system when it is tested here; turn this off only for a camera with a self-signed certificate that you trust; the test is then still encrypted, but the camera is not authenticated; this is not saved, it applies to the test in this dialog only"
-msgstr ""
+msgstr "kameranın TLS sertifikasını burada planlandığında bu sistemin kararlarına karşı kontrol edin; bu sadece güvenebileceğiniz bir kamera için bırakın; test daha sonra hala şifreleniyor, ancak kamera kurtarılmıyor; bu sadece test için harmonik değil, bu diyalogda sadece bir kamera için"
 
 #: motioneye/static/js/main.js:4068 motioneye/static/js/main.js:4423
 msgid "Remote Secret"
@@ -621,8 +651,9 @@ msgid "the client secret of the remote motionEye server. Find this value in the 
 msgstr "uzak motionEye sunucusunun istemci sırrı. Bu değeri uzak sunucunun genel ayarlarındaki İstemci Sırrı alanında bulunuz."
 
 #: motioneye/static/js/main.js:4075 motioneye/static/js/main.js:4430
+#, fuzzy
 msgid "check the remote motionEye's TLS certificate against the trusted authorities of this system; turn this off only for a remote with a self-signed certificate that you trust; the connection is then still encrypted, but the remote is not authenticated"
-msgstr ""
+msgstr "uzak hareket Eye'ın TLS sertifikasını bu sistemin yasama otoritelerine karşı kontrol edin; bu sadece güvendiğiniz bir öz imzalı sertifika ile uzak durun; özellikler hala şifrelenir, ancak uzaktan gerçekleştirilebilir"
 
 #: motioneye/static/js/main.js:4078
 msgid "Kamerao"
@@ -790,20 +821,24 @@ msgid "preni instantaron"
 msgstr "örnek al"
 
 #: motioneye/static/js/main.js:5076 motioneye/static/js/main.js:5458
+#, fuzzy
 msgid "start a motion event"
-msgstr ""
+msgstr "bir hareket olayı başlatma"
 
 #: motioneye/static/js/main.js:5077 motioneye/static/js/main.js:5464
+#, fuzzy
 msgid "pause motion detection"
-msgstr ""
+msgstr "kategori hareket resmi"
 
 #: motioneye/static/js/main.js:5453
+#, fuzzy
 msgid "stop the motion event"
-msgstr ""
+msgstr "hareket olayını durdurun"
 
 #: motioneye/static/js/main.js:5468
+#, fuzzy
 msgid "start motion detection"
-msgstr ""
+msgstr "bir hareket resmini başlatın"
 
 #: motioneye/static/js/main.js:5593
 msgid "Vi ankoraŭ ne agordis iun kameraon. Alklaku ĉi tie por aldoni unu ..."
