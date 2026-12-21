@@ -12,7 +12,7 @@ msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-02-17 02:12+0000\n"
-"PO-Revision-Date: 2026-11-02 23:57+0000\n"
+"PO-Revision-Date: 2026-12-17 22:55+0000\n"
 "Last-Translator: LibreTranslate <noreply-mt-libretranslate@weblate.org>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/motioneye-project/motioneye-python-texts/ko/>\n"
 "Language: ko\n"
@@ -20,7 +20,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.11.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "Generated-By: Babel 2.6.0\n"
 
 #: motioneye/cleanup.py:47
@@ -53,20 +53,24 @@ msgid "URLs are not allowed to contain caret ^, semicolon ;, or apostrophe '"
 msgstr "URL에는 캐럿(^) 기호, 세미콜론(;) 기호 또는 아포스트로피(')를 포함할 수 없습니다"
 
 #: motioneye/config.py:1203
+#, fuzzy
 msgid "The webhook HTTP method must be one of GET, POST, POSTf, POSTj, POSTt, PUT, PUTf, PUTj, or PUTt"
-msgstr ""
+msgstr "Webhook HTTP 메소드는 GET, POSTf, POST, POST, PUT, PUTf, PUT 또는 PUTt 중 하나이어야 합니다"
 
 #: motioneye/config.py:1206
+#, fuzzy
 msgid "Telegram topic IDs must be positive integers"
-msgstr ""
+msgstr "Telegram 이름 ID는 긍정적이어야 합니다"
 
 #: motioneye/config.py:1219
+#, fuzzy
 msgid "The encryption key must be 32 bytes in base64, as made by \"openssl rand 32 | base64\""
-msgstr ""
+msgstr "암호화 키는 base64에 32 바이트가 있어야 하며, \"opens threshold rim 32 | Base64\"에 의해 만들어져야 합니다"
 
 #: motioneye/config.py:1682
+#, fuzzy
 msgid "Leave the Telegram topic ID blank to send to General"
-msgstr ""
+msgstr "텔레그램 URL ID 흰색을 일반으로 보내기"
 
 #: motioneye/server.py:240
 msgid "interrompa signalo ricevita, fermanta …"
@@ -260,16 +264,19 @@ msgid "Auto-generated secret for this motionEye server. Copy this value into the
 msgstr "이 모션 아이에 대한 자동 생성 된 비밀. 다른 모션 아이 모델에 원격 카메라로 전달을 기여할 때 원격 비밀 필드에이 값을 복사합니다."
 
 #: motioneye/templates/main.html:141
+#, fuzzy
 msgid "API Keys"
-msgstr ""
+msgstr "키"
 
 #: motioneye/templates/main.html:142
+#, fuzzy
 msgid "Manage"
-msgstr ""
+msgstr "계정 관리"
 
 #: motioneye/templates/main.html:143
+#, fuzzy
 msgid "keys that let scripts and integrations, such as Home Assistant, use the HTTP API without logging in"
-msgstr ""
+msgstr "home Assistant와 같은 스크립트 및 통합을 할 수있는 키는 로그인하지 않고 HTTP API를 사용합니다"
 
 #: motioneye/templates/main.html:149
 msgid "motionEye Versio"
@@ -478,12 +485,14 @@ msgid "Alklaku ĉi tiun butonon por malplenigi la nunan maskon."
 msgstr "이 버튼을 클릭하여 현재 마스크를 비우십시오."
 
 #: motioneye/templates/main.html:297 motioneye/templates/main.html:992
+#, fuzzy
 msgid "Invert Mask"
-msgstr ""
+msgstr "Invert 마스크"
 
 #: motioneye/templates/main.html:298 motioneye/templates/main.html:993
+#, fuzzy
 msgid "click this button to invert the current mask: masked areas become free and free areas masked"
-msgstr ""
+msgstr "현재 마스크를 삽입하려면이 버튼을 클릭하십시오 : 마스크 영역은 무료 및 무료 영역을 마스크"
 
 #: motioneye/templates/main.html:304
 msgid "Ekstraj Elektoj"
@@ -992,12 +1001,14 @@ msgid "URL kiu provizas minimuman HTML-dokumenton enhavantan la kameraan kadron,
 msgstr "임베딩할 수 있도록 카메라 프레임을 포함한 간결한(minimal) HTML 문서 URL"
 
 #: motioneye/templates/main.html:709
+#, fuzzy
 msgid "Remote motionEye UI"
-msgstr ""
+msgstr "먼 동의 눈 UI"
 
 #: motioneye/templates/main.html:712
+#, fuzzy
 msgid "opens the user interface of the motionEye that this camera belongs to"
-msgstr ""
+msgstr "이 카메라가 속한 모션 아이의 인터페이스 사용자"
 
 #: motioneye/templates/main.html:719
 msgid "Ebligu ĉi tion, se vi volas kapti statika bildojn."
@@ -1438,8 +1449,9 @@ msgid "ekz. 587"
 msgstr "예를 들어 587"
 
 #: motioneye/templates/main.html:1052
+#, fuzzy
 msgid "the port of your SMTP server: usually 465 for TLS, 587 for STARTTLS, and 25 without encryption; e.g. Gmail accepts 465 with TLS and 587 with STARTTLS"
-msgstr ""
+msgstr "sMTP 모델의 포트 : TLS에 대한 465, STARTTLS에 대한 587, 암호화없이 25; 예. Gmail은 STARTTLS와 587 TLS와 465을 받아들입니다"
 
 #: motioneye/templates/main.html:1055
 msgid "SMTP-Konto"
@@ -1458,8 +1470,9 @@ msgid "SMTP Pasvorto"
 msgstr "SMTP 비밀번호"
 
 #: motioneye/templates/main.html:1062
+#, fuzzy
 msgid "your SMTP account password; for Gmail, use an app password from your Google account, as Gmail refuses the account password itself"
-msgstr ""
+msgstr "sMTP 계정 암호; Gmail의 경우 Google 계정에서 앱 암호를 사용하십시오. Gmail은 계정 암호 자체를 안내합니다"
 
 #: motioneye/templates/main.html:1065
 msgid "De adreso"
@@ -1474,16 +1487,19 @@ msgid "Agordi kutimon De adreso, se via SMTP-servo postulas unu (la unua destina
 msgstr "SMTP 서비스에 하나가 필요한 경우 사용자 정의 주소 구성 (첫 번째 대상 이메일 주소가 비어 있으면 사용됩니다)."
 
 #: motioneye/templates/main.html:1070
+#, fuzzy
 msgid "Encryption"
-msgstr ""
+msgstr "암호화"
 
 #: motioneye/templates/main.html:1073
+#, fuzzy
 msgid "none"
-msgstr ""
+msgstr "이름 *"
 
 #: motioneye/templates/main.html:1078
+#, fuzzy
 msgid "how the connection to your SMTP server is encrypted: TLS encrypts it from the start (usually port 465), STARTTLS connects unencrypted and then switches to encryption (usually port 587); choose what your provider names"
-msgstr ""
+msgstr "sMTP 모델에 재료가 암호화 된 방법 : TLS는 시작 (Compliance for 465)에서 암호화를 암호화하고 암호화 (Figureport 587)로 전환합니다. 좋아하는 이름을 선택하십시오"
 
 #: motioneye/templates/main.html:1086
 msgid "Aldonitaj bildoj tempo-intervalo"
@@ -1534,12 +1550,14 @@ msgid "Kreu novan babilejon al id_chatbot (@id_chatbot) kaj elektu starti. La ba
 msgstr "id_chatbot (@id_chatbot)과 새 채팅을하고 시작을 선택하십시오. 채팅은이 필드에 필요한 번호를 반환합니다."
 
 #: motioneye/templates/main.html:1114
+#, fuzzy
 msgid "Topic ID (optional)"
-msgstr ""
+msgstr "(선택) 주제 ID"
 
 #: motioneye/templates/main.html:1116
+#, fuzzy
 msgid "Leave blank for General or for chats without topics. For another topic, copy its link from the topic list and enter the last number (for example, 42 in t.me/c/123456789/42)."
-msgstr ""
+msgstr "일반 또는 토론없이 채팅을위한 흰색을 남겨. 다른 도메인의 경우 진실 목록에서 그 홈을 복사하고 마지막 번호를 버리십시오 (예를 들어, 42 t.me/c/123456789/42)."
 
 #: motioneye/templates/main.html:1119
 msgid "Alkroĉitaj Bildoj Tempo"
@@ -1550,20 +1568,24 @@ msgid "difinas la bildan serĉtempan intervalon por krei telegramajn aldonojn (p
 msgstr "이미지 검색 -타임 간격을 정의하여 전보 추가를 생성합니다 (높은 값은 알림 지연 증가를 희생하여 더 많은 이미지를 생성). 이미지 추가 -ons를 방지하려면 0으로 설정하십시오. 또한 작동하도록 고정 이미지를 활성화해야합니다. 사진이 전송 될 때 까지이 번호로 플레이하고 싶을 것입니다. 고정 이미지를 하나의 이미지 모션 트리거로 설정하면 좋은 시작 번호는 30입니다. 트리거 된 표준 운동의 경우 훨씬 더 낮게 설정하십시오."
 
 #: motioneye/templates/main.html:1124
+#, fuzzy
 msgid "Send the text first"
-msgstr ""
+msgstr "텍스트를 먼저"
 
 #: motioneye/templates/main.html:1126
+#, fuzzy
 msgid "send the message as soon as motion is detected, and the pictures afterwards as replies to it; otherwise the whole notification waits for the pictures"
-msgstr ""
+msgstr "메시지를 곧 모션으로 전송하는 것은 모션이며, 이미지가 그와 반대합니다. 전체 메모는 이미지를 기대할 것입니다"
 
 #: motioneye/templates/main.html:1129
+#, fuzzy
 msgid "Send Movies"
-msgstr ""
+msgstr "관련 동영상"
 
 #: motioneye/templates/main.html:1131
+#, fuzzy
 msgid "send each movie when its recording ends, as a video of at most 50 MB, the most a bot can send; larger movies are not sent"
-msgstr ""
+msgstr "녹화가 끝날 때 각 영화를 전송, 대부분의 50 MB의 비디오로, 대부분의 봇은 메일을 보낼 수 있습니다; 더 큰 재고 주의 감"
 
 #: motioneye/templates/main.html:1134
 msgid "API-Informoj"

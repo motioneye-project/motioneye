@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-17 02:12+0000\n"
-"PO-Revision-Date: 2026-11-02 23:57+0000\n"
+"PO-Revision-Date: 2026-12-17 22:51+0000\n"
 "Last-Translator: LibreTranslate <noreply-mt-libretranslate@weblate.org>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/motioneye-project/motioneye-javascript/hi/>\n"
 "Language: hi\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.11.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: l10n/v4l2.js:4
 #, fuzzy
@@ -142,8 +142,9 @@ msgid "An error occurred. Refreshing is recommended."
 msgstr "Annuendo. ताज़ा अभिनेता।।"
 
 #: motioneye/static/js/main.js:415
+#, fuzzy
 msgid "The browser did not open a new tab. Allow pop-ups for this page and try again."
-msgstr ""
+msgstr "ब्राउन ने एक नया टैब नहीं खोला। इस पृष्ठ के लिए पॉप-अप की अनुमति दें और फिर से कोशिश करें।।"
 
 #: motioneye/static/js/main.js:442
 #, fuzzy
@@ -218,20 +219,23 @@ msgid "enigu liston de koma apartaj validaj retpoŝtadresoj"
 msgstr "अल्पविराम से अलग किए गए मान्य ईमेल एड्रेसेस की एक सूची दर्ज करें"
 
 #: motioneye/static/js/main.js:590
+#, fuzzy
 msgid "Leave the Topic ID blank to send to General."
-msgstr ""
+msgstr "सामान्य को भेजने के लिए टॉपिक आईडी व्हाइट छोड़ दें।।"
 
 #: motioneye/static/js/main.js:593
+#, fuzzy
 msgid "Enter the numeric ID from the topic link."
-msgstr ""
+msgstr "सत्य नाली से संख्यात्मक आईडी दर्ज करें।।"
 
 #: motioneye/static/js/main.js:599
 msgid "specialaj signoj ne rajtas en dosiernomo"
 msgstr "फ़ाइल नाम में विशेष वर्णों की अनुमति नहीं है"
 
 #: motioneye/static/js/main.js:606
+#, fuzzy
 msgid "The encryption key must be 32 bytes in base64, as made by \"openssl rand 32 | base64\""
-msgstr ""
+msgstr "एन्क्रिप्शन कुंजी बेस 64 में 32 बाइट्स होना चाहिए, जैसा कि \"opens थ्रेसहोल्ड रिम 32  Base64\" द्वारा बनाया गया है।"
 
 #: motioneye/static/js/main.js:633
 msgid "enigu validan valoron"
@@ -343,68 +347,84 @@ msgid "Ĉu forigi kameraon "
 msgstr "कैमरा निकाल सकते हैं "
 
 #: motioneye/static/js/main.js:2892 motioneye/static/js/main.js:2933
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "नाम"
 
 #: motioneye/static/js/main.js:2894
+#, fuzzy
 msgid "what the key is for, such as Home Assistant"
-msgstr ""
+msgstr "क्या है, जैसे कि गृह सहायक"
 
 #: motioneye/static/js/main.js:2897 motioneye/static/js/main.js:2934
+#, fuzzy
 msgid "Acts as"
-msgstr ""
+msgstr "अधिनियम"
 
 #: motioneye/static/js/main.js:2899 motioneye/static/js/main.js:2945
+#, fuzzy
 msgid "Surveillance"
-msgstr ""
+msgstr "निगरानी"
 
 #: motioneye/static/js/main.js:2900 motioneye/static/js/main.js:2945
+#, fuzzy
 msgid "Admin"
-msgstr ""
+msgstr "व्यवस्थापक"
 
 #: motioneye/static/js/main.js:2902
+#, fuzzy
 msgid "A key can do what this user can do. Treat an admin key like the admin password."
-msgstr ""
+msgstr "क्या यह उपयोगकर्ता कर सकता है? बहुत सफल कुंजी जैसे एडमिरिंग पासवर्ड।।"
 
 #: motioneye/static/js/main.js:2906
+#, fuzzy
 msgid "Add Key"
-msgstr ""
+msgstr "कुंजी में जोड़ा गया"
 
 #: motioneye/static/js/main.js:2917
+#, fuzzy
 msgid "never"
-msgstr ""
+msgstr "कभी नहीं"
 
 #: motioneye/static/js/main.js:2928
+#, fuzzy
 msgid "No API keys yet."
-msgstr ""
+msgstr "कोई एपीआई कुंजी नहीं।।"
 
 #: motioneye/static/js/main.js:2935
+#, fuzzy
 msgid "Ends in"
-msgstr ""
+msgstr "अंत"
 
 #: motioneye/static/js/main.js:2936
+#, fuzzy
 msgid "Last used"
-msgstr ""
+msgstr "इस्तेमाल किया"
 
 #: motioneye/static/js/main.js:2942
+#, fuzzy
 msgid "Revoke"
-msgstr ""
+msgstr "रिवोकिंग"
 
 #: motioneye/static/js/main.js:2949
+#, fuzzy
 msgid "Revoke this key? Anything using it will stop working."
-msgstr ""
+msgstr "इस कुंजी को बुलाओ? काम करना बंद करना आसान है।।"
 
 #: motioneye/static/js/main.js:2984
+#, fuzzy
 msgid "Copy the key now: it will not be shown again. Send it as \"Authorization: Bearer <key>\", or as the password of HTTP basic auth."
-msgstr ""
+msgstr "अब कुंजी कॉपी करें: इसे फिर से हल नहीं किया जाएगा। इसे \"Authorization: Bearer <key\", या HTTP बुनियादी auth के पासवर्ड के रूप में भेजें।।"
 
 #: motioneye/static/js/main.js:2987
+#, fuzzy
 msgid "New API Key"
-msgstr ""
+msgstr "नई एपीआई कुंजी"
 
 #: motioneye/static/js/main.js:3017
+#, fuzzy
 msgid "API Keys"
-msgstr ""
+msgstr "कुंजी"
 
 #: motioneye/static/js/main.js:3028
 #, fuzzy
@@ -524,12 +544,14 @@ msgid "Pasvorto"
 msgstr "पासवर्ड"
 
 #: motioneye/static/js/main.js:3696
+#, fuzzy
 msgid "Remember me"
-msgstr ""
+msgstr "मुझे याद रखें"
 
 #: motioneye/static/js/main.js:3698
+#, fuzzy
 msgid "keeps you logged in after the browser is closed: for 24 hours as the admin, for 30 days as the surveillance user"
-msgstr ""
+msgstr "आपको भूरे रंग के रहने के बाद लॉग इन रखें: 24 घंटे के लिए व्यवस्थापक के रूप में, 30 दिनों के लिए ट्रस्ट उपयोगकर्ता के रूप में"
 
 #: motioneye/static/js/main.js:3712
 #, fuzzy
@@ -709,8 +731,9 @@ msgid "Verify certificate"
 msgstr "प्रमाणपत्र सत्यापित करें"
 
 #: motioneye/static/js/main.js:4065
+#, fuzzy
 msgid "check the camera's TLS certificate against the trusted authorities of this system when it is tested here; turn this off only for a camera with a self-signed certificate that you trust; the test is then still encrypted, but the camera is not authenticated; this is not saved, it applies to the test in this dialog only"
-msgstr ""
+msgstr "इस प्रणाली के निर्धारण के खिलाफ कैमरे के टीएलएस प्रमाण पत्र की जांच करें जब यह यहां की योजना बना रहा है; इसे केवल एक कैमरा के लिए बंद करें, जिसमें एक स्वयं-सिग्न प्रमाण पत्र है, जिस पर आप भरोसा करते हैं; परीक्षण अभी भी एन्क्रिप्टेड है, लेकिन कैमरा को प्रमाणित नहीं किया गया है; यह बचाया नहीं गया है, इस संवाद में परीक्षण के लिए इसका हार्मोनिक केवल"
 
 #: motioneye/static/js/main.js:4068 motioneye/static/js/main.js:4423
 #, fuzzy
