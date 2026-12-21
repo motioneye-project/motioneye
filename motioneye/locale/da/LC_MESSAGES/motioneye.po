@@ -11,7 +11,7 @@ msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-02-17 02:12+0000\n"
-"PO-Revision-Date: 2026-11-20 05:51+0000\n"
+"PO-Revision-Date: 2026-12-18 05:52+0000\n"
 "Last-Translator: LibreTranslate <noreply-mt-libretranslate@weblate.org>\n"
 "Language-Team: Danish <https://hosted.weblate.org/projects/motioneye-project/motioneye-python-texts/da/>\n"
 "Language: da\n"
@@ -19,7 +19,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "Generated-By: Babel 2.17.0\n"
 
 #: motioneye/cleanup.py:47
@@ -47,20 +47,24 @@ msgid "URLs are not allowed to contain caret ^, semicolon ;, or apostrophe '"
 msgstr "URL'er må ikke indeholde cirkumfleks ^, semikolon ; eller apostroffer '"
 
 #: motioneye/config.py:1203
+#, fuzzy
 msgid "The webhook HTTP method must be one of GET, POST, POSTf, POSTj, POSTt, PUT, PUTf, PUTj, or PUTt"
-msgstr ""
+msgstr "Webhook HTTP-metoden skal være en af GET, POSTf, POST, POST, PUT, PUTf, PUT eller PUTt"
 
 #: motioneye/config.py:1206
+#, fuzzy
 msgid "Telegram topic IDs must be positive integers"
-msgstr ""
+msgstr "Email ID'er skal være positive"
 
 #: motioneye/config.py:1219
+#, fuzzy
 msgid "The encryption key must be 32 bytes in base64, as made by \"openssl rand 32 | base64\""
-msgstr ""
+msgstr "Krypteringstasten skal være 32 bytes i base64, som lavet af \"åbner tærskel 32 | Base64\""
 
 #: motioneye/config.py:1682
+#, fuzzy
 msgid "Leave the Telegram topic ID blank to send to General"
-msgstr ""
+msgstr "Efterlad URL-id-id'en hvid for at sende til general"
 
 #: motioneye/server.py:240
 msgid "interrompa signalo ricevita, fermanta …"
@@ -250,16 +254,19 @@ msgid "Auto-generated secret for this motionEye server. Copy this value into the
 msgstr "Automatisk genereret secret-nøgle til denne motionEye server. Kopiér denne værdi ind i feltet \"Fjern secret-nøgle\", når du tilføjer denne server som et fjernkamera på en anden motionEye server."
 
 #: motioneye/templates/main.html:141
+#, fuzzy
 msgid "API Keys"
-msgstr ""
+msgstr "The Keys"
 
 #: motioneye/templates/main.html:142
+#, fuzzy
 msgid "Manage"
-msgstr ""
+msgstr "Administrer"
 
 #: motioneye/templates/main.html:143
+#, fuzzy
 msgid "keys that let scripts and integrations, such as Home Assistant, use the HTTP API without logging in"
-msgstr ""
+msgstr "taster, der lader scripts og integrationer, såsom Home Assistant, bruge HTTP API uden at logge ind"
 
 #: motioneye/templates/main.html:149
 msgid "motionEye Versio"
@@ -468,12 +475,14 @@ msgid "Alklaku ĉi tiun butonon por malplenigi la nunan maskon."
 msgstr "Klik på denne knap for at fjerne den aktuelle maske."
 
 #: motioneye/templates/main.html:297 motioneye/templates/main.html:992
+#, fuzzy
 msgid "Invert Mask"
-msgstr ""
+msgstr "Invert Mask"
 
 #: motioneye/templates/main.html:298 motioneye/templates/main.html:993
+#, fuzzy
 msgid "click this button to invert the current mask: masked areas become free and free areas masked"
-msgstr ""
+msgstr "klik på denne knap for at fjerne den aktuelle maske: maskerede områder gør gratis og gratis områder maskeret"
 
 #: motioneye/templates/main.html:304
 msgid "Ekstraj Elektoj"
@@ -1055,12 +1064,14 @@ msgid "URL kiu provizas minimuman HTML-dokumenton enhavantan la kameraan kadron,
 msgstr "URL, der giver et minimum HTML-dokument, der indeholder kameraets rammer, klar til at blive indsat"
 
 #: motioneye/templates/main.html:709
+#, fuzzy
 msgid "Remote motionEye UI"
-msgstr ""
+msgstr "Fjern bevægelse Eye UI"
 
 #: motioneye/templates/main.html:712
+#, fuzzy
 msgid "opens the user interface of the motionEye that this camera belongs to"
-msgstr ""
+msgstr "brugergrænsefladen i bevægelsesøjet, at dette kamera tilhører"
 
 #: motioneye/templates/main.html:719
 #, fuzzy
@@ -1600,8 +1611,9 @@ msgid "ekz. 587"
 msgstr "fx 587"
 
 #: motioneye/templates/main.html:1052
+#, fuzzy
 msgid "the port of your SMTP server: usually 465 for TLS, 587 for STARTTLS, and 25 without encryption; e.g. Gmail accepts 465 with TLS and 587 with STARTTLS"
-msgstr ""
+msgstr "porten af dine SMTP-modeller: en skriftlig 465 til TLS, 587 for STARTTLS og 25 uden kryptering; f.eks. Gmail accepterer 465 med TLS og 587 med STARTTLS"
 
 #: motioneye/templates/main.html:1055
 #, fuzzy
@@ -1624,8 +1636,9 @@ msgid "SMTP Pasvorto"
 msgstr "SMTP-adgangskode"
 
 #: motioneye/templates/main.html:1062
+#, fuzzy
 msgid "your SMTP account password; for Gmail, use an app password from your Google account, as Gmail refuses the account password itself"
-msgstr ""
+msgstr "din SMTP-kontoadgangskode; til Gmail skal du bruge en app-adgangskode fra din Google-konto, da Gmail guider adgangskoden selv"
 
 #: motioneye/templates/main.html:1065
 #, fuzzy
@@ -1643,16 +1656,19 @@ msgid "Agordi kutimon De adreso, se via SMTP-servo postulas unu (la unua destina
 msgstr "Agordi custom Hvis din SMTP-tjeneste kræver en (den første destine e-mailadresse vil blive brugt, hvis den er tomt)."
 
 #: motioneye/templates/main.html:1070
+#, fuzzy
 msgid "Encryption"
-msgstr ""
+msgstr "Kryptering"
 
 #: motioneye/templates/main.html:1073
+#, fuzzy
 msgid "none"
-msgstr ""
+msgstr "ingen"
 
 #: motioneye/templates/main.html:1078
+#, fuzzy
 msgid "how the connection to your SMTP server is encrypted: TLS encrypts it from the start (usually port 465), STARTTLS connects unencrypted and then switches to encryption (usually port 587); choose what your provider names"
-msgstr ""
+msgstr "hvordan materialet til dine SMTP-modeller er krypteret: TLS krypterer sin fra starten (Compliance for 465), STARTTLS forbinder ukrypteret og derefter skifter til kryptering (Figureport 587); vælg, hvad dine yndlingsnavne"
 
 #: motioneye/templates/main.html:1086
 #, fuzzy
@@ -1715,12 +1731,14 @@ msgid "Kreu novan babilejon al id_chatbot (@id_chatbot) kaj elektu starti. La ba
 msgstr "Opret en ny chat til id_chatbot og vælg for at starte. Det nødvendige antal for denne chat."
 
 #: motioneye/templates/main.html:1114
+#, fuzzy
 msgid "Topic ID (optional)"
-msgstr ""
+msgstr "Emne-id (valgfrit)"
 
 #: motioneye/templates/main.html:1116
+#, fuzzy
 msgid "Leave blank for General or for chats without topics. For another topic, copy its link from the topic list and enter the last number (for example, 42 in t.me/c/123456789/42)."
-msgstr ""
+msgstr "Efterlad hvid til generel eller for chats uden diskussion. For et andet domæne skal du kopiere dens rille fra sandhedens liste og begrave det sidste nummer (f.eks. 42 i t.me/c/123456789/42)."
 
 #: motioneye/templates/main.html:1119
 #, fuzzy
@@ -1733,20 +1751,24 @@ msgid "difinas la bildan serĉtempan intervalon por krei telegramajn aldonojn (p
 msgstr "definerer billedsøgningstidens rækkevidde for at skabe kabeltilskud (højre værdier genererer flere billeder, der koster en øget rekognoscering forsinkelse); for at kombinere 0 for at forhindre billedtilsætningsstoffer; du skal også aktivere Demoving Billeder til dette arbejde; du ønsker at spille med dette nummer, indtil billedet vil blive sendt. Godt indledende nummer er 30, hvis du kombinerer stationære billeder til en billedbevægelse udløst. For en standard bevægelse, sæt denne meget lavere."
 
 #: motioneye/templates/main.html:1124
+#, fuzzy
 msgid "Send the text first"
-msgstr ""
+msgstr "Send teksten først"
 
 #: motioneye/templates/main.html:1126
+#, fuzzy
 msgid "send the message as soon as motion is detected, and the pictures afterwards as replies to it; otherwise the whole notification waits for the pictures"
-msgstr ""
+msgstr "at sende beskeden så snart bevægelse er bevægelse, og billedskallen i modsætning til dens; hele note vil blive forventet for billederne"
 
 #: motioneye/templates/main.html:1129
+#, fuzzy
 msgid "Send Movies"
-msgstr ""
+msgstr "Send film"
 
 #: motioneye/templates/main.html:1131
+#, fuzzy
 msgid "send each movie when its recording ends, as a video of at most 50 MB, the most a bot can send; larger movies are not sent"
-msgstr ""
+msgstr "sende hver film, når optagelsen slutter, som en video på de fleste 50 MB, den mest en bot kan poste; en større note sans"
 
 #: motioneye/templates/main.html:1134
 #, fuzzy

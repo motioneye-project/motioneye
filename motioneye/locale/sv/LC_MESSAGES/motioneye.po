@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-02-17 02:12+0000\n"
-"PO-Revision-Date: 2026-11-24 12:11+0000\n"
+"PO-Revision-Date: 2026-12-20 22:56+0000\n"
 "Last-Translator: Daniel Nylander <yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/motioneye-project/motioneye-python-texts/sv/>\n"
 "Language: sv\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "Generated-By: Babel 2.11.0\n"
 
 #: motioneye/cleanup.py:47
@@ -51,19 +51,19 @@ msgstr "URL:er får inte innehålla cirkumflex ^, semikolon ; eller apostrof '"
 
 #: motioneye/config.py:1203
 msgid "The webhook HTTP method must be one of GET, POST, POSTf, POSTj, POSTt, PUT, PUTf, PUTj, or PUTt"
-msgstr ""
+msgstr "Webhookens HTTP-metod måste vara GET, POST, POSTf, POSTj, POSTt, PUT, PUTf, PUTj eller PUTt"
 
 #: motioneye/config.py:1206
 msgid "Telegram topic IDs must be positive integers"
-msgstr ""
+msgstr "Telegram-ämnes-ID:n måste vara positiva heltal"
 
 #: motioneye/config.py:1219
 msgid "The encryption key must be 32 bytes in base64, as made by \"openssl rand 32 | base64\""
-msgstr ""
+msgstr "Krypteringsnyckeln måste vara 32 byte i base64, som den som skapas med \"openssl rand 32 | base64\""
 
 #: motioneye/config.py:1682
 msgid "Leave the Telegram topic ID blank to send to General"
-msgstr ""
+msgstr "Lämna Telegram-ämnes-ID tomt för att skicka till Allmänt"
 
 #: motioneye/server.py:240
 msgid "interrompa signalo ricevita, fermanta …"
@@ -186,14 +186,12 @@ msgid "reduktas la efektivan rezolucion de ĉiuj fotiloj por ŝpari retan larĝa
 msgstr "Minskar den faktiska upplösningen för alla kameror för att spara nätverksbandbredd och trafik (fungerar inte med enkla MJPEG-kameror)"
 
 #: motioneye/templates/main.html:88
-#, fuzzy
 msgid "Enable Reordering"
-msgstr "Reordering"
+msgstr "Aktivera omordning"
 
 #: motioneye/templates/main.html:90
-#, fuzzy
 msgid "when enabled, you will be able to move cameras around in the live view to your preferred order"
-msgstr "när det är aktiverat kommer du att kunna gå före live-vyn till din måttliga order"
+msgstr "när detta är aktiverat kan du flytta kamerorna i livevyn till önskad ordning"
 
 #: motioneye/templates/main.html:96
 msgid "ĝeneralaj parametroj, komunaj al ĉiuj fotiloj"
@@ -254,15 +252,15 @@ msgstr "Automatiskt genererad hemlighet för den här motionEye-servern. Kopiera
 
 #: motioneye/templates/main.html:141
 msgid "API Keys"
-msgstr ""
+msgstr "API-nycklar"
 
 #: motioneye/templates/main.html:142
 msgid "Manage"
-msgstr ""
+msgstr "Hantera"
 
 #: motioneye/templates/main.html:143
 msgid "keys that let scripts and integrations, such as Home Assistant, use the HTTP API without logging in"
-msgstr ""
+msgstr "nycklar som låter skript och integrationer, som Home Assistant, använda HTTP-API:t utan att logga in"
 
 #: motioneye/templates/main.html:149
 msgid "motionEye Versio"
@@ -372,14 +370,12 @@ msgstr "redigera kamerans URL och inloggningsuppgifter"
 #: motioneye/templates/main.html:218 motioneye/templates/main.html:444
 #: motioneye/templates/main.html:548 motioneye/templates/main.html:1081
 #: motioneye/templates/main.html:1168 motioneye/templates/main.html:1223
-#, fuzzy
 msgid "Verify certificate"
 msgstr "Verifiera certifikat"
 
 #: motioneye/templates/main.html:220
-#, fuzzy
 msgid "check the remote motionEye's TLS certificate against the trusted authorities of this system; turn this off only for a remote with a self-signed certificate that you trust; the connection is then still encrypted, but the remote is not authenticated"
-msgstr "kontrollera fjärrrörelsen Eyes TLS-certifikat mot de lagstiftande myndigheterna i detta system; stäng av detta endast bort en fjärrkontroll med ett självsignerat certifikat som du litar på; specifikationen är sedan fortfarande krypterad, men fjärrkontrollen är inte autentiserad"
+msgstr "kontrollera fjärrserverns TLS-certifikat för motionEye mot systemets betrodda certifikatutfärdare. Stäng endast av detta för en fjärrserver med ett självsignerat certifikat som du litar på. Anslutningen är då fortfarande krypterad, men fjärrservern autentiseras inte"
 
 #: motioneye/templates/main.html:223
 msgid "Admin-only access"
@@ -467,11 +463,11 @@ msgstr "Klicka på den här knappen för att rensa den aktuella masken."
 
 #: motioneye/templates/main.html:297 motioneye/templates/main.html:992
 msgid "Invert Mask"
-msgstr ""
+msgstr "Invertera mask"
 
 #: motioneye/templates/main.html:298 motioneye/templates/main.html:993
 msgid "click this button to invert the current mask: masked areas become free and free areas masked"
-msgstr ""
+msgstr "klicka på knappen för att invertera den aktuella masken. Maskerade områden blir fria och fria områden maskeras"
 
 #: motioneye/templates/main.html:304
 msgid "Ekstraj Elektoj"
@@ -603,14 +599,12 @@ msgid "elektu servon, al kiu la mediadosieroj estu alŝutitaj"
 msgstr "välj tjänsten som mediefilerna ska laddas upp till"
 
 #: motioneye/templates/main.html:412
-#, fuzzy
 msgid "Use TLS (FTPS)"
 msgstr "Använd TLS (FTPS)"
 
 #: motioneye/templates/main.html:414
-#, fuzzy
 msgid "encrypt the connection with explicit TLS on the normal FTP port (usually 21), the way most servers offer it; implicit TLS on port 990 is not supported"
-msgstr "kryptering av specifikationen med TLS på den normala FTP Portland, det sätt som de flesta modeller erbjuder sin; implicit TLS på port 990 stöds inte"
+msgstr "kryptera anslutningen med explicit TLS på den vanliga FTP-porten (oftast 21), som de flesta servrar erbjuder. Implicit TLS på port 990 stöds inte"
 
 #: motioneye/templates/main.html:417
 msgid "Servila Adreso"
@@ -655,9 +649,8 @@ msgstr "För WebDAV: t.ex. https://my.cloud/remote.php/dav/files/Me/"
 #: motioneye/templates/main.html:446 motioneye/templates/main.html:550
 #: motioneye/templates/main.html:1083 motioneye/templates/main.html:1170
 #: motioneye/templates/main.html:1225
-#, fuzzy
 msgid "check the server's TLS certificate against the trusted authorities of this system; turn this off only for a server with a self-signed certificate that you trust; the connection is then still encrypted, but the server is not authenticated"
-msgstr "kontrollera TLS-certifikatet mot deklarationsgränserna för detta system; vänd den här borta bara framåt med ett självsignerat certifikat som du litar på; företaget är sedan fortfarande krypterat, men den andra är inte en harmoniserad"
+msgstr "kontrollera serverns TLS-certifikat mot systemets betrodda certifikatutfärdare. Stäng endast av detta för en server med ett självsignerat certifikat som du litar på. Anslutningen är då fortfarande krypterad, men servern autentiseras inte"
 
 #: motioneye/templates/main.html:449
 msgid "Loko"
@@ -704,9 +697,8 @@ msgid "Rajtiga ŝlosilo"
 msgstr "Auktoriseringsnyckel"
 
 #: motioneye/templates/main.html:481
-#, fuzzy
 msgid "the key used to authenticate with the upload service, usually only needed during setup; for Google, the whole address of the page that cannot be loaded after allowing access"
-msgstr "nyckeln som används för att autentisera med tjänsten laddas upp, behövs endast under en installation; för Google, hela adressen på sidan som passar laddas efter ögonåtkomst"
+msgstr "nyckeln som används för att autentisera mot uppladdningstjänsten, vanligen bara vid konfiguration. För Google används hela adressen till sidan som inte kan läsas in efter att du tillåtit åtkomst"
 
 #: motioneye/templates/main.html:487
 msgid "Akiri ŝlosilon"
@@ -969,11 +961,11 @@ msgstr "URL som tillhandahåller ett minimalt HTML-dokument med kamerabilden, f�
 
 #: motioneye/templates/main.html:709
 msgid "Remote motionEye UI"
-msgstr ""
+msgstr "Fjärrserverns motionEye-gränssnitt"
 
 #: motioneye/templates/main.html:712
 msgid "opens the user interface of the motionEye that this camera belongs to"
-msgstr ""
+msgstr "öppnar gränssnittet för den motionEye-instans som kameran tillhör"
 
 #: motioneye/templates/main.html:719
 msgid "Ebligu ĉi tion, se vi volas kapti statika bildojn."
@@ -1343,24 +1335,20 @@ msgid "Kiam ebligite, kreas specialajn filmojn kaj bildojn, kiuj helpas elpurigi
 msgstr "När detta är aktiverat skapas särskilda filmer och bilder som hjälper till att felsöka problem med rörelsedetekteringen."
 
 #: motioneye/templates/main.html:1009
-#, fuzzy
 msgid "Manual motion event button"
-msgstr "Manuell rörelse händelse knapp"
+msgstr "Knapp för manuell rörelsehändelse"
 
 #: motioneye/templates/main.html:1011
-#, fuzzy
 msgid "If enabled, an action button is added to the camera frame, which allows to start and end a manual motion event. This can be used to manually create motion-triggered recordings, and test the motion notification pipeline."
-msgstr "Om det är aktiverat är en åtgärdsknapp att lägga till kameraramen, som startar och avslutar en manuell rörelsehändelse. Detta kan användas för att manuellt skapa rörelsesträngda val och testa rörelsen för att notera en pipeline."
+msgstr "Om detta är aktiverat läggs en åtgärdsknapp till i kamerabilden så att du kan starta och avsluta en manuell rörelsehändelse. Det kan användas för att manuellt skapa rörelseutlösta inspelningar och testa kedjan för rörelseaviseringar."
 
 #: motioneye/templates/main.html:1014
-#, fuzzy
 msgid "Motion detection toggle button"
-msgstr "Motion Toggle knapp"
+msgstr "Knapp för att växla rörelsedetektering"
 
 #: motioneye/templates/main.html:1016
-#, fuzzy
 msgid "If enabled, an action button is added to the camera frame, which allows to temporarily pause and reactivate motion detection. Saving settings, adding/removing cameras, and restarting motionEye resets the state."
-msgstr "Om det är aktiverat är en åtgärdsknapp att lägga till kameraramen, vilket är fallet att du kan välja en rörelsebild. Spara rum, innehåll / ta bort schema och starta om rörelseEye återställer staten."
+msgstr "Om detta är aktiverat läggs en åtgärdsknapp till i kamerabilden så att du tillfälligt kan pausa och återaktivera rörelsedetekteringen. Tillståndet återställs när du sparar inställningar, lägger till eller tar bort kameror eller startar om motionEye."
 
 #: motioneye/templates/main.html:1022
 msgid "Ebligu tion se vi volas esti sciigita kiam moviĝo estas detektita."
@@ -1412,7 +1400,7 @@ msgstr "t.ex. 587"
 
 #: motioneye/templates/main.html:1052
 msgid "the port of your SMTP server: usually 465 for TLS, 587 for STARTTLS, and 25 without encryption; e.g. Gmail accepts 465 with TLS and 587 with STARTTLS"
-msgstr ""
+msgstr "porten för din SMTP-server, vanligen 465 för TLS, 587 för STARTTLS och 25 utan kryptering. Gmail accepterar till exempel 465 med TLS och 587 med STARTTLS"
 
 #: motioneye/templates/main.html:1055
 msgid "SMTP-Konto"
@@ -1432,7 +1420,7 @@ msgstr "SMTP-lösenord"
 
 #: motioneye/templates/main.html:1062
 msgid "your SMTP account password; for Gmail, use an app password from your Google account, as Gmail refuses the account password itself"
-msgstr ""
+msgstr "lösenordet för ditt SMTP-konto. För Gmail använder du ett applösenord från ditt Google-konto eftersom Gmail avvisar själva kontolösenordet"
 
 #: motioneye/templates/main.html:1065
 msgid "De adreso"
@@ -1448,15 +1436,15 @@ msgstr "Ange en anpassad Från-adress om din SMTP-tjänst kräver det (den förs
 
 #: motioneye/templates/main.html:1070
 msgid "Encryption"
-msgstr ""
+msgstr "Kryptering"
 
 #: motioneye/templates/main.html:1073
 msgid "none"
-msgstr ""
+msgstr "ingen"
 
 #: motioneye/templates/main.html:1078
 msgid "how the connection to your SMTP server is encrypted: TLS encrypts it from the start (usually port 465), STARTTLS connects unencrypted and then switches to encryption (usually port 587); choose what your provider names"
-msgstr ""
+msgstr "hur anslutningen till SMTP-servern krypteras. TLS krypterar den från början (vanligen port 465), medan STARTTLS ansluter okrypterat och sedan växlar till kryptering (vanligen port 587). Välj det som leverantören anger"
 
 #: motioneye/templates/main.html:1086
 msgid "Aldonitaj bildoj tempo-intervalo"
@@ -1508,11 +1496,11 @@ msgstr "Skapa en ny chatt med id_chatbot (@id_chatbot) och välj Start. Chatten 
 
 #: motioneye/templates/main.html:1114
 msgid "Topic ID (optional)"
-msgstr ""
+msgstr "Ämnes-ID (valfritt)"
 
 #: motioneye/templates/main.html:1116
 msgid "Leave blank for General or for chats without topics. For another topic, copy its link from the topic list and enter the last number (for example, 42 in t.me/c/123456789/42)."
-msgstr ""
+msgstr "Lämna tomt för Allmänt eller för chattar utan ämnen. För ett annat ämne kopierar du länken från ämneslistan och anger det sista numret, till exempel 42 i t.me/c/123456789/42."
 
 #: motioneye/templates/main.html:1119
 msgid "Alkroĉitaj Bildoj Tempo"
@@ -1524,19 +1512,19 @@ msgstr "Anger tidsintervallet för bildsökning när Telegram-bilagor skapas (h�
 
 #: motioneye/templates/main.html:1124
 msgid "Send the text first"
-msgstr ""
+msgstr "Skicka texten först"
 
 #: motioneye/templates/main.html:1126
 msgid "send the message as soon as motion is detected, and the pictures afterwards as replies to it; otherwise the whole notification waits for the pictures"
-msgstr ""
+msgstr "skicka meddelandet så snart rörelse upptäcks och bilderna därefter som svar på det. Annars väntar hela aviseringen på bilderna"
 
 #: motioneye/templates/main.html:1129
 msgid "Send Movies"
-msgstr ""
+msgstr "Skicka filmer"
 
 #: motioneye/templates/main.html:1131
 msgid "send each movie when its recording ends, as a video of at most 50 MB, the most a bot can send; larger movies are not sent"
-msgstr ""
+msgstr "skicka varje film när inspelningen slutar som en video på högst 50 MB, vilket är vad en bot kan skicka. Större filmer skickas inte"
 
 #: motioneye/templates/main.html:1134
 msgid "API-Informoj"

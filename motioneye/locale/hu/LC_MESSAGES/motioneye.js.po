@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-17 02:12+0000\n"
-"PO-Revision-Date: 2026-11-02 23:58+0000\n"
+"PO-Revision-Date: 2026-12-18 05:51+0000\n"
 "Last-Translator: LibreTranslate <noreply-mt-libretranslate@weblate.org>\n"
 "Language-Team: Hungarian <https://hosted.weblate.org/projects/motioneye-project/motioneye-javascript/hu/>\n"
 "Language: hu\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: l10n/v4l2.js:4
 #, fuzzy
@@ -145,8 +145,9 @@ msgid "An error occurred. Refreshing is recommended."
 msgstr "Annuendo. Frissítő színész."
 
 #: motioneye/static/js/main.js:415
+#, fuzzy
 msgid "The browser did not open a new tab. Allow pop-ups for this page and try again."
-msgstr ""
+msgstr "A barna nem nyitott új lapot. Engedje meg a pop-up ezen az oldalon, és próbálja meg újra."
 
 #: motioneye/static/js/main.js:442
 #, fuzzy
@@ -222,20 +223,23 @@ msgid "enigu liston de koma apartaj validaj retpoŝtadresoj"
 msgstr "írj be több valós e-mail címet, vesszővel elválasztva"
 
 #: motioneye/static/js/main.js:590
+#, fuzzy
 msgid "Leave the Topic ID blank to send to General."
-msgstr ""
+msgstr "Hagyja a Topic ID fehér küldeni a General."
 
 #: motioneye/static/js/main.js:593
+#, fuzzy
 msgid "Enter the numeric ID from the topic link."
-msgstr ""
+msgstr "Írja be a numerikus azonosítót az igazsággal."
 
 #: motioneye/static/js/main.js:599
 msgid "specialaj signoj ne rajtas en dosiernomo"
 msgstr "speciális karakterek használata nem engedélyezett a fájlnevekben"
 
 #: motioneye/static/js/main.js:606
+#, fuzzy
 msgid "The encryption key must be 32 bytes in base64, as made by \"openssl rand 32 | base64\""
-msgstr ""
+msgstr "A titkosítási kulcsnak 32 byte-nek kell lennie a base64-ben, amint azt a \"nyitott küszöbérték 32 | Base64\""
 
 #: motioneye/static/js/main.js:633
 msgid "enigu validan valoron"
@@ -331,68 +335,84 @@ msgid "Ĉu forigi kameraon "
 msgstr "Kamera törlése: "
 
 #: motioneye/static/js/main.js:2892 motioneye/static/js/main.js:2933
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Név név név név neve"
 
 #: motioneye/static/js/main.js:2894
+#, fuzzy
 msgid "what the key is for, such as Home Assistant"
-msgstr ""
+msgstr "mi a kulcs, mint például az otthoni asszisztens"
 
 #: motioneye/static/js/main.js:2897 motioneye/static/js/main.js:2934
+#, fuzzy
 msgid "Acts as"
-msgstr ""
+msgstr "Törvények, mint"
 
 #: motioneye/static/js/main.js:2899 motioneye/static/js/main.js:2945
+#, fuzzy
 msgid "Surveillance"
-msgstr ""
+msgstr "Felmérés felügyelete"
 
 #: motioneye/static/js/main.js:2900 motioneye/static/js/main.js:2945
+#, fuzzy
 msgid "Admin"
-msgstr ""
+msgstr "Admin"
 
 #: motioneye/static/js/main.js:2902
+#, fuzzy
 msgid "A key can do what this user can do. Treat an admin key like the admin password."
-msgstr ""
+msgstr "A kulcs megteheti, amit ez a felhasználó tehet. Egy nagyon sikeres kulcs, mint a csodáló jelszó."
 
 #: motioneye/static/js/main.js:2906
+#, fuzzy
 msgid "Add Key"
-msgstr ""
+msgstr "Hozzáadva Key"
 
 #: motioneye/static/js/main.js:2917
+#, fuzzy
 msgid "never"
-msgstr ""
+msgstr "soha"
 
 #: motioneye/static/js/main.js:2928
+#, fuzzy
 msgid "No API keys yet."
-msgstr ""
+msgstr "Nincs API kulcs."
 
 #: motioneye/static/js/main.js:2935
+#, fuzzy
 msgid "Ends in"
-msgstr ""
+msgstr "Végek"
 
 #: motioneye/static/js/main.js:2936
+#, fuzzy
 msgid "Last used"
-msgstr ""
+msgstr "Utolsó használt"
 
 #: motioneye/static/js/main.js:2942
+#, fuzzy
 msgid "Revoke"
-msgstr ""
+msgstr "Visszatérés"
 
 #: motioneye/static/js/main.js:2949
+#, fuzzy
 msgid "Revoke this key? Anything using it will stop working."
-msgstr ""
+msgstr "Hívja ezt a kulcsot? Könnyű megállítani a munkát."
 
 #: motioneye/static/js/main.js:2984
+#, fuzzy
 msgid "Copy the key now: it will not be shown again. Send it as \"Authorization: Bearer <key>\", or as the password of HTTP basic auth."
-msgstr ""
+msgstr "Másolja a kulcsot most: nem oldódik meg újra. Küldje el \"Authorization: Bearer <key\", vagy a HTTP alaphitel jelszavát."
 
 #: motioneye/static/js/main.js:2987
+#, fuzzy
 msgid "New API Key"
-msgstr ""
+msgstr "Új API kulcs"
 
 #: motioneye/static/js/main.js:3017
+#, fuzzy
 msgid "API Keys"
-msgstr ""
+msgstr "A kulcsok"
 
 #: motioneye/static/js/main.js:3028
 msgid "Rezerva dosiero"
@@ -495,12 +515,14 @@ msgid "Pasvorto"
 msgstr "Jelszó"
 
 #: motioneye/static/js/main.js:3696
+#, fuzzy
 msgid "Remember me"
-msgstr ""
+msgstr "Emlékezz rám"
 
 #: motioneye/static/js/main.js:3698
+#, fuzzy
 msgid "keeps you logged in after the browser is closed: for 24 hours as the admin, for 30 days as the surveillance user"
-msgstr ""
+msgstr "tartsa be a bejelentkezett után a barna áll: 24 órán keresztül, mint az admin, 30 nap, mint a bizalom felhasználó"
 
 #: motioneye/static/js/main.js:3712
 #, fuzzy
@@ -661,8 +683,9 @@ msgid "Verify certificate"
 msgstr "Ellenőrzi a tanúsítványt"
 
 #: motioneye/static/js/main.js:4065
+#, fuzzy
 msgid "check the camera's TLS certificate against the trusted authorities of this system when it is tested here; turn this off only for a camera with a self-signed certificate that you trust; the test is then still encrypted, but the camera is not authenticated; this is not saved, it applies to the test in this dialog only"
-msgstr ""
+msgstr "ellenőrizze a fényképezőgép TLS-tanúsítványát ennek a rendszernek az eltökéltsége ellen, amikor itt tervezi; kapcsolja ki ezt csak egy önjelölt tanúsítvánnyal rendelkező fényképezőgépre, amelyben megbízik; a tesztet akkor is titkosítják, de a fényképezőgépet nem hitelesítik; ez nem mentik meg, harmonikus a vizsgálathoz ebben a párbeszédben, csak egy önjelzett tanúsítvánnyal"
 
 #: motioneye/static/js/main.js:4068 motioneye/static/js/main.js:4423
 #, fuzzy

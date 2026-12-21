@@ -10,7 +10,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-17 02:12+0000\n"
-"PO-Revision-Date: 2026-11-19 10:51+0000\n"
+"PO-Revision-Date: 2026-12-19 01:46+0000\n"
 "Last-Translator: LibreTranslate <noreply-mt-libretranslate@weblate.org>\n"
 "Language-Team: Finnish <https://hosted.weblate.org/projects/motioneye-project/motioneye-javascript/fi/>\n"
 "Language: fi\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: l10n/v4l2.js:4
 msgid "Auto Exposure"
@@ -118,8 +118,9 @@ msgid "An error occurred. Refreshing is recommended."
 msgstr "Annuendo. Virkistävä isktori."
 
 #: motioneye/static/js/main.js:415
+#, fuzzy
 msgid "The browser did not open a new tab. Allow pop-ups for this page and try again."
-msgstr ""
+msgstr "Ruskea ei avannut uutta välilehteä. Salli pop-up tälle sivulle ja yritä uudelleen."
 
 #: motioneye/static/js/main.js:442
 #, fuzzy
@@ -195,20 +196,23 @@ msgid "enigu liston de koma apartaj validaj retpoŝtadresoj"
 msgstr "kirjoita pilkuilla eroteltu luettelo kelvollisista sähköpostiosoitteista"
 
 #: motioneye/static/js/main.js:590
+#, fuzzy
 msgid "Leave the Topic ID blank to send to General."
-msgstr ""
+msgstr "Jätä Aihe ID valkoinen lähettää kenraali."
 
 #: motioneye/static/js/main.js:593
+#, fuzzy
 msgid "Enter the numeric ID from the topic link."
-msgstr ""
+msgstr "Kirjoita numerotunnus totuudesta."
 
 #: motioneye/static/js/main.js:599
 msgid "specialaj signoj ne rajtas en dosiernomo"
 msgstr "erikoismerkit eivät ole sallittuja tiedoston nimessä"
 
 #: motioneye/static/js/main.js:606
+#, fuzzy
 msgid "The encryption key must be 32 bytes in base64, as made by \"openssl rand 32 | base64\""
-msgstr ""
+msgstr "Salausavaimen on oltava 32 tavua pohjassa 64, kuten \"avoin kynnys 32 | Base64\""
 
 #: motioneye/static/js/main.js:633
 msgid "enigu validan valoron"
@@ -304,68 +308,84 @@ msgid "Ĉu forigi kameraon "
 msgstr "Poista kamera "
 
 #: motioneye/static/js/main.js:2892 motioneye/static/js/main.js:2933
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nime"
 
 #: motioneye/static/js/main.js:2894
+#, fuzzy
 msgid "what the key is for, such as Home Assistant"
-msgstr ""
+msgstr "mikä on avain, kuten kotiapu"
 
 #: motioneye/static/js/main.js:2897 motioneye/static/js/main.js:2934
+#, fuzzy
 msgid "Acts as"
-msgstr ""
+msgstr "Toimii kuin"
 
 #: motioneye/static/js/main.js:2899 motioneye/static/js/main.js:2945
+#, fuzzy
 msgid "Surveillance"
-msgstr ""
+msgstr "Valvonta"
 
 #: motioneye/static/js/main.js:2900 motioneye/static/js/main.js:2945
+#, fuzzy
 msgid "Admin"
-msgstr ""
+msgstr "Admin"
 
 #: motioneye/static/js/main.js:2902
+#, fuzzy
 msgid "A key can do what this user can do. Treat an admin key like the admin password."
-msgstr ""
+msgstr "Avain voi tehdä mitä käyttäjä voi tehdä. Onnistunut avain, kuten ihaileva salasana."
 
 #: motioneye/static/js/main.js:2906
+#, fuzzy
 msgid "Add Key"
-msgstr ""
+msgstr "Lisäys avain"
 
 #: motioneye/static/js/main.js:2917
+#, fuzzy
 msgid "never"
-msgstr ""
+msgstr "ei koskaan koskaan koskaan"
 
 #: motioneye/static/js/main.js:2928
+#, fuzzy
 msgid "No API keys yet."
-msgstr ""
+msgstr "Ei API-avaimia."
 
 #: motioneye/static/js/main.js:2935
+#, fuzzy
 msgid "Ends in"
-msgstr ""
+msgstr "Loppuja sisään"
 
 #: motioneye/static/js/main.js:2936
+#, fuzzy
 msgid "Last used"
-msgstr ""
+msgstr "Viimeksi käytetty"
 
 #: motioneye/static/js/main.js:2942
+#, fuzzy
 msgid "Revoke"
-msgstr ""
+msgstr "Peruuttaminen"
 
 #: motioneye/static/js/main.js:2949
+#, fuzzy
 msgid "Revoke this key? Anything using it will stop working."
-msgstr ""
+msgstr "Soita avainta? Helppo lopettaa työskentely."
 
 #: motioneye/static/js/main.js:2984
+#, fuzzy
 msgid "Copy the key now: it will not be shown again. Send it as \"Authorization: Bearer <key>\", or as the password of HTTP basic auth."
-msgstr ""
+msgstr "Kopioi avaimet nyt: niitä ei enää ratkaista. Lähetä sen \"Authorization: Bearer <key\" tai HTTP:n perusauthin salasanana."
 
 #: motioneye/static/js/main.js:2987
+#, fuzzy
 msgid "New API Key"
-msgstr ""
+msgstr "Uusi API Key"
 
 #: motioneye/static/js/main.js:3017
+#, fuzzy
 msgid "API Keys"
-msgstr ""
+msgstr "Avaimet"
 
 #: motioneye/static/js/main.js:3028
 msgid "Rezerva dosiero"
@@ -463,12 +483,14 @@ msgid "Pasvorto"
 msgstr "Salasana"
 
 #: motioneye/static/js/main.js:3696
+#, fuzzy
 msgid "Remember me"
-msgstr ""
+msgstr "Muista minua"
 
 #: motioneye/static/js/main.js:3698
+#, fuzzy
 msgid "keeps you logged in after the browser is closed: for 24 hours as the admin, for 30 days as the surveillance user"
-msgstr ""
+msgstr "pidä kirjautuneena ruskean seisomisen jälkeen: 24 tuntia adminina, 30 päivää luottamuskäyttäjänä"
 
 #: motioneye/static/js/main.js:3712
 #, fuzzy
@@ -619,8 +641,9 @@ msgid "Verify certificate"
 msgstr "Todentamistodistus"
 
 #: motioneye/static/js/main.js:4065
+#, fuzzy
 msgid "check the camera's TLS certificate against the trusted authorities of this system when it is tested here; turn this off only for a camera with a self-signed certificate that you trust; the test is then still encrypted, but the camera is not authenticated; this is not saved, it applies to the test in this dialog only"
-msgstr ""
+msgstr "tarkista kameran TLS-sertifikaatti tämän järjestelmän määrityksistä, kun se on suunniteltu; sammuta tämä vain kameralla, jolla on itse allekirjoitettu todistus, johon luotat; testi on edelleen salattu, mutta kamera ei ole todennettu; tämä ei tallennettu, sen harmoninen testi tässä dialogissa"
 
 #: motioneye/static/js/main.js:4068 motioneye/static/js/main.js:4423
 #, fuzzy

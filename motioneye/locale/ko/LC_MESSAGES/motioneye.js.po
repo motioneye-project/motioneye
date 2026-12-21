@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-17 02:12+0000\n"
-"PO-Revision-Date: 2026-11-19 10:51+0000\n"
+"PO-Revision-Date: 2026-12-17 22:55+0000\n"
 "Last-Translator: LibreTranslate <noreply-mt-libretranslate@weblate.org>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/motioneye-project/motioneye-javascript/ko/>\n"
 "Language: ko\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: l10n/v4l2.js:4
 msgid "Auto Exposure"
@@ -116,8 +116,9 @@ msgid "An error occurred. Refreshing is recommended."
 msgstr "한국어 새로 고침 isctor."
 
 #: motioneye/static/js/main.js:415
+#, fuzzy
 msgid "The browser did not open a new tab. Allow pop-ups for this page and try again."
-msgstr ""
+msgstr "갈색은 새 탭을 열지 않았습니다. 이 페이지에 팝업을 허용하고 다시 시도하십시오."
 
 #: motioneye/static/js/main.js:442
 #, fuzzy
@@ -193,20 +194,23 @@ msgid "enigu liston de koma apartaj validaj retpoŝtadresoj"
 msgstr "쉼표로 구분된 유효한 이메일 주소 목록을 입력하세요"
 
 #: motioneye/static/js/main.js:590
+#, fuzzy
 msgid "Leave the Topic ID blank to send to General."
-msgstr ""
+msgstr "일반에게 보내려면 Topic ID 흰색을 남겨주세요."
 
 #: motioneye/static/js/main.js:593
+#, fuzzy
 msgid "Enter the numeric ID from the topic link."
-msgstr ""
+msgstr "진실 강저에서 숫자 ID를 입력하십시오."
 
 #: motioneye/static/js/main.js:599
 msgid "specialaj signoj ne rajtas en dosiernomo"
 msgstr "파일명에 특수문자를 사용할 수 없습니다"
 
 #: motioneye/static/js/main.js:606
+#, fuzzy
 msgid "The encryption key must be 32 bytes in base64, as made by \"openssl rand 32 | base64\""
-msgstr ""
+msgstr "암호화 키는 base64에 32 바이트가 있어야 하며, \"opens threshold rim 32 | Base64\"에 의해 만들어져야 합니다"
 
 #: motioneye/static/js/main.js:633
 msgid "enigu validan valoron"
@@ -302,68 +306,84 @@ msgid "Ĉu forigi kameraon "
 msgstr "카메라 제거 "
 
 #: motioneye/static/js/main.js:2892 motioneye/static/js/main.js:2933
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "이름"
 
 #: motioneye/static/js/main.js:2894
+#, fuzzy
 msgid "what the key is for, such as Home Assistant"
-msgstr ""
+msgstr "열쇠는 홈 조수와 같은 입니다"
 
 #: motioneye/static/js/main.js:2897 motioneye/static/js/main.js:2934
+#, fuzzy
 msgid "Acts as"
-msgstr ""
+msgstr "으로"
 
 #: motioneye/static/js/main.js:2899 motioneye/static/js/main.js:2945
+#, fuzzy
 msgid "Surveillance"
-msgstr ""
+msgstr "감시"
 
 #: motioneye/static/js/main.js:2900 motioneye/static/js/main.js:2945
+#, fuzzy
 msgid "Admin"
-msgstr ""
+msgstr "계정 관리"
 
 #: motioneye/static/js/main.js:2902
+#, fuzzy
 msgid "A key can do what this user can do. Treat an admin key like the admin password."
-msgstr ""
+msgstr "키는이 사용자가 할 수있는 일을 할 수 있습니다. 엄청난 암호와 같은 매우 성공적인 열쇠."
 
 #: motioneye/static/js/main.js:2906
+#, fuzzy
 msgid "Add Key"
-msgstr ""
+msgstr "Key에 추가"
 
 #: motioneye/static/js/main.js:2917
+#, fuzzy
 msgid "never"
-msgstr ""
+msgstr "이름 *"
 
 #: motioneye/static/js/main.js:2928
+#, fuzzy
 msgid "No API keys yet."
-msgstr ""
+msgstr "API 키가 없습니다."
 
 #: motioneye/static/js/main.js:2935
+#, fuzzy
 msgid "Ends in"
-msgstr ""
+msgstr "에 종료"
 
 #: motioneye/static/js/main.js:2936
+#, fuzzy
 msgid "Last used"
-msgstr ""
+msgstr "최근 사용"
 
 #: motioneye/static/js/main.js:2942
+#, fuzzy
 msgid "Revoke"
-msgstr ""
+msgstr "관련 기사"
 
 #: motioneye/static/js/main.js:2949
+#, fuzzy
 msgid "Revoke this key? Anything using it will stop working."
-msgstr ""
+msgstr "이 키를 호출? 작동을 중지하는 것은 쉽습니다."
 
 #: motioneye/static/js/main.js:2984
+#, fuzzy
 msgid "Copy the key now: it will not be shown again. Send it as \"Authorization: Bearer <key>\", or as the password of HTTP basic auth."
-msgstr ""
+msgstr "키 복사 : 다시 해결되지 않습니다. \"Authorization: Bearer <key\", 또는 HTTP 기본auth의 암호로 보내십시오."
 
 #: motioneye/static/js/main.js:2987
+#, fuzzy
 msgid "New API Key"
-msgstr ""
+msgstr "새로운 API 키"
 
 #: motioneye/static/js/main.js:3017
+#, fuzzy
 msgid "API Keys"
-msgstr ""
+msgstr "키"
 
 #: motioneye/static/js/main.js:3028
 msgid "Rezerva dosiero"
@@ -461,12 +481,14 @@ msgid "Pasvorto"
 msgstr "암호"
 
 #: motioneye/static/js/main.js:3696
+#, fuzzy
 msgid "Remember me"
-msgstr ""
+msgstr "내 계정"
 
 #: motioneye/static/js/main.js:3698
+#, fuzzy
 msgid "keeps you logged in after the browser is closed: for 24 hours as the admin, for 30 days as the surveillance user"
-msgstr ""
+msgstr "갈색이 서있는 후 로그인 유지 : 관리자로 24 시간, 신뢰 사용자로 30 일 동안"
 
 #: motioneye/static/js/main.js:3712
 #, fuzzy
@@ -617,8 +639,9 @@ msgid "Verify certificate"
 msgstr "인증서 인증"
 
 #: motioneye/static/js/main.js:4065
+#, fuzzy
 msgid "check the camera's TLS certificate against the trusted authorities of this system when it is tested here; turn this off only for a camera with a self-signed certificate that you trust; the test is then still encrypted, but the camera is not authenticated; this is not saved, it applies to the test in this dialog only"
-msgstr ""
+msgstr "이 시스템의 결심에 대한 카메라의 TLS 인증서를 확인하면 여기에 계획 할 때; 당신이 신뢰하는 자기 서명 된 인증서와 카메라에만이 꺼집니다; 테스트는 여전히 암호화되지만 카메라는 인증되지 않습니다; 이것은 저장되지 않습니다,이 대화의 테스트에 대한 조화는 단지"
 
 #: motioneye/static/js/main.js:4068 motioneye/static/js/main.js:4423
 #, fuzzy

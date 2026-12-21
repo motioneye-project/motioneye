@@ -9,20 +9,21 @@
 # snowfruit <144597172+snowfruit@users.noreply.github.com>, 2026.
 # Jonatan Nyberg <nickwick@users.noreply.hosted.weblate.org>, 2026.
 # bittin1ddc447d824349b2 <bittin1ddc447d824349b2@users.noreply.hosted.weblate.org>, 2026.
+# Daniel Nylander <yeagersthlm2@users.noreply.hosted.weblate.org>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-17 02:12+0000\n"
-"PO-Revision-Date: 2026-11-19 10:51+0000\n"
-"Last-Translator: LibreTranslate <noreply-mt-libretranslate@weblate.org>\n"
+"PO-Revision-Date: 2026-12-20 22:56+0000\n"
+"Last-Translator: Daniel Nylander <yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/motioneye-project/motioneye-javascript/sv/>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: l10n/v4l2.js:4
 msgid "Auto Exposure"
@@ -122,32 +123,27 @@ msgstr "Ett fel inträffade. Uppdatering rekommenderas."
 
 #: motioneye/static/js/main.js:415
 msgid "The browser did not open a new tab. Allow pop-ups for this page and try again."
-msgstr ""
+msgstr "Webbläsaren öppnade ingen ny flik. Tillåt popupfönster för den här sidan och försök igen."
 
 #: motioneye/static/js/main.js:442
-#, fuzzy
 msgid "Sign in to Google in the new tab, and allow access."
-msgstr "Logga in på Google i den nya fliken och ge åtkomst."
+msgstr "Logga in på Google i den nya fliken och tillåt åtkomst."
 
 #: motioneye/static/js/main.js:443
-#, fuzzy
 msgid "The tab then shows a page that cannot be loaded, at an address starting with http://127.0.0.1/. This is expected."
-msgstr "Fliken visar en sida som dubbla laddas, på en adress som börjar med http: //127.0.1/. Detta är en servitör."
+msgstr "Fliken visar sedan en sida som inte kan läsas in, med en adress som börjar med http://127.0.0.1/. Det är som väntat."
 
 #: motioneye/static/js/main.js:444
-#, fuzzy
 msgid "Copy the whole address from the address bar of that tab, and paste it as the authorization key."
-msgstr "Kopiera hela adressen från adressfältet på den fliken och klistra in den som den avgörande nyckeln."
+msgstr "Kopiera hela adressen från flikens adressfält och klistra in den som auktoriseringsnyckel."
 
 #: motioneye/static/js/main.js:450
-#, fuzzy
 msgid "Testing the upload with the new key replaces the current Google authorization, even before the settings are applied."
-msgstr "Testa uppladdningen med de nya keynotesna den nuvarande Google Windows, även innan ramen är baserad."
+msgstr "När du testar uppladdningen med den nya nyckeln ersätts den nuvarande Google-auktoriseringen, även innan inställningarna tillämpas."
 
 #: motioneye/static/js/main.js:454
-#, fuzzy
 msgid "Obtaining the key from Google"
-msgstr "Nyckeln till Google"
+msgstr "Hämta nyckeln från Google"
 
 #: motioneye/static/js/main.js:510
 msgid "specialaj signoj ne rajtas en pasvorto"
@@ -183,9 +179,8 @@ msgid "dosieroj ne povas esti kreitaj rekte en la radiko de via sistemo"
 msgstr "Filer kan inte skapas direkt i systemets rotkatalog"
 
 #: motioneye/static/js/main.js:568
-#, fuzzy
 msgid "The configured storage device is not writable. Recordings cannot be saved until write access is restored."
-msgstr "Den konfigurerade harmoniken är inte skrivbar. Inspelningar älskar sparade för att skriva tillgång till Internet."
+msgstr "Den konfigurerade lagringsenheten är inte skrivbar. Inspelningar kan inte sparas förrän skrivåtkomsten återställts."
 
 #: motioneye/static/js/main.js:575
 msgid "enigu validan retpoŝtadreson"
@@ -197,11 +192,11 @@ msgstr "Ange en kommaseparerad lista med giltiga e-postadresser"
 
 #: motioneye/static/js/main.js:590
 msgid "Leave the Topic ID blank to send to General."
-msgstr ""
+msgstr "Lämna ämnes-ID tomt för att skicka till Allmänt."
 
 #: motioneye/static/js/main.js:593
 msgid "Enter the numeric ID from the topic link."
-msgstr ""
+msgstr "Ange det numeriska ID:t från ämneslänken."
 
 #: motioneye/static/js/main.js:599
 msgid "specialaj signoj ne rajtas en dosiernomo"
@@ -209,7 +204,7 @@ msgstr "Specialtecken är inte tillåtna i filnamnet"
 
 #: motioneye/static/js/main.js:606
 msgid "The encryption key must be 32 bytes in base64, as made by \"openssl rand 32 | base64\""
-msgstr ""
+msgstr "Krypteringsnyckeln måste vara 32 byte i base64, som den som skapas med \"openssl rand 32 | base64\""
 
 #: motioneye/static/js/main.js:633
 msgid "enigu validan valoron"
@@ -244,9 +239,8 @@ msgid "Propra"
 msgstr "Anpassad"
 
 #: motioneye/static/js/main.js:2310
-#, fuzzy
 msgid "No write access"
-msgstr "Ingen tillgång till"
+msgstr "Ingen skrivåtkomst"
 
 #: motioneye/static/js/main.js:2324
 msgid "Propra dosierindiko"
@@ -304,67 +298,67 @@ msgstr "Ta bort kameran "
 
 #: motioneye/static/js/main.js:2892 motioneye/static/js/main.js:2933
 msgid "Name"
-msgstr ""
+msgstr "Namn"
 
 #: motioneye/static/js/main.js:2894
 msgid "what the key is for, such as Home Assistant"
-msgstr ""
+msgstr "vad nyckeln används till, till exempel Home Assistant"
 
 #: motioneye/static/js/main.js:2897 motioneye/static/js/main.js:2934
 msgid "Acts as"
-msgstr ""
+msgstr "Agerar som"
 
 #: motioneye/static/js/main.js:2899 motioneye/static/js/main.js:2945
 msgid "Surveillance"
-msgstr ""
+msgstr "Övervakning"
 
 #: motioneye/static/js/main.js:2900 motioneye/static/js/main.js:2945
 msgid "Admin"
-msgstr ""
+msgstr "Administratör"
 
 #: motioneye/static/js/main.js:2902
 msgid "A key can do what this user can do. Treat an admin key like the admin password."
-msgstr ""
+msgstr "En nyckel kan göra allt som den här användaren kan göra. Behandla en administratörsnyckel som administratörens lösenord."
 
 #: motioneye/static/js/main.js:2906
 msgid "Add Key"
-msgstr ""
+msgstr "Lägg till nyckel"
 
 #: motioneye/static/js/main.js:2917
 msgid "never"
-msgstr ""
+msgstr "aldrig"
 
 #: motioneye/static/js/main.js:2928
 msgid "No API keys yet."
-msgstr ""
+msgstr "Inga API-nycklar ännu."
 
 #: motioneye/static/js/main.js:2935
 msgid "Ends in"
-msgstr ""
+msgstr "Upphör om"
 
 #: motioneye/static/js/main.js:2936
 msgid "Last used"
-msgstr ""
+msgstr "Senast använd"
 
 #: motioneye/static/js/main.js:2942
 msgid "Revoke"
-msgstr ""
+msgstr "Återkalla"
 
 #: motioneye/static/js/main.js:2949
 msgid "Revoke this key? Anything using it will stop working."
-msgstr ""
+msgstr "Återkalla den här nyckeln? Allt som använder den slutar fungera."
 
 #: motioneye/static/js/main.js:2984
 msgid "Copy the key now: it will not be shown again. Send it as \"Authorization: Bearer <key>\", or as the password of HTTP basic auth."
-msgstr ""
+msgstr "Kopiera nyckeln nu. Den visas inte igen. Skicka den som \"Authorization: Bearer <key>\" eller som lösenord för HTTP-basic-autentisering."
 
 #: motioneye/static/js/main.js:2987
 msgid "New API Key"
-msgstr ""
+msgstr "Ny API-nyckel"
 
 #: motioneye/static/js/main.js:3017
 msgid "API Keys"
-msgstr ""
+msgstr "API-nycklar"
 
 #: motioneye/static/js/main.js:3028
 msgid "Rezerva dosiero"
@@ -462,11 +456,11 @@ msgstr "Lösenord"
 
 #: motioneye/static/js/main.js:3696
 msgid "Remember me"
-msgstr ""
+msgstr "Kom ihåg mig"
 
 #: motioneye/static/js/main.js:3698
 msgid "keeps you logged in after the browser is closed: for 24 hours as the admin, for 30 days as the surveillance user"
-msgstr ""
+msgstr "håller dig inloggad när webbläsaren stängts, i 24 timmar som administratör och i 30 dagar som övervakningsanvändare"
 
 #: motioneye/static/js/main.js:3712
 msgid "Please login to continue."
@@ -494,9 +488,8 @@ msgid "Login failed."
 msgstr "Inloggningen misslyckades."
 
 #: motioneye/static/js/main.js:3782
-#, fuzzy
 msgid "Too many failed login attempts. Try again in %(seconds)s s."
-msgstr "Det finns många människor som bor. Försök igen i % (andra)."
+msgstr "För många misslyckade inloggningsförsök. Försök igen om %(seconds)s s."
 
 #: motioneye/static/js/main.js:3816
 msgid "Vi abortis la filmeton."
@@ -608,13 +601,12 @@ msgstr "lösenordet för URL:en, om det behövs"
 
 #: motioneye/static/js/main.js:4063 motioneye/static/js/main.js:4073
 #: motioneye/static/js/main.js:4428
-#, fuzzy
 msgid "Verify certificate"
 msgstr "Verifiera certifikat"
 
 #: motioneye/static/js/main.js:4065
 msgid "check the camera's TLS certificate against the trusted authorities of this system when it is tested here; turn this off only for a camera with a self-signed certificate that you trust; the test is then still encrypted, but the camera is not authenticated; this is not saved, it applies to the test in this dialog only"
-msgstr ""
+msgstr "kontrollera kamerans TLS-certifikat mot systemets betrodda certifikatutfärdare när den testas här. Stäng endast av detta för en kamera med ett självsignerat certifikat som du litar på. Testet är då fortfarande krypterat, men kameran autentiseras inte. Detta sparas inte utan gäller bara testet i den här dialogrutan"
 
 #: motioneye/static/js/main.js:4068 motioneye/static/js/main.js:4423
 msgid "Remote Secret"
@@ -629,9 +621,8 @@ msgid "the client secret of the remote motionEye server. Find this value in the 
 msgstr "klienthemligheten för den fjärranslutna motionEye-servern. Hitta värdet i fältet Klienthemlighet under den fjärrserverns allmänna inställningar."
 
 #: motioneye/static/js/main.js:4075 motioneye/static/js/main.js:4430
-#, fuzzy
 msgid "check the remote motionEye's TLS certificate against the trusted authorities of this system; turn this off only for a remote with a self-signed certificate that you trust; the connection is then still encrypted, but the remote is not authenticated"
-msgstr "kontrollera fjärrrörelsen Eyes TLS-certifikat mot de lagstiftande myndigheterna i detta system; stäng av detta endast bort en fjärrkontroll med ett självsignerat certifikat som du litar på; specifikationen är sedan fortfarande krypterad, men fjärrkontrollen är inte autentiserad"
+msgstr "kontrollera fjärrserverns TLS-certifikat för motionEye mot systemets betrodda certifikatutfärdare. Stäng endast av detta för en fjärrserver med ett självsignerat certifikat som du litar på. Anslutningen är då fortfarande krypterad, men fjärrservern autentiseras inte"
 
 #: motioneye/static/js/main.js:4078
 msgid "Kamerao"
@@ -798,24 +789,20 @@ msgid "preni instantaron"
 msgstr "ta en stillbild"
 
 #: motioneye/static/js/main.js:5076 motioneye/static/js/main.js:5458
-#, fuzzy
 msgid "start a motion event"
-msgstr "starta ett rörelsehändelse"
+msgstr "starta en rörelsehändelse"
 
 #: motioneye/static/js/main.js:5077 motioneye/static/js/main.js:5464
-#, fuzzy
 msgid "pause motion detection"
-msgstr "kategori rörelse bild"
+msgstr "pausa rörelsedetekteringen"
 
 #: motioneye/static/js/main.js:5453
-#, fuzzy
 msgid "stop the motion event"
 msgstr "stoppa rörelsehändelsen"
 
 #: motioneye/static/js/main.js:5468
-#, fuzzy
 msgid "start motion detection"
-msgstr "starta en rörelse bild"
+msgstr "starta rörelsedetekteringen"
 
 #: motioneye/static/js/main.js:5593
 msgid "Vi ankoraŭ ne agordis iun kameraon. Alklaku ĉi tie por aldoni unu ..."

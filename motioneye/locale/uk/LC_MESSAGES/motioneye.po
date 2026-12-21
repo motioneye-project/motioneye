@@ -20,15 +20,15 @@ msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-02-17 02:12+0000\n"
-"PO-Revision-Date: 2026-11-30 16:18+0000\n"
-"Last-Translator: alexz-kh <alexz-kh@users.noreply.hosted.weblate.org>\n"
+"PO-Revision-Date: 2026-12-17 22:55+0000\n"
+"Last-Translator: LibreTranslate <noreply-mt-libretranslate@weblate.org>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/motioneye-project/motioneye-python-texts/uk/>\n"
 "Language: uk\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
-"X-Generator: Weblate 2026.12.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "Generated-By: Babel 2.6.0\n"
 
 #: motioneye/cleanup.py:47
@@ -56,20 +56,24 @@ msgid "URLs are not allowed to contain caret ^, semicolon ;, or apostrophe '"
 msgstr "URL-адреси не можуть містити символ каретки ^, крапку з комою ; або апостроф '"
 
 #: motioneye/config.py:1203
+#, fuzzy
 msgid "The webhook HTTP method must be one of GET, POST, POSTf, POSTj, POSTt, PUT, PUTf, PUTj, or PUTt"
-msgstr ""
+msgstr "Метод Webhook HTTP повинен бути одним з GET, POSTf, POSTt, PUT, PUTf, PUT, PUT, PUT, PUTt"
 
 #: motioneye/config.py:1206
+#, fuzzy
 msgid "Telegram topic IDs must be positive integers"
-msgstr ""
+msgstr "Ідентифікатори імен телеграми повинні бути позитивними"
 
 #: motioneye/config.py:1219
+#, fuzzy
 msgid "The encryption key must be 32 bytes in base64, as made by \"openssl rand 32 | base64\""
-msgstr ""
+msgstr "Ключ шифрування повинен бути 32 байтів в base64, як зроблено \"відкриває поріг rim 32 Base64\""
 
 #: motioneye/config.py:1682
+#, fuzzy
 msgid "Leave the Telegram topic ID blank to send to General"
-msgstr ""
+msgstr "Залишити коментар або відгук ID білий для відправки в General"
 
 #: motioneye/server.py:240
 msgid "interrompa signalo ricevita, fermanta …"
@@ -257,16 +261,19 @@ msgid "Auto-generated secret for this motionEye server. Copy this value into the
 msgstr "Авто-генерований секрет для цього motionEye серверу. Скопіюйте це значення в поле «Віддалений секрет» (Remote Secret) під час додавання цього сервера як віддаленої камери на іншому сервері motionEye."
 
 #: motioneye/templates/main.html:141
+#, fuzzy
 msgid "API Keys"
-msgstr ""
+msgstr "Ключі"
 
 #: motioneye/templates/main.html:142
+#, fuzzy
 msgid "Manage"
-msgstr ""
+msgstr "Мапа"
 
 #: motioneye/templates/main.html:143
+#, fuzzy
 msgid "keys that let scripts and integrations, such as Home Assistant, use the HTTP API without logging in"
-msgstr ""
+msgstr "ключові слова, які дозволяють скриптам і інтеграціям, такі як Home Assistant, використовують API HTTP без входу в систему"
 
 #: motioneye/templates/main.html:149
 msgid "motionEye Versio"
@@ -468,12 +475,14 @@ msgid "Alklaku ĉi tiun butonon por malplenigi la nunan maskon."
 msgstr "Натисніть цю кнопку, щоб спорожнити поточну маску."
 
 #: motioneye/templates/main.html:297 motioneye/templates/main.html:992
+#, fuzzy
 msgid "Invert Mask"
-msgstr ""
+msgstr "Invert Маска"
 
 #: motioneye/templates/main.html:298 motioneye/templates/main.html:993
+#, fuzzy
 msgid "click this button to invert the current mask: masked areas become free and free areas masked"
-msgstr ""
+msgstr "натисніть цю кнопку, щоб інвертувати поточну маску: замасковані ділянки роблять вільні і вільні ділянки, маскувані"
 
 #: motioneye/templates/main.html:304
 msgid "Ekstraj Elektoj"
@@ -966,12 +975,14 @@ msgid "URL kiu provizas minimuman HTML-dokumenton enhavantan la kameraan kadron,
 msgstr "URL -адреса, яка забезпечує мінімальний документ HTML, що містить рамку камери, готова до вбудованої"
 
 #: motioneye/templates/main.html:709
+#, fuzzy
 msgid "Remote motionEye UI"
-msgstr ""
+msgstr "Віддалений рух Eye UI"
 
 #: motioneye/templates/main.html:712
+#, fuzzy
 msgid "opens the user interface of the motionEye that this camera belongs to"
-msgstr ""
+msgstr "користувач інтерфейсу руху Ока, що ця камера належить до"
 
 #: motioneye/templates/main.html:719
 msgid "Ebligu ĉi tion, se vi volas kapti statika bildojn."
@@ -1405,8 +1416,9 @@ msgid "ekz. 587"
 msgstr "напр. 587"
 
 #: motioneye/templates/main.html:1052
+#, fuzzy
 msgid "the port of your SMTP server: usually 465 for TLS, 587 for STARTTLS, and 25 without encryption; e.g. Gmail accepts 465 with TLS and 587 with STARTTLS"
-msgstr ""
+msgstr "порт моделей SMTP: письмовий 465 для TLS, 587 для STARTTLS та 25 без шифрування; наприклад, Gmail приймає 465 з TLS та 587 з STARTTLS"
 
 #: motioneye/templates/main.html:1055
 msgid "SMTP-Konto"
@@ -1425,8 +1437,9 @@ msgid "SMTP Pasvorto"
 msgstr "Пароль SMTP"
 
 #: motioneye/templates/main.html:1062
+#, fuzzy
 msgid "your SMTP account password; for Gmail, use an app password from your Google account, as Gmail refuses the account password itself"
-msgstr ""
+msgstr "ваш пароль облікового запису SMTP; для Gmail використовуйте пароль додатку з облікового запису Google, оскільки Gmail направляється з паролем облікового запису"
 
 #: motioneye/templates/main.html:1065
 msgid "De adreso"
@@ -1441,16 +1454,19 @@ msgid "Agordi kutimon De adreso, se via SMTP-servo postulas unu (la unua destina
 msgstr "Налаштуйте замовлення адреси, якщо ваша послуга SMTP вимагає (перша адреса електронної пошти призначення буде використана, якщо залишиться порожньою)."
 
 #: motioneye/templates/main.html:1070
+#, fuzzy
 msgid "Encryption"
-msgstr ""
+msgstr "Розшифрування"
 
 #: motioneye/templates/main.html:1073
+#, fuzzy
 msgid "none"
-msgstr ""
+msgstr "ні"
 
 #: motioneye/templates/main.html:1078
+#, fuzzy
 msgid "how the connection to your SMTP server is encrypted: TLS encrypts it from the start (usually port 465), STARTTLS connects unencrypted and then switches to encryption (usually port 587); choose what your provider names"
-msgstr ""
+msgstr "як зашифрований матеріал до ваших моделей SMTP: TLS розшифровує його від початку (повністю 465), STARTTLS з'єднує нешифровані, а потім переключає шифрування (Figureport 587); оберіть, які улюблені імена"
 
 #: motioneye/templates/main.html:1086
 msgid "Aldonitaj bildoj tempo-intervalo"
@@ -1501,12 +1517,14 @@ msgid "Kreu novan babilejon al id_chatbot (@id_chatbot) kaj elektu starti. La ba
 msgstr "Створіть новий чат до id_chatbot (@id_chatbot) та виберіть Start. Чат поверне необхідний номер для цього поля."
 
 #: motioneye/templates/main.html:1114
+#, fuzzy
 msgid "Topic ID (optional)"
-msgstr ""
+msgstr "Тема Ідентифікатор (за бажанням)"
 
 #: motioneye/templates/main.html:1116
+#, fuzzy
 msgid "Leave blank for General or for chats without topics. For another topic, copy its link from the topic list and enter the last number (for example, 42 in t.me/c/123456789/42)."
-msgstr ""
+msgstr "Залишити коментар або відгук без обговорення. Для іншого домену скопіюйте канавку з списку правди і заглиблює останнє число (наприклад, 42 в т.me/c/123456789/42)."
 
 #: motioneye/templates/main.html:1119
 msgid "Alkroĉitaj Bildoj Tempo"
@@ -1517,20 +1535,24 @@ msgid "difinas la bildan serĉtempan intervalon por krei telegramajn aldonojn (p
 msgstr "Визначає інтервал пошуку зображення -час для створення доповнень Telegram (більш високі значення генерують більше зображень за рахунок збільшення затримки сповіщення); Встановити 0, щоб запобігти додаванням зображення -on; Ви також повинні ввімкнути нерухомі зображення, щоб це спрацювало; Вам захочеться грати з цим номером, поки не буде надіслано зображення. Хороший стартовий номер - 30, якщо ви встановлюєте стаціонарні зображення на один запущений рух зображення. Для запущеного стандартного руху встановіть це набагато нижче."
 
 #: motioneye/templates/main.html:1124
+#, fuzzy
 msgid "Send the text first"
-msgstr ""
+msgstr "Надіслати текст першим"
 
 #: motioneye/templates/main.html:1126
+#, fuzzy
 msgid "send the message as soon as motion is detected, and the pictures afterwards as replies to it; otherwise the whole notification waits for the pictures"
-msgstr ""
+msgstr "надсилання повідомлення, як тільки рух, так і зображення, на відміну від його; вся замітка буде очікувана для зображень"
 
 #: motioneye/templates/main.html:1129
+#, fuzzy
 msgid "Send Movies"
-msgstr ""
+msgstr "Надіслати фільми"
 
 #: motioneye/templates/main.html:1131
+#, fuzzy
 msgid "send each movie when its recording ends, as a video of at most 50 MB, the most a bot can send; larger movies are not sent"
-msgstr ""
+msgstr "надсилання кожного фільму при його запису закінчується, як відео на більш ніж 50 Мб, більшість бота може розсилатися; більший зміст примітки"
 
 #: motioneye/templates/main.html:1134
 msgid "API-Informoj"
