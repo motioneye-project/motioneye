@@ -600,7 +600,9 @@ async def get_media_content(
             f'on {pretty_camera_url(local_config)}: {utils.pretty_http_error(response)}'
         )
 
-        return utils.CommonExternalResponse(error=utils.pretty_http_error(response))
+        return utils.CommonExternalResponse(
+            error=utils.pretty_http_error(response), code=response.code
+        )
 
     return utils.CommonExternalResponse(result=response.body)
 

@@ -316,6 +316,13 @@ class BaseHandler(RequestHandler):
         except RuntimeError:
             pass  # nevermind
 
+    def finish_failed_fetch(self, msg: str, code: int | None) -> None:
+        """Answer that a file of a remote camera could not be fetched: 404 when its
+        motionEye says that it is not there, 502 for anything else."""
+
+        self.set_status(404 if code == 404 else 502)
+        self.finish_json({'error': msg})
+
     async def remote_download_name(self, camera_config, camera_id, filename) -> str:
         """The name a movie or picture of a remote camera is downloaded as through this
         hub: after the camera, the folders and the file, as on the camera's own motionEye.
