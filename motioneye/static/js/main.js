@@ -10,6 +10,7 @@ var inProgress = false;
 var refreshInterval = 15; /* milliseconds */
 var framerateFactor = 1;
 var resolutionFactor = 1;
+var activeActions = {}; /* names used by the depends-on-action attribute */
 var basePath = null;
 // regex definitions for input sanity checks in frontend
 // they must match the ones in motioneye/config.py
@@ -1442,7 +1443,8 @@ function enableMaskEdit(cameraId, maskClass, width, height) {
 
     var selectedCameraId = $('#cameraSelect').val();
     if (selectedCameraId && (!cameraId || cameraId == selectedCameraId)) {
-        $('#'+maskClass+'MaskSaveButton, #'+maskClass+'MaskClearButton, #'+maskClass+'MaskInvertButton').css('display', 'inline-block');
+        $('#'+maskClass+'MaskSaveButton').css('display', 'inline-block');
+        setActionActive(maskClass+'MaskEdit', true);
         $('#'+maskClass+'MaskEditButton').css('display', 'none');
     }
 
@@ -1456,14 +1458,17 @@ function disableMaskEdit(maskClass) {
         /* disable mask editor regardless of the mask class */
         disableMaskOverlay();
         $('.edit-mask-button').css('display', 'inline-block');
-        $('.save-mask-button, .clear-mask-button').css('display', 'none');
+        $('.save-mask-button').css('display', 'none');
+        setActionActive('motionMaskEdit', false);
+        setActionActive('privacyMaskEdit', false);
     } else {
-        if ($('#'+maskClass+'MaskSaveButton').css('display') !== 'none') {
+        if (activeActions[maskClass+'MaskEdit']) {
             /* only disable mask overlay if it is for the same mask class*/
             disableMaskOverlay();
         }
         $('#'+maskClass+'MaskEditButton').css('display', 'inline-block');
-        $('#'+maskClass+'MaskSaveButton, #'+maskClass+'MaskClearButton, #'+maskClass+'MaskInvertButton').css('display', 'none');
+        $('#'+maskClass+'MaskSaveButton').css('display', 'none');
+        setActionActive(maskClass+'MaskEdit', false);
     }
 }
 
@@ -1543,6 +1548,15 @@ function closeSettings() {
 
 function isSettingsOpen() {
     return $('div.settings').hasClass('open');
+}
+
+function setActionActive(name, active) {
+    if (!!activeActions[name] === active) {
+        return;
+    }
+
+    activeActions[name] = active;
+    updateConfigUI();
 }
 
 function updateConfigUI() {
@@ -1689,6 +1703,13 @@ function updateConfigUI() {
 
         if (!conditionOk) {
             $tr.each(markHideLogic);
+        }
+    });
+
+    /* rows that only show while an action is active */
+    $('tr[depends-on-action]').each(function () {
+        if (!activeActions[$(this).attr('depends-on-action')]) {
+            $(this).each(markHideLogic);
         }
     });
 

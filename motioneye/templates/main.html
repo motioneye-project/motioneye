@@ -287,12 +287,12 @@
                             </td>
                             <td><span class="help-mark" title="{{ _("alklaku ĉi tiun butonon por ebligi/malebligi la maskan redaktilon") }}">?</span></td>
                         </tr>
-                        <tr class="settings-item" depends="privacyMask">
+                        <tr class="settings-item" depends="privacyMask" depends-on-action="privacyMaskEdit">
                             <td class="settings-item-label"><span class="settings-item-label"></span></td>
                             <td class="settings-item-value"><div class="button normal-button clear-mask-button" id="privacyMaskClearButton">{{ _("Purigi maskon") }}</div></td>
                             <td><span class="help-mark" title="{{ _("Alklaku ĉi tiun butonon por malplenigi la nunan maskon.") }}">?</span></td>
                         </tr>
-                        <tr class="settings-item" depends="privacyMask">
+                        <tr class="settings-item" depends="privacyMask" depends-on-action="privacyMaskEdit">
                             <td class="settings-item-label"><span class="settings-item-label"></span></td>
                             <td class="settings-item-value"><div class="button normal-button clear-mask-button" id="privacyMaskInvertButton">{{ _("Invert Mask") }}</div></td>
                             <td><span class="help-mark" title="{{ _("click this button to invert the current mask: masked areas become free and free areas masked") }}">?</span></td>
@@ -982,12 +982,12 @@
                             </td>
                             <td><span class="help-mark" title="{{ _("Alklaku ĉi tiun butonon por ebligi/malebligi la maskan redaktilon.") }}">?</span></td>
                         </tr>
-                        <tr class="settings-item" depends="motionMask motionMaskType=editable">
+                        <tr class="settings-item" depends="motionMask motionMaskType=editable" depends-on-action="motionMaskEdit">
                             <td class="settings-item-label"><span class="settings-item-label"></span></td>
                             <td class="settings-item-value"><div class="button normal-button clear-mask-button" id="motionMaskClearButton">{{ _("Purigi maskon") }}</div></td>
                             <td><span class="help-mark" title="{{ _("Alklaku ĉi tiun butonon por malplenigi la nunan maskon.") }}">?</span></td>
                         </tr>
-                        <tr class="settings-item" depends="motionMask motionMaskType=editable">
+                        <tr class="settings-item" depends="motionMask motionMaskType=editable" depends-on-action="motionMaskEdit">
                             <td class="settings-item-label"><span class="settings-item-label"></span></td>
                             <td class="settings-item-value"><div class="button normal-button clear-mask-button" id="motionMaskInvertButton">{{ _("Invert Mask") }}</div></td>
                             <td><span class="help-mark" title="{{ _("click this button to invert the current mask: masked areas become free and free areas masked") }}">?</span></td>

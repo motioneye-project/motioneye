@@ -395,8 +395,7 @@ div.test-button {
     background: #317CAD;
 }
 
-div.save-mask-button,
-div.clear-mask-button {
+div.save-mask-button {
     display: none;
 }
 
