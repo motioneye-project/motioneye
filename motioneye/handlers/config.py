@@ -838,7 +838,9 @@ class ConfigHandler(BaseHandler):
         camera_config = config.get_camera(camera_id)
 
         if utils.is_local_motion_camera(camera_config):
-            missing = [f for f in _TEST_FIELDS.get(what, []) if f not in data]
+            # JSON may hold a list or an object, which are no key to look up
+            fields = _TEST_FIELDS.get(what, []) if isinstance(what, str) else []
+            missing = [f for f in fields if f not in data]
             if missing:
                 self.finish_json_with_error('missing ' + ', '.join(missing))
                 return

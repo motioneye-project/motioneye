@@ -52,6 +52,49 @@ class TestFieldsTest(HandlerTestCase):
             self.assert_refused('upload_service', {}, 'missing service')
         test_access.assert_not_called()
 
+    def test_an_upload_service_without_its_settings(self):
+        for service, missing in (
+            ('dropbox', 'location'),
+            ('ftp', 'server, port, location'),
+            ('sftp', 'server, port, location'),
+            ('webdav', 'endpoint_url, location'),
+        ):
+            with self.subTest(service=service):
+                self.assert_refused(
+                    'upload_service', {'service': service}, f'missing {missing}'
+                )
+
+    def test_an_upload_service_with_settings_it_cannot_read(self):
+        for body in (
+            {'service': 'ftp', 'server': 'nas', 'port': 'abc', 'location': '/'},
+            {'service': 'sftp', 'server': 'nas', 'port': 'abc', 'location': '/'},
+            {'service': 'dropbox', 'location': 5},
+            {'service': ['ftp']},
+        ):
+            with self.subTest(body=body):
+                response = self._test('upload_service', body)
+
+                self.assertEqual(200, response.code)
+                self.assertTrue(loads(response.body)['error'])
+
+    def test_a_test_that_is_not_named_by_text_is_unknown(self):
+        for what in (['email'], {'email': True}):
+            with self.subTest(what=what):
+                response = self.fetch(
+                    '/config/1/test/',
+                    method='POST',
+                    body=dumps({'what': what}),
+                    headers={
+                        'Cookie': self.make_session_cookie('admin'),
+                        'Content-Type': 'application/json',
+                    },
+                )
+
+                self.assertEqual(400, response.code)
+                self.assertEqual(
+                    {'error': f'unknown test {what}'}, loads(response.body)
+                )
+
     def test_a_network_share_without_its_server(self):
         with patch('motioneye.controls.smbctl.test_share') as test_share:
             self.assert_refused(
