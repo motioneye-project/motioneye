@@ -1,6 +1,7 @@
 from json import dumps, loads
 from unittest.mock import patch
 
+from motioneye import config
 from motioneye.handlers.config import ConfigHandler
 from tests.test_handlers import HandlerTestCase
 
@@ -58,6 +59,39 @@ class AddCameraFieldsTest(HandlerTestCase):
         self.assert_refused(
             {'proto': 'netcam', 'path': '/'}, 'missing scheme, host, port, username'
         )
+
+    def test_a_type_that_is_not_known_needs_a_url(self):
+        self.assert_refused({'proto': 'foo'}, 'missing url')
+        self.assert_refused(dict(_NETCAM, proto='foo'), 'missing url')
+
+    def test_a_type_that_is_not_known_is_added_by_its_url(self):
+        url = 'http://cam.example/stream'
+        with patch('motioneye.config.get_camera_ids', return_value=[]):
+            _response, set_camera = self._add({'proto': 'foo', 'url': url})
+
+        set_camera.assert_called_once()
+        self.assertEqual(url, set_camera.call_args.args[1]['@url'])
+
+    def test_a_field_that_is_null(self):
+        self.assert_refused({'proto': None}, 'missing proto')
+        self.assert_refused({'proto': 'v4l2', 'path': None}, 'missing path')
+        self.assert_refused({'proto': 'foo', 'url': None}, 'missing url')
+        for proto in ('netcam', 'mjpeg'):
+            for field in ('scheme', 'host', 'path'):
+                with self.subTest(proto=proto, field=field):
+                    self.assert_refused(
+                        dict(_NETCAM, proto=proto, **{field: None}), f'missing {field}'
+                    )
+
+    def test_a_field_that_may_be_null(self):
+        remote = {'proto': 'motioneye', 'scheme': None, 'port': None, 'path': None}
+        for details in (dict(_NETCAM, port=None, username=None), remote):
+            config._check_camera_details({'host': 'cam.example', **details})
+
+    def test_details_that_are_not_an_object(self):
+        for body in ([], None):
+            with self.subTest(body=body):
+                self.assert_refused(body, 'the camera details must be an object')
 
     def test_a_netcam_without_a_username(self):
         details = dict(_NETCAM)

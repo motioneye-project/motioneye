@@ -687,6 +687,10 @@ class ConfigHandler(BaseHandler):
 
             raise
 
+        if not isinstance(device_details, dict):
+            self.finish_json_with_error('the camera details must be an object')
+            return
+
         try:
             camera_config = config.add_camera(device_details)
 
