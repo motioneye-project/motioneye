@@ -22,8 +22,9 @@ class BaseHandlerTest(HandlerTestCase):
 
     def test_get_argument_no_object_in_json(self):
         handler = self.get_handler(MagicMock(body='"{{{"'))
-        with self.assertRaises(AttributeError):
+        with self.assertRaises(HTTPError) as cm:
             handler.get_argument('myarg')
+        self.assertEqual(400, cm.exception.status_code)
 
     def test_get_argument_empty_json(self):
         handler = self.get_handler(MagicMock(body='""'))
@@ -56,6 +57,25 @@ class BaseHandlerTest(HandlerTestCase):
         )
         self.assertEqual(400, response.code)
         self.assertEqual({'error': 'invalid json body'}, json.loads(response.body))
+
+    def test_post_with_json_that_is_not_an_object_is_a_bad_request(self):
+        for path in ('/login', '/config/1/set/', '/config/add/', '/config/1/test/'):
+            for body in ('[1]', '"text"', '5'):
+                with self.subTest(path=path, body=body):
+                    response = self.fetch(
+                        path,
+                        method='POST',
+                        body=body,
+                        headers={
+                            'Cookie': self.make_session_cookie('admin'),
+                            'Content-Type': 'application/json',
+                        },
+                    )
+                    self.assertEqual(400, response.code)
+                    self.assertEqual(
+                        {'error': 'the json body must be an object'},
+                        json.loads(response.body),
+                    )
 
     def test_finish_once_finished_answers_a_done_future(self):
         handler = self.get_handler(MagicMock(body='""'))

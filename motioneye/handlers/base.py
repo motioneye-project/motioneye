@@ -147,6 +147,10 @@ class BaseHandler(RequestHandler):
                 except ValueError:
                     raise HTTPError(400, 'invalid json body') from None
 
+                # an empty one, such as [] or null, counts as no arguments
+                if data and not isinstance(data, dict):
+                    raise HTTPError(400, 'the json body must be an object')
+
             self._json = data
 
         return self._json
