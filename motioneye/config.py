@@ -922,17 +922,19 @@ def _check_camera_details(device_details: dict) -> None:
 
     proto = device_details.get('proto')
     fields = ['proto']
-    nullable = ['port', 'username']
+    nullable = []
     if proto in ['v4l2', 'mmal']:
         fields += ['path']
 
     elif proto in ['netcam', 'mjpeg', 'motioneye']:
         fields += ['scheme', 'host', 'port', 'path']
-        if proto == 'motioneye':
-            nullable += ['scheme', 'path']  # these have a default
+        if proto != 'motioneye':
+            # left out of the URL; a remote camera's is saved as it is
+            nullable += ['port']
 
-        elif proto == 'netcam':
+        if proto == 'netcam':
             fields += ['username']
+            nullable += ['username']
             if device_details.get('username'):
                 fields += ['password']
 

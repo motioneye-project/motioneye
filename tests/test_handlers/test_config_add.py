@@ -83,10 +83,18 @@ class AddCameraFieldsTest(HandlerTestCase):
                         dict(_NETCAM, proto=proto, **{field: None}), f'missing {field}'
                     )
 
+    def test_a_remote_camera_with_a_field_that_is_null(self):
+        # saving the camera would fail on it
+        for field in ('scheme', 'host', 'port', 'path'):
+            with self.subTest(field=field):
+                self.assert_refused(
+                    dict(_NETCAM, proto='motioneye', **{field: None}),
+                    f'missing {field}',
+                )
+
     def test_a_field_that_may_be_null(self):
-        remote = {'proto': 'motioneye', 'scheme': None, 'port': None, 'path': None}
-        for details in (dict(_NETCAM, port=None, username=None), remote):
-            config._check_camera_details({'host': 'cam.example', **details})
+        config._check_camera_details(dict(_NETCAM, port=None, username=None))
+        config._check_camera_details(dict(_NETCAM, proto='mjpeg', port=None))
 
     def test_details_that_are_not_an_object(self):
         for body in ([], None):
