@@ -127,6 +127,10 @@ class MoviePlaybackHandler(StaticFileHandler, BaseHandler):
         # assuming simple mjpeg camera
         raise HTTPError(400, 'unknown operation')
 
+    async def head(self, camera_id: str, filename: str) -> None:  # type: ignore[override]
+        # StaticFileHandler.head() takes a single path, not the camera and the file
+        await self.get(camera_id, filename, include_body=False)
+
     def on_finish(self) -> None:
         # delete any cached file older than an hour
         stale_time: float = time() - (60 * 60)
