@@ -915,8 +915,45 @@ def motion_resolution_support(url: str) -> bool:
     )
 
 
+def _check_camera_details(device_details: dict) -> None:
+    """Raises a ValueError naming the fields that add_camera() needs and that
+    are missing or null, as they would otherwise end it with a KeyError or a
+    TypeError."""
+
+    proto = device_details.get('proto')
+    fields = ['proto']
+    nullable = []
+    if proto in ['v4l2', 'mmal']:
+        fields += ['path']
+
+    elif proto in ['netcam', 'mjpeg', 'motioneye']:
+        fields += ['scheme', 'host', 'port', 'path']
+        if proto != 'motioneye':
+            # left out of the URL; a remote camera's is saved as it is
+            nullable += ['port']
+
+        if proto == 'netcam':
+            fields += ['username']
+            nullable += ['username']
+            if device_details.get('username'):
+                fields += ['password']
+
+    elif proto is not None:  # added as an mjpeg camera
+        fields += ['url']
+
+    missing = [
+        f
+        for f in fields
+        if device_details.get(f) is None and not (f in nullable and f in device_details)
+    ]
+    if missing:
+        raise ValueError('missing ' + ', '.join(missing))
+
+
 def add_camera(device_details: dict) -> dict:
     global _camera_ids_cache
+
+    _check_camera_details(device_details)
 
     proto: str = device_details['proto']
     if proto in ['netcam', 'mjpeg']:

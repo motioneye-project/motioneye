@@ -446,7 +446,7 @@
         ],
         "responses": {
           "200": {
-            "description": "The new camera's settings, or an `error`, such as for a remote camera id that isn't a number.",
+            "description": "The new camera's settings, or an `error`, such as `missing host` for a field the camera needs, or for a remote camera id that isn't a number.",
             "content": {
               "application/json": {
                 "schema": {
