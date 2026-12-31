@@ -92,6 +92,7 @@ class ListMediaResponse:
 class CommonExternalResponse:
     result: Any = None
     error: Any = None
+    code: int | None = None  # the HTTP status of a failed request, where it matters
 
 
 def cast_future(obj: Awaitable[Any]) -> Future:

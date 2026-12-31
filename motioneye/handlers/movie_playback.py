@@ -106,7 +106,7 @@ class MoviePlaybackHandler(StaticFileHandler, BaseHandler):
                             'failed to download movie from '
                             f'{remote.pretty_camera_url(camera_config)}: {resp.error}'
                         )
-                        self.finish_json({'error': msg})
+                        self.finish_failed_fetch(msg, resp.code)
                         return
 
                     await get_running_loop().run_in_executor(

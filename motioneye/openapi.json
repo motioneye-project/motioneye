@@ -1449,6 +1449,9 @@
                 }
               }
             }
+          },
+          "502": {
+            "$ref": "#/components/responses/RemoteFetchFailed"
           }
         },
         "description": "Open to both users.",
@@ -2022,6 +2025,9 @@
                 }
               }
             }
+          },
+          "502": {
+            "$ref": "#/components/responses/RemoteFetchFailed"
           }
         },
         "description": "Open to both users.",
@@ -2081,6 +2087,9 @@
                 }
               }
             }
+          },
+          "502": {
+            "$ref": "#/components/responses/RemoteFetchFailed"
           }
         },
         "description": "Open to both users.",
@@ -2691,6 +2700,16 @@
       },
       "NoSuchCamera": {
         "description": "No such camera.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "RemoteFetchFailed": {
+        "description": "The file could not be fetched from the motionEye of a remote camera, such as when that is switched off.",
         "content": {
           "application/json": {
             "schema": {

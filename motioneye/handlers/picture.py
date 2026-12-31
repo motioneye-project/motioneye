@@ -434,10 +434,9 @@ class PictureHandler(BaseHandler):
                 camera_config, filename=filename, media_type='picture'
             )
             if resp.error:
-                self.finish_json(
-                    {
-                        'error': f'failed to download picture from {remote.pretty_camera_url(camera_config)}: {resp.error}'
-                    }
+                self.finish_failed_fetch(
+                    f'failed to download picture from {remote.pretty_camera_url(camera_config)}: {resp.error}',
+                    resp.code,
                 )
                 return
 
