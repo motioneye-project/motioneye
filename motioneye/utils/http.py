@@ -4,7 +4,7 @@ import inspect
 from dataclasses import dataclass
 from typing import Any
 
-__all__ = ('MjpegUrl', 'RtmpUrl', 'RtspUrl')
+__all__ = ('MjpegUrl', 'RtmpUrl', 'RtspUrl', 'RtspsUrl')
 
 
 @dataclass
@@ -59,6 +59,12 @@ class RtspUrl(StreamUrl):
 
 
 @dataclass
+class RtspsUrl(StreamUrl):
+    scheme: str = 'rtsps'
+    port: str = '322'
+
+
+@dataclass
 class MjpegUrl(StreamUrl):
     scheme: str = 'http'
-    port: str = '80'
+    port: str = ''  # none in the URL: the default of the scheme, 443 for https

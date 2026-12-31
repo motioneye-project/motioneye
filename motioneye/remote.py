@@ -18,9 +18,9 @@ from __future__ import annotations
 import json
 import logging
 import re
-from math import isfinite
-from time import time
-from urllib.parse import urlencode
+from math import inf, isfinite
+from time import monotonic, time
+from urllib.parse import quote, urlencode
 
 from tornado.httpclient import AsyncHTTPClient, HTTPRequest, HTTPResponse
 
@@ -28,6 +28,17 @@ from motioneye import settings, utils
 from motioneye.utils.authstate import generate_hmac_signature, generate_nonce
 
 _DOUBLE_SLASH_REGEX = re.compile('//+')
+
+
+def _quote(name: str) -> str:
+    """A file or folder name, made safe to put into a URL: a space becomes %20, a "#"
+    becomes %23, and so on. With a space left as it is, the other motionEye refuses
+    the request.
+
+    Characters that a URL path may contain anyway (RFC 3986) are left alone. So a name
+    of letters, digits and the usual signs, such as - _ . ( ) and +, is sent exactly
+    as it was before. Any other name is sent encoded and arrives as the same name."""
+    return quote(name, safe="/:@!$&'()*+,;=")
 
 
 def _make_request(
@@ -108,6 +119,9 @@ async def _send_request(request: HTTPRequest) -> HTTPResponse:
     return response
 
 
+_DEFAULT_PORTS = {'http': '80', 'https': '443'}
+
+
 def pretty_camera_url(local_config, camera=True):
     scheme = local_config.get('@scheme', local_config.get('scheme')) or 'http'
     host = local_config.get('@host', local_config.get('host'))
@@ -115,7 +129,10 @@ def pretty_camera_url(local_config, camera=True):
     path = local_config.get('@path', local_config.get('path')) or ''
 
     url = scheme + '://' + host
-    if port and str(port) not in ['80', '443']:
+    # only the scheme's own default port goes without saying: the URL is shown
+    # as a link and prefills the Edit credentials dialog, so http://nas:443
+    # must not become http://nas
+    if port and str(port) != _DEFAULT_PORTS.get(scheme.lower()):
         url += ':' + str(port)
 
     if path:
@@ -224,6 +241,28 @@ async def list_cameras(local_config) -> utils.GetCamerasResponse:
         return utils.GetCamerasResponse(cameras, None)
 
 
+# what the remote cameras are called, to name the files downloaded from them:
+# {where the camera is asked: (when it was last asked, its name)}
+_camera_names: dict[tuple, tuple[float, str]] = {}
+
+
+def _camera_key(local_config) -> tuple:
+    """Where a remote camera is asked. No two cameras have this in common."""
+    scheme, host, port, _, path, camera_id, _ = _remote_params(local_config)
+
+    return scheme, host, str(port), path, camera_id
+
+
+def _remember_camera_name(key: tuple, name) -> None:
+    """Notes what a remote camera is called, and that it was asked just now. Without a
+    name, as when the camera did not answer, the name it had last is kept."""
+    if name is None:
+        name = _camera_names.get(key, (-inf, ''))[1]
+
+    # no file name can be longer than 255 characters, so nothing longer is kept
+    _camera_names[key] = (monotonic(), str(name)[:255])
+
+
 async def get_config(local_config) -> utils.GetConfigResponse:
     scheme, host, port, remote_secret, path, camera_id, verify = _remote_params(
         local_config
@@ -233,6 +272,8 @@ async def get_config(local_config) -> utils.GetConfigResponse:
         f'getting config for remote camera {camera_id} on {pretty_camera_url(local_config)}'
     )
 
+    # taken before waiting for the answer: the camera's address can be edited meanwhile
+    key = _camera_key(local_config)
     request = _make_request(
         scheme,
         host,
@@ -279,7 +320,31 @@ async def get_config(local_config) -> utils.GetConfigResponse:
         ):
             del response['streaming_password']
 
+        # this hub names downloaded files after the camera, see get_camera_name()
+        _remember_camera_name(key, response.get('name'))
+
         return utils.GetConfigResponse(remote_ui_config=response, error=None)
+
+
+async def get_camera_name(local_config) -> str:
+    """The name that a remote camera has on its own motionEye, or an empty text when
+    it was never found out.
+
+    A hub needs it to name a downloaded file: what the hub itself stores about a remote
+    camera is its address, not its name. The name comes with the camera's settings and
+    is remembered every time this hub fetches them, for example when its page is
+    opened. The camera is asked here only when that was a minute ago or longer. When
+    it does not answer, the name it had last is kept and it is left alone for a minute."""
+    key = _camera_key(local_config)
+    asked, name = _camera_names.get(key, (-inf, ''))
+    if monotonic() - asked >= 60:
+        resp = await get_config(local_config)  # remembers the name when it gets one
+        if resp.remote_ui_config is None:
+            _remember_camera_name(key, None)
+
+        name = _camera_names.get(key, (-inf, name))[1]
+
+    return name
 
 
 async def set_config(local_config, ui_config) -> str | None:
@@ -372,19 +437,20 @@ async def get_authorize_url(local_config, service: str) -> str | None:
         query={'service': service},
         validate_cert=verify,
     )
-    try:
-        response = await AsyncHTTPClient().fetch(request, raise_error=False)
+    response = await _send_request(request)
+    url = None
+    if not response.error:
+        try:
+            url = json.loads(response.body).get('url')
 
-    except Exception as e:
-        logging.error(f'failed to get the authorization url of {service}: {e}')
-        return None
+        except (ValueError, AttributeError):  # e.g. a 0.45.0b1 remote's redirect
+            pass
 
-    # the remote answers with a redirect to the authorization url
-    url = response.headers.get('Location') if response.code in (301, 302) else None
     if not url:
+        problem = utils.pretty_http_error(response) if response.error else response.code
         logging.error(
             f'failed to get the authorization url of {service} from remote camera '
-            f'{camera_id}, on {pretty_camera_url(local_config)}: {response.code}'
+            f'{camera_id}, on {pretty_camera_url(local_config)}: {problem}'
         )
 
     return url
@@ -515,7 +581,7 @@ async def get_media_content(
         f'downloading file {filename} of remote camera {camera_id} on {pretty_camera_url(local_config)}'
     )
 
-    path += f'/{media_type}/{camera_id}/download/{filename}'
+    path += f'/{media_type}/{camera_id}/download/{_quote(filename)}'
 
     # timeout here is 10 times larger than usual - we expect a big delay when fetching the media list
     request = _make_request(
@@ -556,7 +622,7 @@ async def make_zipped_content(
         )
     )
 
-    prepare_path = path + f'/{media_type}/{camera_id}/zipped/{group}/'
+    prepare_path = path + f'/{media_type}/{camera_id}/zipped/{_quote(group)}/'
 
     # timeout here is 100 times larger than usual - we expect a big delay
     request = _make_request(
@@ -610,7 +676,7 @@ async def get_zipped_content(
         f'downloading zip file for remote camera {camera_id} on {pretty_camera_url(local_config)}'
     )
 
-    p = path + f'/{media_type}/{camera_id}/zipped/{group}/?key={key}'
+    p = path + f'/{media_type}/{camera_id}/zipped/{_quote(group)}/'
 
     request = _make_request(
         scheme,
@@ -618,6 +684,7 @@ async def get_zipped_content(
         port,
         remote_secret,
         p,
+        query={'key': key},
         timeout=10 * settings.REMOTE_REQUEST_TIMEOUT,
         validate_cert=verify,
     )
@@ -661,7 +728,7 @@ async def make_timelapse_movie(
 
     logging.debug(msg)
 
-    path += f'/picture/{camera_id}/timelapse/{group}/?interval={interval}&framerate={framerate}'
+    path += f'/picture/{camera_id}/timelapse/{_quote(group)}/?interval={interval}&framerate={framerate}'
 
     request = _make_request(
         scheme,
@@ -720,7 +787,7 @@ async def check_timelapse_movie(
         f'checking timelapse movie status for remote camera {camera_id} on {pretty_camera_url(local_config)}'
     )
 
-    p = path + f'/picture/{camera_id}/timelapse/{group}/?check=true'
+    p = path + f'/picture/{camera_id}/timelapse/{_quote(group)}/?check=true'
     request = _make_request(scheme, host, port, remote_secret, p, validate_cert=verify)
     response = await _send_request(request)
 
@@ -762,7 +829,7 @@ async def get_timelapse_movie(
         f'downloading timelapse movie for remote camera {camera_id} on {pretty_camera_url(local_config)}'
     )
 
-    p = path + f'/picture/{camera_id}/timelapse/{group}/?key={key}'
+    p = path + f'/picture/{camera_id}/timelapse/{_quote(group)}/'
 
     request = _make_request(
         scheme,
@@ -770,6 +837,7 @@ async def get_timelapse_movie(
         port,
         remote_secret,
         p,
+        query={'key': key},
         timeout=10 * settings.REMOTE_REQUEST_TIMEOUT,
         validate_cert=verify,
     )
@@ -808,7 +876,7 @@ async def get_media_preview(
         f'getting file preview for {filename} of remote camera {camera_id} on {pretty_camera_url(local_config)}'
     )
 
-    path += f'/{media_type}/{camera_id}/preview/{filename}'
+    path += f'/{media_type}/{camera_id}/preview/{_quote(filename)}'
 
     query = {}
 
@@ -846,7 +914,7 @@ async def del_media_content(
         f'deleting file {filename} of remote camera {camera_id} on {pretty_camera_url(local_config)}'
     )
 
-    path += f'/{media_type}/{camera_id}/delete/{filename}'
+    path += f'/{media_type}/{camera_id}/delete/{_quote(filename)}'
 
     request = _make_request(
         scheme,
@@ -890,7 +958,7 @@ async def del_media_group(
         )
     )
 
-    path += f'/{media_type}/{camera_id}/delete_all/{group}/'
+    path += f'/{media_type}/{camera_id}/delete_all/{_quote(group)}/'
 
     request = _make_request(
         scheme,

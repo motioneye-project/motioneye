@@ -44,6 +44,25 @@ docker run \
 
 Use `docker volume ls` to view existing volumes.
 
+## Camera devices
+
+A container sees no camera devices of the host unless they are passed to it.
+To pass every `/dev/video*` node there is, add one `--device` for each:
+
+```bash
+docker run \
+  $(for d in /dev/video*; do printf -- '--device %s ' "$d"; done) \
+  ...
+```
+
+The devices are fixed when the container is created, so after plugging in
+another camera, stop the container and run the same command again.
+
+With Docker Compose, `docker compose` reads `docker-compose.override.yml` next
+to `docker-compose.yml` by itself. List the devices under `devices:` there, as
+in the example override file, and run `docker compose up -d` again after adding
+one.
+
 ## Running as a non-root user
 
 By default, motionEye and motion run as root inside the container, hence their

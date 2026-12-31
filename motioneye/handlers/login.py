@@ -21,6 +21,7 @@ import logging
 from hashlib import sha1
 from ipaddress import IPv4Network, IPv6Address, IPv6Network, ip_address, ip_network
 from math import ceil
+from re import fullmatch
 from secrets import compare_digest
 from time import monotonic
 from typing import Any
@@ -156,8 +157,18 @@ def verify_argon2_password(stored_hash, plaintext_password):
 
 
 def verify_legacy_sha1_password(stored_hash, plaintext_password):
-    candidate = sha1(plaintext_password.encode()).hexdigest()  # nosec: B324
+    candidate = sha1(plaintext_password.encode()).hexdigest()  # noqa: S324
     return compare_digest(candidate, stored_hash)
+
+
+def verify_legacy_password(stored, password):
+    # motionEye 0.44 and older saved the admin password as its SHA1 hash and the
+    # normal one as plain text. A hash is checked only as a hash: the hash itself,
+    # as found in motion.conf or a backup, must not sign in.
+    if fullmatch('[0-9a-f]{40}', stored):
+        return verify_legacy_sha1_password(stored, password)
+
+    return compare_digest(password.encode(), stored.encode())
 
 
 def should_use_secure_cookie(handler):
@@ -198,9 +209,10 @@ class LoginHandler(BaseHandler):
         if wait:
             self.set_header('Retry-After', str(wait))
             self.set_status(429)
-            return self.finish_json(
+            self.finish_json(
                 {'error': 'too many failed login attempts', 'retry_after': wait}
             )
+            return
 
         body = self.get_json() or {}
         username: str = self.get_argument('username', body.get('username') or '')
@@ -208,7 +220,8 @@ class LoginHandler(BaseHandler):
 
         if username == '':
             self.set_status(400)
-            return self.finish_json({'error': 'username is required'})
+            self.finish_json({'error': 'username is required'})
+            return
 
         main_config: dict = config.get_main()
 
@@ -232,20 +245,21 @@ class LoginHandler(BaseHandler):
 
         else:
             self.set_status(401)
-            return self.finish_json({'error': 'invalid credentials'})
+            self.finish_json({'error': 'invalid credentials'})
+            return
 
         try:
             if hash_type == 'argon2':
                 if not verify_argon2_password(stored_hash, password):
                     self.set_status(401)
-                    return self.finish_json({'error': 'invalid credentials'})
+                    self.finish_json({'error': 'invalid credentials'})
+                    return
 
             elif hash_type == 'legacy':
-                if password != stored_hash and not verify_legacy_sha1_password(
-                    stored_hash, password
-                ):
+                if not verify_legacy_password(stored_hash, password):
                     self.set_status(401)
-                    return self.finish_json({'error': 'invalid credentials'})
+                    self.finish_json({'error': 'invalid credentials'})
+                    return
 
                 if user_type == 'admin':
                     config.set_admin_password(password)
@@ -255,31 +269,43 @@ class LoginHandler(BaseHandler):
                 mark_user_migrated(user_type)
 
             elif hash_type == 'missing':
-                if password != '':  # nosec: B105
+                if password != '':
                     self.set_status(401)
-                    return self.finish_json({'error': 'invalid credentials'})
+                    self.finish_json({'error': 'invalid credentials'})
+                    return
 
             else:
                 self.set_status(401)
-                return self.finish_json({'error': 'invalid credentials'})
+                self.finish_json({'error': 'invalid credentials'})
+                return
 
         except Exception as e:
             logging.error(f'{user_type} authentication error: {e}')
             self.set_status(401)
-            return self.finish_json({'error': 'invalid credentials'})
+            self.finish_json({'error': 'invalid credentials'})
+            return
 
         # Only an admin login clears the counter, so a normal user cannot reset admin guesses.
         if user_type == 'admin':
             _failed_logins.pop(self.login_key, None)
 
+        # without "remember me" the cookie has no expiry date, so the browser drops it
+        # when it is closed; the session expires on the server all the same. API
+        # clients which do not send "remember" get the lasting cookie, as before
+        remember = self.get_argument('remember', None)
+        remember_me = remember is None or str(remember).lower() in ('1', 'true', 'on')
+
         session_id = create_session(user_type)
         self.set_signed_cookie(
             'user',
             session_id,
-            expires_days=session_expiry_seconds(user_type) / 86400,
+            expires_days=(
+                session_expiry_seconds(user_type) / 86400 if remember_me else None
+            ),
             httponly=True,
             secure=should_use_secure_cookie(self),
-            samesite='Strict',
+            # Lax: Strict causes problems on phones with PWAs
+            samesite='Lax',
         )
 
         response: dict[str, Any] = {'user': user_type}
@@ -289,4 +315,4 @@ class LoginHandler(BaseHandler):
 
         self.finish_json(response)
 
-        return None
+        return

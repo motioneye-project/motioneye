@@ -14,19 +14,22 @@
 #
 # You should have received a copy of the GNU General Public License
 # along with this program.  If not, see <http://www.gnu.org/licenses/>.
+from __future__ import annotations
 
 import json
 import logging
+from base64 import b64decode
 from secrets import token_hex
 from time import time
 
-from tornado.web import HTTPError, RequestHandler
+from tornado.concurrent import Future
+from tornado.web import HTTPError, RequestHandler, StaticFileHandler
 
-from motioneye import VERSION, config, template
+from motioneye import VERSION, apikeys, config, remote, template, utils
 from motioneye.settings import NORMAL_SESSION_EXPIRY_HOURS
 from motioneye.utils.authstate import verify_hmac_signature
 
-__all__ = ('BaseHandler', 'ManifestHandler', 'NotFoundHandler')
+__all__ = ('BaseHandler', 'ManifestHandler', 'NotFoundHandler', 'StaticHandler')
 
 # Session expiry: 24 hours
 _SESSION_EXPIRY_SECONDS: int = 86400
@@ -94,7 +97,22 @@ def invalidate_user_sessions(user_type):
         del _session_store[sid]
 
 
+def _done() -> Future[None]:
+    # nothing left to send: done, as the Future of Tornado's finish() would be
+    done: Future[None] = Future()
+    done.set_result(None)
+    return done
+
+
+# asks search engines to index and follow nothing that motionEye answers, errors
+# included (#1244); unlike a robots.txt, this also takes indexed pages out
+_ROBOTS_TAG = 'noindex, nofollow'
+
+
 class BaseHandler(RequestHandler):
+    # set once the request has been authenticated with an API key
+    api_key_used: bool = False
+
     def get_all_arguments(self) -> dict:
         keys = list(self.request.arguments.keys())
         arguments = {key: self.get_argument(key) for key in keys}
@@ -119,11 +137,17 @@ class BaseHandler(RequestHandler):
 
     def get_json(self):
         if not hasattr(self, '_json'):
-            self._json = None
-            if self.request.headers.get('Content-Type', '').startswith(
-                'application/json'
-            ):
-                self._json = json.loads(self.request.body)
+            data = None
+            # a request without a body has no JSON, whatever its Content-Type
+            if self.request.body and self.request.headers.get(
+                'Content-Type', ''
+            ).startswith('application/json'):
+                try:
+                    data = json.loads(self.request.body)
+                except ValueError:
+                    raise HTTPError(400, 'invalid json body') from None
+
+            self._json = data
 
         return self._json
 
@@ -141,16 +165,16 @@ class BaseHandler(RequestHandler):
 
         return argument
 
-    def set_default_headers(self):
+    def set_default_headers(self) -> None:
         self.set_header('X-Content-Type-Options', 'nosniff')
+        self.set_header('X-Robots-Tag', _ROBOTS_TAG)
 
-    def finish(self, chunk=None):
+    def finish(self, chunk: str | bytes | dict | None = None) -> Future[None]:
         if not self._finished:
             return super().finish(chunk=chunk)
 
         logging.debug('Already finished')
-
-        return None
+        return _done()
 
     def render(self, template_name, content_type='text/html', **context):
         self.set_header('Content-Type', content_type)
@@ -161,13 +185,68 @@ class BaseHandler(RequestHandler):
         content = template.render(template_name, **context)
         self.finish(content)
 
-    def finish_json(self, data=None):
+    def refuse_navigation(self) -> None:
+        # the session cookie is SameSite=Lax, so it comes along when another site
+        # links here: such a navigation asks for text/html, motionEye's own requests
+        # do not, and a hub's neither; to HTTPS and localhost, browsers also
+        # say so in Sec-Fetch-*
+        headers = self.request.headers
+        site = headers.get('Sec-Fetch-Site')
+        if (
+            headers.get('Sec-Fetch-Mode') == 'navigate'
+            or (site is not None and site != 'same-origin')
+            or 'text/html' in headers.get('Accept', '')
+        ):
+            raise HTTPError(403, 'this cannot be started by opening a link')
+
+    def finish_json(self, data=None) -> None:
         if data is None:
             data = {}
         self.set_header('Content-Type', 'application/json')
-        return self.finish(json.dumps(data))
+        self.finish(json.dumps(data))
+
+    def get_api_key(self) -> str | None:
+        """Return the API key sent with the request, if any.
+
+        Bearer is the usual way. The password of HTTP basic auth is accepted
+        too, for clients that can send nothing else, such as the still image
+        URL of a generic camera in Home Assistant; the user name is ignored.
+        """
+
+        header = self.request.headers.get('Authorization')
+        if not isinstance(header, str):
+            return None
+
+        scheme, _, value = header.partition(' ')
+        scheme = scheme.lower()
+        value = value.strip()
+
+        # Only keys count: a bearer token meant for something else, such as a
+        # proxy in front of motionEye, leaves the request to its session.
+        if scheme == 'bearer' and value.startswith(apikeys.TOKEN_PREFIX):
+            return value
+
+        if scheme == 'basic' and value:
+            try:
+                password = b64decode(value).decode('utf-8').partition(':')[2]
+
+            except (ValueError, UnicodeDecodeError):
+                return None
+
+            if password.startswith(apikeys.TOKEN_PREFIX):
+                return password
+
+        return None
 
     def get_current_user(self):
+        # Check for API key authentication (scripts and integrations). A key
+        # that is sent but not valid is a failed login, with no fallback to
+        # whatever cookie came with it.
+        api_key = self.get_api_key()
+        if api_key is not None:
+            self.api_key_used = True
+            return apikeys.verify(api_key)
+
         # Check for session-based authentication (via secure cookie)
         session_id = get_session_id(self)
         if session_id:
@@ -216,7 +295,7 @@ class BaseHandler(RequestHandler):
 
         return None
 
-    def _handle_request_exception(self, exception):
+    def _handle_request_exception(self, exception) -> None:
         try:
             if isinstance(exception, HTTPError):
                 logging.error(str(exception))
@@ -237,6 +316,25 @@ class BaseHandler(RequestHandler):
         except RuntimeError:
             pass  # nevermind
 
+    async def remote_download_name(self, camera_config, camera_id, filename) -> str:
+        """The name a movie or picture of a remote camera is downloaded as through this
+        hub: after the camera, the folders and the file, as on the camera's own motionEye.
+
+        This hub knows the remote camera's address but not its name: the name comes
+        from the camera's motionEye, see remote.get_camera_name(). When it was never
+        found out, the name starts with "Camera" and the number that the camera has
+        on this hub.
+
+        The camera is not asked when it is another hub that fetches the file through
+        this one: that hub gives the file a name itself and does not use this one."""
+        name = ''
+        if self.current_user != 'peer':
+            name = await remote.get_camera_name(camera_config)
+        if name == '':
+            name = f'Camera{camera_id}'
+
+        return utils.download_name(name, filename)
+
     @staticmethod
     def peer_allowed():
         def decorator(func):
@@ -246,7 +344,10 @@ class BaseHandler(RequestHandler):
         return decorator
 
     @staticmethod
-    def auth(admin=False, prompt=True):
+    def auth(admin=False, prompt=True, api_key=True):
+        """Let only signed-in users through, only the admin with admin=True,
+        and no API key with api_key=False."""
+
         def decorator(func):
             def wrapper(self, *args, **kwargs):
                 _admin = self.get_argument('_admin', None) == 'true'
@@ -257,14 +358,23 @@ class BaseHandler(RequestHandler):
                     if not getattr(func, '_peer_allowed', False):
                         self.set_header('Content-Type', 'application/json')
                         self.set_status(403)
-                        return self.finish_json({'error': 'unauthorized'})
+                        self.finish_json({'error': 'unauthorized'})
+                        # handlers await the methods they call
+                        return _done()
                     return func(self, *args, **kwargs)
 
                 if (user is None) or (user != 'admin' and (admin or _admin)):
                     self.set_header('Content-Type', 'application/json')
                     self.set_status(403)
 
-                    return self.finish_json({'error': 'unauthorized', 'prompt': prompt})
+                    self.finish_json({'error': 'unauthorized', 'prompt': prompt})
+                    return _done()
+
+                if not api_key and self.api_key_used:
+                    self.set_status(403)
+                    return self.finish_json(
+                        {'error': 'this cannot be done with an API key'}
+                    )
 
                 return func(self, *args, **kwargs)
 
@@ -283,14 +393,20 @@ class BaseHandler(RequestHandler):
 
 
 class NotFoundHandler(BaseHandler):
-    def get(self, *args, **kwargs):
+    def get(self, *args, **kwargs) -> None:
         raise HTTPError(404, 'not found')
 
     post = head = get
 
 
+class StaticHandler(StaticFileHandler):
+    # the files under /static/, which Tornado serves without BaseHandler
+    def set_default_headers(self) -> None:
+        self.set_header('X-Robots-Tag', _ROBOTS_TAG)
+
+
 class ManifestHandler(BaseHandler):
-    def get(self):
+    def get(self) -> None:
         self.set_header('Content-Type', 'application/manifest+json')
         self.set_header('Cache-Control', 'max-age=2592000')  # 30 days
         self.render('manifest.json')

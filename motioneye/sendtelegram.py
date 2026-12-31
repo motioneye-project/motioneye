@@ -24,35 +24,69 @@ import socket
 import time
 from collections.abc import Callable
 from datetime import datetime
-from io import BytesIO
+from http.client import HTTPException, HTTPSConnection
+from secrets import token_hex
 from urllib.parse import urlencode
 
-import pycurl
 from tornado.ioloop import IOLoop
 
 from motioneye import config, mediafiles, meyectl, motionctl, settings, utils
+
+_HOST = 'api.telegram.org'
+_CONNECT_TIMEOUT = 10
+# Telegram sometimes never answers a request it got: give up after this long
+# without data, rather than limiting the whole upload
+_STALL_TIMEOUT = 60
+# a socket timeout counts for the whole of a sendall(), so the body is sent in
+# pieces, each of which only has to go out within the stall timeout
+_UPLOAD_PIECE = 64 * 1024
+# the largest video a bot can send (#3259)
+MAX_VIDEO_SIZE = 50 * 1024 * 1024
 
 
 class TelegramError(RuntimeError):
     def __init__(self, code, description, retry_after):
         super().__init__(f'telegram replied {code}: {description}')
         self.retry_after = retry_after
+        self.topic_not_found = (
+            code == 400 and description == 'Bad Request: message thread not found'
+        )
 
 
-def _perform_once(c):
-    reply = BytesIO()
-    c.setopt(c.WRITEDATA, reply)
+class _NotConnected(OSError):
+    """Nothing of the request was sent, so it can be sent again."""
+
+
+def _post_once(path: str, body: bytes | list[bytes], content_type: str) -> dict:
+    # a body in parts is sent without joining them, not to hold a video twice
+    parts = [body] if isinstance(body, bytes) else body
+    # a new connection per request: none is reused after a stalled one
+    conn = HTTPSConnection(_HOST, timeout=_CONNECT_TIMEOUT)
     try:
-        c.perform()
+        try:
+            conn.connect()
 
-    except pycurl.error:
-        # curl would reuse a stalled HTTP/2 connection, so use new ones from now on
-        c.setopt(c.FRESH_CONNECT, 1)
-        raise
+        except OSError as e:
+            raise _NotConnected(f'could not connect to {_HOST}: {e}') from e
 
-    code = c.getinfo(c.RESPONSE_CODE)
+        conn.sock.settimeout(_STALL_TIMEOUT)
+        pieces = (
+            part[i : i + _UPLOAD_PIECE]
+            for part in parts
+            for i in range(0, len(part), _UPLOAD_PIECE)
+        )
+        length = sum(len(part) for part in parts)
+        headers = {'Content-Type': content_type, 'Content-Length': str(length)}
+        conn.request('POST', path, pieces, headers)
+        response = conn.getresponse()
+        code = response.status
+        reply = response.read()
+
+    finally:
+        conn.close()
+
     try:
-        result = json.loads(reply.getvalue())
+        result = json.loads(reply)
 
     except ValueError:
         result = {}
@@ -66,15 +100,17 @@ def _perform_once(c):
             else None,
         )
 
+    return result
 
-def _perform(c, retry):
+
+def _post(path: str, body: bytes | list[bytes], content_type: str, retry: bool) -> dict:
     try:
-        _perform_once(c)
-        return
+        return _post_once(path, body, content_type)
 
-    except pycurl.error as e:
-        # Telegram may have it once it was sent, even if the reply is lost or late
-        if not retry or c.getinfo(c.SIZE_UPLOAD) > 0:
+    except _NotConnected as e:
+        # once something was sent, Telegram may have it even if the reply is lost
+        # or late, so only a request that never went out is sent again
+        if not retry:
             raise
 
         delay = 5
@@ -91,51 +127,147 @@ def _perform(c, retry):
         logging.warning(f'{e}, retrying in {delay}s')
 
     time.sleep(delay)
-    _perform_once(c)
+    return _post_once(path, body, content_type)
 
 
-def send_message(api_key, chat_id, message, files, retry=True):
-    telegram_message_url = f'https://api.telegram.org/bot{api_key}/sendMessage'
-    telegram_photo_url = f'https://api.telegram.org/bot{api_key}/sendPhoto'
-    c = pycurl.Curl()
-    c.setopt(c.POST, 1)
-    c.setopt(c.CONNECTTIMEOUT, 10)
-    c.setopt(c.LOW_SPEED_LIMIT, 1)
-    c.setopt(c.LOW_SPEED_TIME, 60)
-    c.setopt(c.URL, telegram_message_url)
-    try:
-        if not files:
-            logging.info('no files')
-            c.setopt(c.POSTFIELDS, urlencode({'chat_id': chat_id, 'text': message}))
-            _perform(c, retry)
-        else:
-            logging.info('files present')
-            failed = 0
-            for f in files:
-                c.setopt(c.URL, telegram_photo_url)
-                # Send photos
-                c.setopt(
-                    c.HTTPPOST,
-                    [
-                        ("chat_id", chat_id),
-                        ("caption", message.encode()),
-                        ("photo", (c.FORM_FILE, os.fsencode(f))),
-                    ],
-                )
-                try:
-                    _perform(c, retry)
+def _file_form(
+    destination: dict[str, str],
+    caption: str,
+    filename: str,
+    reply_to: int | None = None,
+    field: str = 'photo',
+) -> tuple[list[bytes], str]:
+    boundary = token_hex(16)
+    name = os.path.basename(filename).replace('"', '')
+    with open(filename, 'rb') as f:
+        content = f.read()
 
-                except (RuntimeError, pycurl.error) as e:
-                    logging.error(f'failed to send "{os.path.basename(f)}": {e}')
-                    failed += 1
+    fields = destination.copy()
+    if caption:
+        fields['caption'] = caption
+    if reply_to is not None:
+        # a reply to the text sent first; still sent if that text is gone
+        fields['reply_parameters'] = json.dumps(
+            {'message_id': reply_to, 'allow_sending_without_reply': True}
+        )
+    if field == 'video':
+        fields['supports_streaming'] = 'true'  # played while it downloads
 
-            if failed > 0:
-                raise RuntimeError(f'{failed} of {len(files)} pictures not sent')
+    lines = []
+    for key, value in fields.items():
+        lines += [
+            f'--{boundary}',
+            f'Content-Disposition: form-data; name="{key}"',
+            '',
+            value,
+        ]
+    lines += [
+        f'--{boundary}',
+        f'Content-Disposition: form-data; name="{field}"; filename="{name}"',
+        'Content-Type: application/octet-stream',
+        '',
+    ]
+    head = '\r\n'.join(lines).encode() + b'\r\n'
+    body = [head, content, f'\r\n--{boundary}--\r\n'.encode()]
 
-    finally:
-        c.close()
+    return body, f'multipart/form-data; boundary={boundary}'
+
+
+def _destination(chat_id, thread_id: str | int | None) -> dict[str, str]:
+    destination = {'chat_id': str(chat_id)}
+    topic = '' if thread_id is None else str(thread_id).strip()
+    if topic:
+        if topic == '1':
+            raise ValueError('Leave the Telegram topic ID blank to send to General')
+        if not re.fullmatch(r'[1-9][0-9]*', topic):
+            raise ValueError('Telegram topic ID must be a positive integer')
+        destination['message_thread_id'] = topic
+
+    return destination
+
+
+def send_message(
+    api_key,
+    chat_id,
+    message,
+    files,
+    retry=True,
+    *,
+    reply_to: int | None = None,
+    thread_id: str | int | None = None,
+) -> int | None:
+    """Send the message as text when there are no files, else the files as photos.
+
+    With reply_to, the photos are replies to that message, which carried the text
+    already, so they have no caption. Returns the id of a text message sent."""
+    destination = _destination(chat_id, thread_id)
+    if not files:
+        logging.info('no files')
+        body = urlencode({**destination, 'text': message}).encode()
+        result = _post(
+            f'/bot{api_key}/sendMessage',
+            body,
+            'application/x-www-form-urlencoded',
+            retry,
+        )
+        message_id = (result.get('result') or {}).get('message_id')
+        return message_id if isinstance(message_id, int) else None
+
+    logging.info('files present')
+    caption = '' if reply_to is not None else message
+    failed = 0
+    for f in files:
+        try:
+            form, content_type = _file_form(destination, caption, f, reply_to)
+            _post(f'/bot{api_key}/sendPhoto', form, content_type, retry)
+
+        except (RuntimeError, OSError, HTTPException) as e:
+            logging.error(f'failed to send "{os.path.basename(f)}": {e}')
+            failed += 1
+
+    if failed > 0:
+        raise RuntimeError(f'{failed} of {len(files)} pictures not sent')
 
     logging.debug('sending telegram')
+    return None
+
+
+def send_movie(
+    api_key, chat_id, filename: str, caption: str, thread_id: str | int | None = None
+) -> None:
+    """Send the movie as a video, unless it is larger than Telegram takes."""
+    size = os.path.getsize(filename)
+    if size > MAX_VIDEO_SIZE:
+        raise RuntimeError(
+            f'"{os.path.basename(filename)}" is {size / 1024 / 1024:.1f} MB, '
+            f'more than the {MAX_VIDEO_SIZE // 1024 // 1024} MB a bot can send'
+        )
+
+    body, content_type = _file_form(
+        _destination(chat_id, thread_id), caption, filename, field='video'
+    )
+    _post(f'/bot{api_key}/sendVideo', body, content_type, retry=True)
+
+
+def send_camera_movie(camera_id: int, filename: str) -> None:
+    """Send a movie of the camera that has the movies sent, run as a task."""
+    stored = config.get_notification_settings(camera_id, config.SENDTELEGRAM_KEYS)
+    if not stored or str(stored.get('movies')).lower() != 'true':
+        return  # turned off since the movie started
+
+    camera_name = config.get_camera(camera_id)['camera_name']
+    caption = f'{camera_name}/{socket.gethostname()}: {os.path.basename(filename)}'
+    logging.info(f'sending movie "{filename}" by telegram')
+    try:
+        send_movie(
+            stored['api'], stored['chatid'], filename, caption, stored.get('thread_id')
+        )
+
+    except (RuntimeError, ValueError, OSError, HTTPException) as e:
+        logging.error(f'failed to send movie "{filename}" by telegram: {e}')
+        return
+
+    logging.info(f'movie "{filename}" sent by telegram')
 
 
 def make_message(
@@ -144,11 +276,24 @@ def make_message(
     moment: datetime,
     timespan: int,
     callback: Callable,
+    text_first: bool = False,
 ) -> None:
+    """Call back with the message and the pictures of the event, once the time
+    span for them has passed. With text_first, call back with the message and
+    None right away, so the text goes out before the wait for the pictures."""
     camera_config = config.get_camera(camera_id)
 
     # we must start the IO loop for the media list subprocess polling
     io_loop = IOLoop.current()
+
+    format_dict = {
+        'camera': camera_config['camera_name'],
+        'hostname': socket.gethostname(),
+        'moment': moment.strftime('%Y-%m-%d %H:%M:%S'),
+        'timezone': datetime.now().astimezone().tzname() or 'local time',
+    }
+    logging.debug('creating telegram message')
+    m = message % format_dict
 
     def on_media_files(media_files):
         io_loop.stop()
@@ -158,10 +303,19 @@ def make_message(
             media_files.result() if hasattr(media_files, 'result') else media_files
         )
         if files is None:
-            logging.warning(
-                f'picture listing timed out after {settings.LIST_MEDIA_TIMEOUT}s; sending '
-                'notification without pictures; consider raising list_media_timeout_telegram'
-            )
+            # mediafiles has logged why; the hint only helps after a timeout
+            if time.monotonic() - listing_started >= settings.LIST_MEDIA_TIMEOUT:
+                logging.warning(
+                    f'picture listing timed out after {settings.LIST_MEDIA_TIMEOUT}s; '
+                    'sending notification without pictures; consider raising '
+                    'list_media_timeout_telegram'
+                )
+
+            else:
+                logging.warning(
+                    'picture listing failed; sending notification without pictures'
+                )
+
             files = []
 
         if files:
@@ -174,24 +328,15 @@ def make_message(
             ]
             logging.debug(f'selected {len(files)} pictures')
 
-        format_dict = {
-            'camera': camera_config['camera_name'],
-            'hostname': socket.gethostname(),
-            'moment': moment.strftime('%Y-%m-%d %H:%M:%S'),
-        }
-
-        format_dict['timezone'] = datetime.now().astimezone().tzname() or 'local time'
-
-        logging.debug('creating telegram message')
-
-        m = message % format_dict
-
         callback(m, files)
 
     if not timespan:
         on_media_files([])
 
         return
+
+    if text_first:
+        callback(m, None)
 
     logging.debug(f'waiting {timespan}s for pictures to be taken')
     time.sleep(timespan)  # give motion some time to create motion pictures
@@ -212,6 +357,7 @@ def make_message(
 
     # only pictures within +/- timespan are used, see on_media_files()
     event_timestamp: float = time.mktime(moment.timetuple())
+    listing_started = time.monotonic()
     fut = utils.cast_future(
         mediafiles.list_media(
             camera_config,
@@ -277,11 +423,35 @@ def main(parser, args):
         options.timespan = 0
 
     settings.LIST_MEDIA_TIMEOUT = settings.LIST_MEDIA_TIMEOUT_TELEGRAM
+    text_first = str(getattr(options, 'text_first', '')).lower() == 'true'
+    thread_id = stored.get('thread_id')
+    text_id: list[int | None] = []  # the id of the text sent first, if any
 
     def on_message(message, files):
         try:
+            if files is None:  # the text, before the wait for the pictures
+                logging.info(f'sending telegram : {message}')
+                text_id.append(
+                    send_message(
+                        options.api, options.chatid, message, [], thread_id=thread_id
+                    )
+                )
+                logging.info('telegram text sent')
+                return
+
+            if text_id and not files:
+                logging.info('no pictures to add to the text sent')
+                return
+
             logging.info(f'sending telegram : {message}')
-            send_message(options.api, options.chatid, message, files or [])
+            send_message(
+                options.api,
+                options.chatid,
+                message,
+                files or [],
+                reply_to=text_id[0] if text_id else None,
+                thread_id=thread_id,
+            )
             logging.info('telegram sent')
 
         except Exception:
@@ -289,4 +459,11 @@ def main(parser, args):
 
         logging.debug('bye!')
 
-    make_message(message, camera_id, options.moment, options.timespan, on_message)
+    make_message(
+        message,
+        camera_id,
+        options.moment,
+        options.timespan,
+        on_message,
+        text_first=text_first,
+    )
