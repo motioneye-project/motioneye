@@ -10,15 +10,15 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-02-17 02:12+0000\n"
-"PO-Revision-Date: 2026-11-02 23:57+0000\n"
-"Last-Translator: Marijn <168113859+Marijn0@users.noreply.github.com>\n"
+"PO-Revision-Date: 2026-12-17 22:55+0000\n"
+"Last-Translator: LibreTranslate <noreply-mt-libretranslate@weblate.org>\n"
 "Language-Team: Dutch <https://hosted.weblate.org/projects/motioneye-project/motioneye-javascript/nl/>\n"
 "Language: nl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.11.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 #: l10n/v4l2.js:4
 msgid "Auto Exposure"
@@ -117,8 +117,9 @@ msgid "An error occurred. Refreshing is recommended."
 msgstr "Er is een fout opgetreden. Het wordt aanbevolen om de pagina te herladen."
 
 #: motioneye/static/js/main.js:415
+#, fuzzy
 msgid "The browser did not open a new tab. Allow pop-ups for this page and try again."
-msgstr ""
+msgstr "De bruine heeft geen nieuwe rekening geopend. Sta op voor deze pagina en probeer het nog eens."
 
 #: motioneye/static/js/main.js:442
 msgid "Sign in to Google in the new tab, and allow access."
@@ -186,20 +187,23 @@ msgid "enigu liston de koma apartaj validaj retpoŝtadresoj"
 msgstr "voer een door komma's gescheiden lijst van geldige e-mailadressen in"
 
 #: motioneye/static/js/main.js:590
+#, fuzzy
 msgid "Leave the Topic ID blank to send to General."
-msgstr ""
+msgstr "Laat de Topic ID wit achter om naar generaal te sturen."
 
 #: motioneye/static/js/main.js:593
+#, fuzzy
 msgid "Enter the numeric ID from the topic link."
-msgstr ""
+msgstr "Betrek de identificatie van de waarheid."
 
 #: motioneye/static/js/main.js:599
 msgid "specialaj signoj ne rajtas en dosiernomo"
 msgstr "de bestandsnaam mag geen speciale tekens bevatten"
 
 #: motioneye/static/js/main.js:606
+#, fuzzy
 msgid "The encryption key must be 32 bytes in base64, as made by \"openssl rand 32 | base64\""
-msgstr ""
+msgstr "De encryptiesleutel moet 32 bijten zijn in de basis 64, zoals gemaakt door \"opens drempel 32 Base64\""
 
 #: motioneye/static/js/main.js:633
 msgid "enigu validan valoron"
@@ -292,68 +296,84 @@ msgid "Ĉu forigi kameraon "
 msgstr "Verwijder camera "
 
 #: motioneye/static/js/main.js:2892 motioneye/static/js/main.js:2933
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Naam Name Naam"
 
 #: motioneye/static/js/main.js:2894
+#, fuzzy
 msgid "what the key is for, such as Home Assistant"
-msgstr ""
+msgstr "waar is de sleutel voor"
 
 #: motioneye/static/js/main.js:2897 motioneye/static/js/main.js:2934
+#, fuzzy
 msgid "Acts as"
-msgstr ""
+msgstr "Acteren als"
 
 #: motioneye/static/js/main.js:2899 motioneye/static/js/main.js:2945
+#, fuzzy
 msgid "Surveillance"
-msgstr ""
+msgstr "Vertaling:"
 
 #: motioneye/static/js/main.js:2900 motioneye/static/js/main.js:2945
+#, fuzzy
 msgid "Admin"
-msgstr ""
+msgstr "Admin"
 
 #: motioneye/static/js/main.js:2902
+#, fuzzy
 msgid "A key can do what this user can do. Treat an admin key like the admin password."
-msgstr ""
+msgstr "Een sleutel kan doen wat deze gebruiker kan doen. Een zeer succesvolle sleutel als het bewonderende wachtwoord."
 
 #: motioneye/static/js/main.js:2906
+#, fuzzy
 msgid "Add Key"
-msgstr ""
+msgstr "Toegevoegd aan Key"
 
 #: motioneye/static/js/main.js:2917
+#, fuzzy
 msgid "never"
-msgstr ""
+msgstr "nooit"
 
 #: motioneye/static/js/main.js:2928
+#, fuzzy
 msgid "No API keys yet."
-msgstr ""
+msgstr "Geen API sleutels."
 
 #: motioneye/static/js/main.js:2935
+#, fuzzy
 msgid "Ends in"
-msgstr ""
+msgstr "Eindigt in"
 
 #: motioneye/static/js/main.js:2936
+#, fuzzy
 msgid "Last used"
-msgstr ""
+msgstr "Vertaling:"
 
 #: motioneye/static/js/main.js:2942
+#, fuzzy
 msgid "Revoke"
-msgstr ""
+msgstr "Intrekken"
 
 #: motioneye/static/js/main.js:2949
+#, fuzzy
 msgid "Revoke this key? Anything using it will stop working."
-msgstr ""
+msgstr "Noem je deze sleutel? Het is makkelijk om te stoppen met werken."
 
 #: motioneye/static/js/main.js:2984
+#, fuzzy
 msgid "Copy the key now: it will not be shown again. Send it as \"Authorization: Bearer <key>\", or as the password of HTTP basic auth."
-msgstr ""
+msgstr "Ontvang de sleutel nu, het zal niet weer opgelost worden. Stuur haar als \"Authorisatie: Bearer Tip\", of als het wachtwoord van HTP basis auth."
 
 #: motioneye/static/js/main.js:2987
+#, fuzzy
 msgid "New API Key"
-msgstr ""
+msgstr "New API Key"
 
 #: motioneye/static/js/main.js:3017
+#, fuzzy
 msgid "API Keys"
-msgstr ""
+msgstr "The Keys"
 
 #: motioneye/static/js/main.js:3028
 msgid "Rezerva dosiero"
@@ -450,12 +470,14 @@ msgid "Pasvorto"
 msgstr "Wachtwoord"
 
 #: motioneye/static/js/main.js:3696
+#, fuzzy
 msgid "Remember me"
-msgstr ""
+msgstr "Onthoud"
 
 #: motioneye/static/js/main.js:3698
+#, fuzzy
 msgid "keeps you logged in after the browser is closed: for 24 hours as the admin, for 30 days as the surveillance user"
-msgstr ""
+msgstr "hou je ingelogd nadat de bruine staat voor 24 uur als de administratie voor 30 dagen als de vertrouweling"
 
 #: motioneye/static/js/main.js:3712
 msgid "Please login to continue."
@@ -600,8 +622,9 @@ msgid "Verify certificate"
 msgstr "Certificaat verifiëren"
 
 #: motioneye/static/js/main.js:4065
+#, fuzzy
 msgid "check the camera's TLS certificate against the trusted authorities of this system when it is tested here; turn this off only for a camera with a self-signed certificate that you trust; the test is then still encrypted, but the camera is not authenticated; this is not saved, it applies to the test in this dialog only"
-msgstr ""
+msgstr "controleer het TLS-certificaat tegen de bepalingen van dit systeem als zijn plan hier is, zet dit uit voor een camera met een zelf toegewezen certificaat die je vertrouwt, de test is nog steeds encryptisch, maar niet alleen de camera is bespaard, maar niet alleen voor de camera's"
 
 #: motioneye/static/js/main.js:4068 motioneye/static/js/main.js:4423
 msgid "Remote Secret"

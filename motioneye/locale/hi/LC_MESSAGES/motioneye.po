@@ -14,7 +14,7 @@ msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
 "POT-Creation-Date: 2026-02-17 02:12+0000\n"
-"PO-Revision-Date: 2026-11-02 23:57+0000\n"
+"PO-Revision-Date: 2026-12-21 11:51+0000\n"
 "Last-Translator: LibreTranslate <noreply-mt-libretranslate@weblate.org>\n"
 "Language-Team: Hindi <https://hosted.weblate.org/projects/motioneye-project/motioneye-python-texts/hi/>\n"
 "Language: hi\n"
@@ -22,7 +22,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n > 1;\n"
-"X-Generator: Weblate 2026.11.1.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "Generated-By: Babel 2.6.0\n"
 
 #: motioneye/cleanup.py:47
@@ -51,20 +51,24 @@ msgid "URLs are not allowed to contain caret ^, semicolon ;, or apostrophe '"
 msgstr "URL में कैरेट ^, अर्द्धविराम ;, या अपोस्ट्रॉफ़ी ' शामिल करने की अनुमति नहीं है"
 
 #: motioneye/config.py:1203
+#, fuzzy
 msgid "The webhook HTTP method must be one of GET, POST, POSTf, POSTj, POSTt, PUT, PUTf, PUTj, or PUTt"
-msgstr ""
+msgstr "वेबहुक विधि HTTP, POSTf, POSTt, PUT, PUTf, PUT, या PUTt में से एक होना चाहिए।"
 
 #: motioneye/config.py:1206
+#, fuzzy
 msgid "Telegram topic IDs must be positive integers"
-msgstr ""
+msgstr "टेलीग्राम नाम ID को सकारात्मक होना चाहिए"
 
 #: motioneye/config.py:1219
+#, fuzzy
 msgid "The encryption key must be 32 bytes in base64, as made by \"openssl rand 32 | base64\""
-msgstr ""
+msgstr "एन्क्रिप्शन कुंजी बेस 64 में 32 बाइट्स होना चाहिए, जैसा कि \"opens थ्रेसहोल्ड रिम 32  Base64\" द्वारा बनाया गया है।"
 
 #: motioneye/config.py:1682
+#, fuzzy
 msgid "Leave the Telegram topic ID blank to send to General"
-msgstr ""
+msgstr "सामान्य में भेजने के लिए टेलीग्राम URL ID व्हाइट छोड़ें"
 
 #: motioneye/server.py:240
 msgid "interrompa signalo ricevita, fermanta …"
@@ -291,16 +295,19 @@ msgid "Auto-generated secret for this motionEye server. Copy this value into the
 msgstr "इस मोशन आई के लिए ऑटो-जनरेट गुप्त। इस मान को रिमोट सीक्रेट फील्ड में कॉपी करें जब इस आगे को दूसरे मोशनई मॉडल पर रिमोट कैमरा के रूप में योगदान दिया जाता है।।"
 
 #: motioneye/templates/main.html:141
+#, fuzzy
 msgid "API Keys"
-msgstr ""
+msgstr "कुंजी"
 
 #: motioneye/templates/main.html:142
+#, fuzzy
 msgid "Manage"
-msgstr ""
+msgstr "प्रबंधन"
 
 #: motioneye/templates/main.html:143
+#, fuzzy
 msgid "keys that let scripts and integrations, such as Home Assistant, use the HTTP API without logging in"
-msgstr ""
+msgstr "कुंजी जो स्क्रिप्ट और एकीकरण को देते हैं, जैसे होम असिस्टेंट, लॉग इन किए बिना HTTP API का उपयोग करें"
 
 #: motioneye/templates/main.html:149
 #, fuzzy
@@ -551,12 +558,14 @@ msgid "Alklaku ĉi tiun butonon por malplenigi la nunan maskon."
 msgstr "वर्तमान मास्क को साफ़ करने के लिए इस बटन पर क्लिक करें।।"
 
 #: motioneye/templates/main.html:297 motioneye/templates/main.html:992
+#, fuzzy
 msgid "Invert Mask"
-msgstr ""
+msgstr "इन्वर्ट मास्क"
 
 #: motioneye/templates/main.html:298 motioneye/templates/main.html:993
+#, fuzzy
 msgid "click this button to invert the current mask: masked areas become free and free areas masked"
-msgstr ""
+msgstr "इस बटन को वर्तमान मास्क को पलटने के लिए क्लिक करें: मास्क किए गए क्षेत्र मुफ्त और मुफ्त क्षेत्र मास्क बनाते हैं"
 
 #: motioneye/templates/main.html:304
 #, fuzzy
@@ -1168,12 +1177,14 @@ msgid "URL kiu provizas minimuman HTML-dokumenton enhavantan la kameraan kadron,
 msgstr "एक URL जो एक न्यूनतम HTML दस्तावेज़ प्रदान करता है, जिसमें कैमरा फ़्रेम होता है, जो एम्बेडेड होने के लिए तैयार होता है"
 
 #: motioneye/templates/main.html:709
+#, fuzzy
 msgid "Remote motionEye UI"
-msgstr ""
+msgstr "रिमोट मोशन आईयूआई"
 
 #: motioneye/templates/main.html:712
+#, fuzzy
 msgid "opens the user interface of the motionEye that this camera belongs to"
-msgstr ""
+msgstr "यह कैमरा मोशन आई के इंटरफ़ेस उपयोगकर्ता से संबंधित है।"
 
 #: motioneye/templates/main.html:719
 #, fuzzy
@@ -1714,8 +1725,9 @@ msgid "ekz. 587"
 msgstr "जैसे। 587"
 
 #: motioneye/templates/main.html:1052
+#, fuzzy
 msgid "the port of your SMTP server: usually 465 for TLS, 587 for STARTTLS, and 25 without encryption; e.g. Gmail accepts 465 with TLS and 587 with STARTTLS"
-msgstr ""
+msgstr "अपने SMTP मॉडल का पोर्ट: TLS के लिए एक लिखित 465, 587 STARTTLS के लिए, और एन्क्रिप्शन के बिना 25; उदाहरण के लिए Gmail TLS और 587 के साथ 465 स्वीकार करता है।"
 
 #: motioneye/templates/main.html:1055
 #, fuzzy
@@ -1738,8 +1750,9 @@ msgid "SMTP Pasvorto"
 msgstr "SMTP पासवर्ड"
 
 #: motioneye/templates/main.html:1062
+#, fuzzy
 msgid "your SMTP account password; for Gmail, use an app password from your Google account, as Gmail refuses the account password itself"
-msgstr ""
+msgstr "आपका SMTP खाता पासवर्ड; Gmail के लिए, अपने Google खाते से एक ऐप पासवर्ड का उपयोग करें, क्योंकि Gmail खाता पासवर्ड को स्वयं ही गाइड करता है।"
 
 #: motioneye/templates/main.html:1065
 #, fuzzy
@@ -1757,16 +1770,19 @@ msgid "Agordi kutimon De adreso, se via SMTP-servo postulas unu (la unua destina
 msgstr "कस्टम से पता सेट करें यदि आपकी एसएमटीपी सेवा को एक की आवश्यकता है (यदि खाली छोड़ दिया गया है तो पहले गंतव्य ईमेल पते का उपयोग किया जाएगा)।"
 
 #: motioneye/templates/main.html:1070
+#, fuzzy
 msgid "Encryption"
-msgstr ""
+msgstr "एन्क्रिप्शन"
 
 #: motioneye/templates/main.html:1073
+#, fuzzy
 msgid "none"
-msgstr ""
+msgstr "कोई नहीं"
 
 #: motioneye/templates/main.html:1078
+#, fuzzy
 msgid "how the connection to your SMTP server is encrypted: TLS encrypts it from the start (usually port 465), STARTTLS connects unencrypted and then switches to encryption (usually port 587); choose what your provider names"
-msgstr ""
+msgstr "कैसे अपने SMTP मॉडल के लिए सामग्री एन्क्रिप्ट किया गया है: TLS अपने शुरू (465) के लिए अनुपालन से एन्क्रिप्ट करता है, STARTTLS unencrypted कनेक्ट करता है और फिर एन्क्रिप्शन (Figureport 587) को स्विच करता है; चुनें कि आपका पसंदीदा नाम क्या है"
 
 #: motioneye/templates/main.html:1086
 #, fuzzy
@@ -1829,12 +1845,14 @@ msgid "Kreu novan babilejon al id_chatbot (@id_chatbot) kaj elektu starti. La ba
 msgstr "Id_chatbot (@id_chatbot) के लिए एक नई चैट बनाएँ और शुरू करने के लिए चुनें। चैट इस फ़ील्ड के लिए आवश्यक नंबर लौटाएगा।"
 
 #: motioneye/templates/main.html:1114
+#, fuzzy
 msgid "Topic ID (optional)"
-msgstr ""
+msgstr "टॉपिक आईडी (वैकल्पिक)"
 
 #: motioneye/templates/main.html:1116
+#, fuzzy
 msgid "Leave blank for General or for chats without topics. For another topic, copy its link from the topic list and enter the last number (for example, 42 in t.me/c/123456789/42)."
-msgstr ""
+msgstr "बिना चर्चा के सामान्य या चैट के लिए सफेद छोड़ दें। किसी अन्य डोमेन के लिए, अपनी नाली को सत्य सूची से कॉपी करें और अंतिम संख्या (उदाहरण के लिए, 42 in tme/c/123456789/42) को दफनाया।।"
 
 #: motioneye/templates/main.html:1119
 #, fuzzy
@@ -1847,20 +1865,24 @@ msgid "difinas la bildan serĉtempan intervalon por krei telegramajn aldonojn (p
 msgstr "टेलीग्राम अटैचमेंट बनाने के लिए छवि खोज समय अंतराल को परिभाषित करता है (उच्च मूल्य वृद्धि की देरी की कीमत पर अधिक छवियां उत्पन्न करता है); छवि अनुलग्नकों को अक्षम करने के लिए 0 पर सेट; आपको इसके लिए स्टिल इमेजेस को भी काम करने के लिए सक्षम करना होगा; आप इस नंबर के साथ खेलना चाहेंगे जब तक कोई इमेज नहीं भेजेगा। एक अच्छी शुरुआत संख्या 30 है यदि आप अभी भी छवियों को गति के लिए सेट करते हैं। ट्रिगर किए गए एक मानक कदम के लिए, इसे बहुत कम सेट करें।"
 
 #: motioneye/templates/main.html:1124
+#, fuzzy
 msgid "Send the text first"
-msgstr ""
+msgstr "पहले पाठ भेजें"
 
 #: motioneye/templates/main.html:1126
+#, fuzzy
 msgid "send the message as soon as motion is detected, and the pictures afterwards as replies to it; otherwise the whole notification waits for the pictures"
-msgstr ""
+msgstr "जैसे ही गति गति होती है, संदेश भेजना और इसके विपरीत इमेजशेल; पूरे नोट को छवियों के लिए उम्मीद की जाएगी"
 
 #: motioneye/templates/main.html:1129
+#, fuzzy
 msgid "Send Movies"
-msgstr ""
+msgstr "सिनेमा"
 
 #: motioneye/templates/main.html:1131
+#, fuzzy
 msgid "send each movie when its recording ends, as a video of at most 50 MB, the most a bot can send; larger movies are not sent"
-msgstr ""
+msgstr "प्रत्येक फिल्म जब इसकी रिकॉर्डिंग समाप्त होती है, तो अधिकांश 50 एमबी के वीडियो के रूप में, सबसे अधिक एक बॉट मेल कर सकता है; एक बड़ा स्टॉक नोट इंद्रेशन"
 
 #: motioneye/templates/main.html:1134
 #, fuzzy

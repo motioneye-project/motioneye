@@ -5,14 +5,14 @@ msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-10-20 10:42+0200\n"
-"PO-Revision-Date: 2026-10-21 11:51+0000\n"
+"PO-Revision-Date: 2026-12-18 05:52+0000\n"
 "Last-Translator: LibreTranslate <noreply-mt-libretranslate@weblate.org>\n"
 "Language-Team: Indonesian <https://hosted.weblate.org/projects/motioneye-project/motioneye-python-texts/id/>\n"
 "Language: id\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Weblate 2026.11.dev0\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
 #: motioneye/cleanup.py:47
@@ -20,8 +20,9 @@ msgid "purigado komenciĝis"
 msgstr ""
 
 #: motioneye/config.py:1180
+#, fuzzy
 msgid "Device names are only allowed to contain alphanumerical characters, hyphen -, underscore _, plus +, and space"
-msgstr ""
+msgstr "Perangkat hanya tersedia untuk karakter alfanumerik, hyphen, underscore, plus +, dan spasial"
 
 #: motioneye/config.py:1184
 msgid "File names are only allowed to contain alphanumerical characters, parenthesis (), forward slash /, dot ., underscore _, hyphen -, space, and a subset of motion conversion specifiers: %C %Y %m %d %H %M %S %I %p %l %q %v %$"
@@ -60,48 +61,58 @@ msgid "interrompa signalo ricevita, fermanta …"
 msgstr ""
 
 #: motioneye/server.py:292
+#, fuzzy
 msgid "bonvolu instali tornado version 3.1 aŭ pli"
-msgstr ""
+msgstr "silakan instal versi tornado 3.1 atau lebih"
 
 #: motioneye/server.py:299
 msgid "bonvolu instali jinja2"
 msgstr ""
 
 #: motioneye/server.py:306
+#, fuzzy
 msgid "bonvolu instali pillow aŭ PIL"
-msgstr ""
+msgstr "silahkan instal bantal atau PIL"
 
 #: motioneye/server.py:436
+#, fuzzy
 msgid "saluton! ĉi tio estas motionEye-servilo "
-msgstr ""
+msgstr "login Ini adalah server mata gerak "
 
 #: motioneye/server.py:451
+#, fuzzy
 msgid "The admin and/or surveillance user has no password assigned. Please login to the web interface to set both passwords."
-msgstr ""
+msgstr "Admin dan/atau Windows tidak memiliki pengguna. Silakan login ke antarmuka web untuk mengatur kata sandi."
 
 #: motioneye/server.py:472
+#, fuzzy
 msgid "mjpg klienta rubo-kolektanto komenciĝis"
-msgstr ""
+msgstr "mjpg kolektor limbah pelanggan mulai"
 
 #: motioneye/server.py:489
+#, fuzzy
 msgid "servilo komenciĝis"
-msgstr ""
+msgstr "web server"
 
 #: motioneye/server.py:497
+#, fuzzy
 msgid "servilo haltis"
-msgstr ""
+msgstr "web server"
 
 #: motioneye/server.py:505
+#, fuzzy
 msgid "motion haltis"
-msgstr ""
+msgstr "gerakan halted"
 
 #: motioneye/server.py:511
+#, fuzzy
 msgid "adiaŭ!"
-msgstr ""
+msgstr "login!"
 
 #: motioneye/tasks.py:39
+#, fuzzy
 msgid "taskoj komenciĝis"
-msgstr ""
+msgstr "tugas mulai"
 
 #: motioneye/tasks.py:52
 #, fuzzy
@@ -420,12 +431,14 @@ msgstr "mengedit URL kamera dan kredensial"
 #: motioneye/templates/main.html:218 motioneye/templates/main.html:444
 #: motioneye/templates/main.html:548 motioneye/templates/main.html:1081
 #: motioneye/templates/main.html:1168 motioneye/templates/main.html:1223
+#, fuzzy
 msgid "Verify certificate"
-msgstr ""
+msgstr "Verifikasi sertifikat"
 
 #: motioneye/templates/main.html:220
+#, fuzzy
 msgid "check the remote motionEye's TLS certificate against the trusted authorities of this system; turn this off only for a remote with a self-signed certificate that you trust; the connection is then still encrypted, but the remote is not authenticated"
-msgstr ""
+msgstr "periksa sertifikat TLS mata gerak jarak jauh terhadap otoritas legislatif sistem ini; matikan ini hanya jauh dengan sertifikat yang ditugaskan sendiri yang Anda percayai; spesifikasinya masih dienkripsi, tetapi jarak jauh tidak otentik"
 
 #: motioneye/templates/main.html:223
 #, fuzzy
@@ -702,12 +715,14 @@ msgid "elektu servon, al kiu la mediadosieroj estu alŝutitaj"
 msgstr "pilih layanan di mana file media diunggah"
 
 #: motioneye/templates/main.html:412
+#, fuzzy
 msgid "Use TLS (FTPS)"
-msgstr ""
+msgstr "Menggunakan TLS (FTPS)"
 
 #: motioneye/templates/main.html:414
+#, fuzzy
 msgid "encrypt the connection with explicit TLS on the normal FTP port (usually 21), the way most servers offer it; implicit TLS on port 990 is not supported"
-msgstr ""
+msgstr "mengenkripsi spesifikasi dengan TLS di Portland FTP normal, cara sebagian besar model menawarkannya; implicit TLS pada port 990 tidak didukung"
 
 #: motioneye/templates/main.html:417
 #, fuzzy
@@ -762,8 +777,9 @@ msgstr "WebDAV: e.g. https: //my.Cl/remote.php/dav/files/Me/"
 #: motioneye/templates/main.html:446 motioneye/templates/main.html:550
 #: motioneye/templates/main.html:1083 motioneye/templates/main.html:1170
 #: motioneye/templates/main.html:1225
+#, fuzzy
 msgid "check the server's TLS certificate against the trusted authorities of this system; turn this off only for a server with a self-signed certificate that you trust; the connection is then still encrypted, but the server is not authenticated"
-msgstr ""
+msgstr "periksa sertifikat TLS terhadap batas deklarasi sistem ini; ubah yang satu ini hanya jauh ke depan dengan sertifikat yang ditugaskan sendiri yang Anda percayai; korporasi kemudian masih dienkripsi, tetapi yang kedua tidak harmonis"
 
 #: motioneye/templates/main.html:449
 #, fuzzy
@@ -821,8 +837,9 @@ msgid "Rajtiga ŝlosilo"
 msgstr "Mengaktifkan kunci"
 
 #: motioneye/templates/main.html:481
+#, fuzzy
 msgid "the key used to authenticate with the upload service, usually only needed during setup; for Google, the whole address of the page that cannot be loaded after allowing access"
-msgstr ""
+msgstr "kunci yang digunakan untuk otentikasi dengan unggah layanan, hanya diperlukan selama pengaturan; untuk Google, seluruh alamat halaman yang pas akan dimuat setelah akses mata"
 
 #: motioneye/templates/main.html:487
 #, fuzzy
@@ -860,62 +877,76 @@ msgid "Sitelo"
 msgstr "Login"
 
 #: motioneye/templates/main.html:505
+#, fuzzy
 msgid "la nomo S3-sitelo por la alŝuta servo (kutime bezonata nur dum agordo)"
-msgstr ""
+msgstr "nama S3 bucket untuk layanan unggah (biasanya hanya diperlukan ketika konfigurasi)"
 
 #: motioneye/templates/main.html:508
+#, fuzzy
 msgid "Encryption key"
-msgstr ""
+msgstr "Enkripsi kunci"
 
 #: motioneye/templates/main.html:509
+#, fuzzy
 msgid "optional base64-encoded SSE-C encryption key"
-msgstr ""
+msgstr "mendukung kunci enkripsi SSE-C"
 
 #: motioneye/templates/main.html:510
+#, fuzzy
 msgid "Add an encryption key if you want to use server-side encryption (SSE-C). The key must be a base64-encoded string with a length of 32 bytes. This key will be needed by every client to access the encrypted files. You can generate a key using the following command: openssl rand 32 | base64"
-msgstr ""
+msgstr "Tambahkan kunci enkripsi jika Anda ingin menggunakan enkripsi support-side (SSE-C). Kunci harus menjadi spanning base64-encoded dengan langkah 32 byte. Kunci ini akan diperlukan oleh setiap pelanggan untuk mengakses file terenkripsi. Anda dapat mempercayai kunci menggunakan keputusan: tepi ambang komprehensif 32 | dasar64"
 
 #: motioneye/templates/main.html:514
+#, fuzzy
 msgid "Testi la servon"
-msgstr ""
+msgstr "Uji layanan"
 
 #: motioneye/templates/main.html:515
+#, fuzzy
 msgid "alklaku ĉi tiun butonon por provi la alŝutan servon post kiam vi plenigis la postulatajn detalojn"
-msgstr ""
+msgstr "klik pada tombol ini untuk mencoba layanan unggah setelah anda mengisi rincian yang diperlukan"
 
 #: motioneye/templates/main.html:521
+#, fuzzy
 msgid "alvoki URL"
-msgstr ""
+msgstr "login"
 
 #: motioneye/templates/main.html:523
+#, fuzzy
 msgid "ebligu ĉi tion, se vi volas, ke URL estu petata post kreado de amaskomunikila dosiero"
-msgstr ""
+msgstr "terapkan ini jika Anda ingin URL ditanyakan setelah membuat file media"
 
 #: motioneye/templates/main.html:526 motioneye/templates/main.html:1146
 #: motioneye/templates/main.html:1201
+#, fuzzy
 msgid "Reteja URL"
-msgstr ""
+msgstr "Web URL"
 
 #: motioneye/templates/main.html:527
+#, fuzzy
 msgid "ekz. http://example.com/notify/"
-msgstr ""
+msgstr "www.example.com"
 
 #: motioneye/templates/main.html:528
+#, fuzzy
 msgid "URL por transdoni kiam moviĝo estas detektita; la sekvaj specialaj ŝparvojoj estas akceptitaj:%Y = jaro,%m = monato,%d = tago,%H = horo,%M = minuto,%S = sekundo,%q = kadro numero,%v = evento numero,%f = dosiera vojo"
-msgstr ""
+msgstr "URL untuk mentransfer ketika gerakan terdeteksi; rute tabung tertentu berikut diterima:%Y = tahun,%m = bulan,% = hari,%H = jam,%M = menit,%S = detik,%q = nomor bingkai,%v = nomor acara,%f = jalan file"
 
 #: motioneye/templates/main.html:531 motioneye/templates/main.html:1151
 #: motioneye/templates/main.html:1206
+#, fuzzy
 msgid "Metodo HTTP"
-msgstr ""
+msgstr "Metode HTTP"
 
 #: motioneye/templates/main.html:545
+#, fuzzy
 msgid "la HTTP-metodo por uzi kiam vi petas retan hoko-URL (la donitaj URL-koditaj parametroj fakte estos transdonitaj kiel indikite ĉi tie)"
-msgstr ""
+msgstr "metode HTTP untuk digunakan ketika Anda meminta hook-URL online ( parameter yang dikodekan URL yang diberikan sebenarnya akan ditransfer seperti yang ditunjukkan di sini)"
 
 #: motioneye/templates/main.html:556
+#, fuzzy
 msgid "Kuri Komando"
-msgstr ""
+msgstr "Komando"
 
 #: motioneye/templates/main.html:558
 msgid "ebligu ĉi tion, se vi volas ekzekuti komandon post kiam media dosiero estas kreita"
@@ -926,20 +957,24 @@ msgid "Ordono"
 msgstr ""
 
 #: motioneye/templates/main.html:562
+#, fuzzy
 msgid "ordono…"
-msgstr ""
+msgstr "sitemap"
 
 #: motioneye/templates/main.html:563
+#, fuzzy
 msgid "Komando por esti plenumita post la kreo de plurmedia dosiero. Pluraj komandoj povas esti apartigitaj per punktoknomo; ne uzu punktoknomo en komandojn; la sekvaj specialaj tokensoj estas akceptitaj: %Y = jaro, %m = monato, %d = tago, %H = horo, %M = minuto, %S = sekundo, %q = kadra numero , %v = okaza numero, %f = dosiera vojo"
-msgstr ""
+msgstr "Perintah untuk dipenuhi setelah penciptaan file multimedia. Beberapa perintah dapat dipisahkan oleh nama titik; tidak menggunakan nama titik dalam perintah; token khusus berikut diterima: %Y = tahun, %m = bulan, %H = jam, %M = menit, %S = detik, %q = Nomor framework, %v = nomor delapanh, %f = jalan file"
 
 #: motioneye/templates/main.html:570
+#, fuzzy
 msgid "elektu kiajn informojn montras sur la kaptitaj kadroj"
-msgstr ""
+msgstr "pilih informasi apa yang ditunjukkan pada bingkai yang ditangkap"
 
 #: motioneye/templates/main.html:571
+#, fuzzy
 msgid "Teksto Superkovrita"
-msgstr ""
+msgstr "Login"
 
 #: motioneye/templates/main.html:576
 #, fuzzy
@@ -1602,8 +1637,9 @@ msgid "If enabled, an action button is added to the camera frame, which allows t
 msgstr ""
 
 #: motioneye/templates/main.html:1014
+#, fuzzy
 msgid "Motion detection toggle button"
-msgstr ""
+msgstr "Tombol toggle gerakan"
 
 #: motioneye/templates/main.html:1016
 msgid "If enabled, an action button is added to the camera frame, which allows to temporarily pause and reactivate motion detection. Saving settings, adding/removing cameras, and restarting motionEye resets the state."
@@ -1721,8 +1757,9 @@ msgid "none"
 msgstr ""
 
 #: motioneye/templates/main.html:1078
+#, fuzzy
 msgid "how the connection to your SMTP server is encrypted: TLS encrypts it from the start (usually port 465), STARTTLS connects unencrypted and then switches to encryption (usually port 587); choose what your provider names"
-msgstr ""
+msgstr "bagaimana Bahan untuk model SMTP Anda dienkripsi: TLS mengenkripsinya dari awal (Kompensasi untuk 465), STARTTLS menghubungkan tidak terenkripsi dan kemudian beralih ke enkripsi (Figureport 587); pilih apa nama favorit Anda"
 
 #: motioneye/templates/main.html:1086
 #, fuzzy
@@ -1776,40 +1813,48 @@ msgid "Ekzemplo: 938272312"
 msgstr ""
 
 #: motioneye/templates/main.html:1111
+#, fuzzy
 msgid "Kreu novan babilejon al id_chatbot (@id_chatbot) kaj elektu starti. La babilejo redonos la necesan numeron por ĉi tiu kampo."
-msgstr ""
+msgstr "Buat obrolan baru untuk id chatbot dan pilih untuk memulai. Jumlah yang diperlukan untuk obrolan ini."
 
 #: motioneye/templates/main.html:1114
+#, fuzzy
 msgid "Topic ID (optional)"
-msgstr ""
+msgstr "ID Topik (opsional)"
 
 #: motioneye/templates/main.html:1116
+#, fuzzy
 msgid "Leave blank for General or for chats without topics. For another topic, copy its link from the topic list and enter the last number (for example, 42 in t.me/c/123456789/42)."
-msgstr ""
+msgstr "Tinggalkan putih untuk obrolan umum atau tanpa diskusi. Untuk domain lain, salin alurnya dari daftar kebenaran dan mengubur nomor terakhir (misalnya, 42 in t.me/c/123456789/42)."
 
 #: motioneye/templates/main.html:1119
+#, fuzzy
 msgid "Alkroĉitaj Bildoj Tempo"
-msgstr ""
+msgstr "Sitemap"
 
 #: motioneye/templates/main.html:1121
 msgid "difinas la bildan serĉtempan intervalon por krei telegramajn aldonojn (pli altaj valoroj generas pli da bildoj koste de pliigita sciiga prokrasto); agordi al 0 por malebligi bildajn aldonaĵojn; vi devas ankaŭ ebligi Senmovajn Bildojn por ke ĉi tio funkciu; vi volos ludi per ĉi tiu numero ĝis bildo estos sendita. Bona komenca numero estas 30 se vi agordas senmovajn bildojn al unu bildmoviĝo ekigita. Por norma movado ekigita, starigu ĉi tion multe pli malalte."
 msgstr ""
 
 #: motioneye/templates/main.html:1124
+#, fuzzy
 msgid "Send the text first"
-msgstr ""
+msgstr "Kirim teks pertama"
 
 #: motioneye/templates/main.html:1126
+#, fuzzy
 msgid "send the message as soon as motion is detected, and the pictures afterwards as replies to it; otherwise the whole notification waits for the pictures"
-msgstr ""
+msgstr "mengirim pesan segera setelah gerakan gerak, dan cangkang gambar bertentangan dengannya; seluruh catatan akan diharapkan untuk gambar"
 
 #: motioneye/templates/main.html:1129
+#, fuzzy
 msgid "Send Movies"
-msgstr ""
+msgstr "Kirim Film"
 
 #: motioneye/templates/main.html:1131
+#, fuzzy
 msgid "send each movie when its recording ends, as a video of at most 50 MB, the most a bot can send; larger movies are not sent"
-msgstr ""
+msgstr "mengirim setiap film ketika rekaman berakhir, sebagai video pada kebanyakan 50 MB, yang paling bot bisa surat; rasa catatan saham yang lebih besar"
 
 #: motioneye/templates/main.html:1134
 msgid "API-Informoj"
@@ -1836,20 +1881,24 @@ msgid "URL por esti petita kiam moviĝo estas detektita; la sekvaj specialaj ŝp
 msgstr ""
 
 #: motioneye/templates/main.html:1165 motioneye/templates/main.html:1220
+#, fuzzy
 msgid "La HTTP-metodo por uzi kiam vi petas URL (la donitaj URL-parametroj estos transdonitaj kiel indikite ĉi tie)."
-msgstr ""
+msgstr "Metode HTTP untuk digunakan ketika Anda silahkan URL ( parameter URL yang diberikan akan ditransfer seperti yang ditunjukkan di sini)."
 
 #: motioneye/templates/main.html:1176 motioneye/templates/main.html:1231
+#, fuzzy
 msgid "Lanĉi komando"
-msgstr ""
+msgstr "Buat perintah"
 
 #: motioneye/templates/main.html:1178
+#, fuzzy
 msgid "Ebligu ĉi tion, se vi volas lanĉi komandon ĉiufoje kiam moviĝokazaĵo estas detektita."
-msgstr ""
+msgstr "Menerapkan ini jika Anda ingin meluncurkan perintah setiap peristiwa gerak terdeteksi."
 
 #: motioneye/templates/main.html:1181 motioneye/templates/main.html:1236
+#, fuzzy
 msgid "Komando"
-msgstr ""
+msgstr "Perintah"
 
 #: motioneye/templates/main.html:1182 motioneye/templates/main.html:1237
 msgid "komando…"
@@ -1860,8 +1909,9 @@ msgid "Komando por esti lanĉa kiam moviĝo estas detektita; multnombraj komando
 msgstr ""
 
 #: motioneye/templates/main.html:1233
+#, fuzzy
 msgid "Ebligu ĉi tion, se vi volas lanĉi komandon ĉiufoje kiam movada evento finiĝos."
-msgstr ""
+msgstr "Terapkan ini jika Anda ingin meluncurkan perintah setiap kali ketika acara bergerak akan berakhir."
 
 #: motioneye/templates/main.html:1238
 #, fuzzy
