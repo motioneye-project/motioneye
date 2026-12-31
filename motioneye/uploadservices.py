@@ -59,6 +59,8 @@ def _import_error(module: str, service: str) -> RuntimeError:
 
 class UploadService(ABC):
     NAME: str
+    # the settings that test_access() cannot do without
+    TEST_FIELDS: tuple[str, ...] = ()
     MAX_FILE_SIZE = 1024 * 1024 * 1024  # 1GB
 
     def __init__(self, camera_id: str, **kwargs) -> None:
@@ -668,6 +670,7 @@ class GooglePhoto(GoogleBase):
 
 class Dropbox(UploadService):
     NAME = 'dropbox'
+    TEST_FIELDS = ('location',)
     AUTH_URL = 'https://www.dropbox.com/oauth2/authorize'
     TOKEN_URL = 'https://api.dropboxapi.com/oauth2/token'
     CLIENT_ID = 'dropbox_client_id_placeholder'
@@ -895,6 +898,7 @@ class Dropbox(UploadService):
 
 class Webdav(UploadService):
     NAME = 'webdav'
+    TEST_FIELDS = ('endpoint_url', 'location')
 
     def __init__(self, camera_id: str) -> None:
         self._endpoint_url: str | None = None
@@ -994,6 +998,7 @@ class _FTPTLSSessionReuse(FTPTLSc):
 
 class FTP(UploadService):
     NAME = 'ftp'
+    TEST_FIELDS = ('server', 'port', 'location')
     CONN_LIFE_TIME = 60  # don't keep an FTP connection for more than 1 minute
     # seconds; without a timeout a server that never answers hangs the "Test" button
     SOCKET_TIMEOUT = 30
@@ -1138,6 +1143,7 @@ class FTP(UploadService):
 
 class SFTP(UploadService):
     NAME = 'sftp'
+    TEST_FIELDS = ('server', 'port', 'location')
 
     def __init__(self, camera_id: str) -> None:
         self._server: str | None = None
@@ -1439,13 +1445,23 @@ def _get_service(camera_id: int, service_name: str) -> UploadService | None:
 def test_access(camera_id: int, service_name: str, data: dict) -> bool | str:
     logging.debug(f'testing access to {service_name}')
 
-    cls: type[UploadService] | None = _get_service_classes().get(service_name)
-    if cls is None:
-        return f'unknown upload service {service_name}'
+    try:
+        cls: type[UploadService] | None = _get_service_classes().get(service_name)
+        if cls is None:
+            return f'unknown upload service {service_name}'
 
-    service: UploadService = cls(camera_id=str(camera_id))
-    service.load(data)
-    result = service.test_access()
+        missing = [f for f in cls.TEST_FIELDS if f not in data]
+        if missing:
+            return 'missing ' + ', '.join(missing)
+
+        service: UploadService = cls(camera_id=str(camera_id))
+        service.load(data)
+        result = service.test_access()
+
+    except Exception as e:  # such as for a port that is not a number
+        logging.error(f'testing access to {service_name} failed: {e}')
+        return str(e)
+
     if result is True:
         # the key is spent, so the credentials obtained with it go to the service in
         # use and the state file, as with Apply; the other settings of the test
